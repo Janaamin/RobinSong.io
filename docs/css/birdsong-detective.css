@@ -1,0 +1,631 @@
+/* Birdsong Detective Challenge Styles */
+
+/* Modal Styles */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal-content {
+    background: var(--surface-color);
+    border-radius: var(--radius-lg);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+    animation: slideIn 0.3s ease-out;
+    border: 1px solid var(--border-color);
+}
+
+.modal-header {
+    background: var(--surface-color);
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all var(--transition);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+/* Activity Specific Styles */
+.activity-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.activity-intro h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.activity-intro p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+}
+
+.curriculum-info {
+    background: var(--background-color);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.standard-badge {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.objective-text {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+}
+
+.detective-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.detective-intro h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.detective-intro p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+}
+
+.detective-mission {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.mission-progress {
+    margin-bottom: 2rem;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.step {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: var(--radius);
+    border: 2px solid var(--border-color);
+    transition: all var(--transition);
+}
+
+.step.completed {
+    background: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+.step h5 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.step p {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.mystery-sound-section {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.sound-instructions {
+    margin-bottom: 1.5rem;
+}
+
+.sound-instructions h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.sound-instructions p {
+    color: var(--text-muted-color);
+    line-height: 1.5;
+}
+
+.audio-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.play-mystery-sound, .replay-mystery-sound {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+    min-width: 180px;
+}
+
+.play-mystery-sound:hover, .replay-mystery-sound:hover {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+}
+
+.hypothesis-form {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.hypothesis-instructions {
+    margin-bottom: 1.5rem;
+}
+
+.hypothesis-instructions h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.hypothesis-instructions p {
+    color: var(--text-muted-color);
+    line-height: 1.5;
+}
+
+.hypothesis-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color var(--transition);
+    font-family: inherit;
+}
+
+.hypothesis-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.detective-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-top: 1rem;
+}
+
+.detective-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.hypothesis-feedback {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.hypothesis-feedback h6 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.hypothesis-feedback p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Investigation Phase Styles */
+.investigation-phase {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.investigation-phase h6 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.investigation-phase p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.investigation-tools {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.investigate-btn {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    min-width: 200px;
+}
+
+.investigate-btn:hover {
+    background: linear-gradient(135deg, #45a049, #3d8b40);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.investigation-results {
+    margin-top: 2rem;
+}
+
+/* Sound Comparison Styles */
+.sound-comparison {
+    margin-top: 1.5rem;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.sound-option {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.sound-option:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.sound-option h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.sound-option button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-bottom: 1rem;
+}
+
+.sound-option button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.sound-option p {
+    color: var(--text-muted-color);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.comparison-conclusion {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-top: 2rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.comparison-conclusion p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.conclusion-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.conclusion-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Answer Reveal Styles */
+.answer-reveal {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: var(--radius);
+    margin-top: 2rem;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.answer-reveal h6 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.answer-explanation {
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.answer-explanation p {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.answer-explanation ul {
+    color: var(--text-muted-color);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.answer-explanation li {
+    margin-bottom: 0.5rem;
+}
+
+.final-report-btn {
+    background: var(--success-color);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.final-report-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+/* Bird Image Styles */
+.bird-image-container {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+}
+
+.bird-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px; /* Rounded rectangle */
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transition: all var(--transition);
+    background: #f8f9fa;
+    display: block;
+    margin: 0 auto;
+}
+
+.bird-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    border-color: #4CAF50;
+}
+
+.answer-bird-image {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.bird-image-large {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px; /* Larger rounded rectangle */
+    border: 4px solid #4CAF50;
+    box-shadow: 0 8px 32px rgba(76, 175, 80, 0.4);
+    transition: all var(--transition);
+    background: #ffffff;
+    display: block;
+    margin: 0 auto;
+}
+
+.bird-image-large:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(76, 175, 80, 0.5);
+    border-color: #45a049;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-50px) scale(0.95);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive design for bird images */
+@media (max-width: 768px) {
+    .bird-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .bird-image-large {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .sound-option {
+        padding: 1rem;
+    }
+    
+    .sound-option h5 {
+        font-size: 0.95rem;
+    }
+    
+    .sound-option button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bird-image {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .bird-image-large {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
