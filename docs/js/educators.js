@@ -16,6 +16,10 @@ class BirdLearningGame {
         this.mysterySoundPlayed = false;
         this.currentComparisonAudio = null;
         
+        // Randomization system
+        this.currentMysteryBird = null;
+        this.usedBirds = [];
+        
         // Progress tracking for all activities
         this.lessonProgress = {
             birdsongDetective: { completed: false, score: 0, stepsCompleted: 0 },
@@ -30,6 +34,7 @@ class BirdLearningGame {
             robin: { 
                 name: 'American Robin', 
                 sound: 'robin-sound.mp3', 
+                image: 'robin.png',
                 color: '#FF6B6B', 
                 habitat: 'forest',
                 description: 'Cheerful, liquid song that sounds like "cheerily, cheer up, cheer up, cheerily, cheer up"',
@@ -40,6 +45,7 @@ class BirdLearningGame {
             cardinal: { 
                 name: 'Northern Cardinal', 
                 sound: 'cardinal-bird-call.mp3', 
+                image: 'cardinal.png',
                 color: '#C0483A', 
                 habitat: 'forest',
                 description: 'Clear, whistled song that sounds like "birdy, birdy, birdy"',
@@ -50,6 +56,7 @@ class BirdLearningGame {
             bluejay: { 
                 name: 'Blue Jay', 
                 sound: 'blue-jay-sounds.mp3', 
+                image: 'bluejay.png',
                 color: '#2196F3', 
                 habitat: 'forest',
                 description: 'Loud, harsh "jay jay jay" call',
@@ -60,6 +67,7 @@ class BirdLearningGame {
             redwinged: { 
                 name: 'Red-winged Blackbird', 
                 sound: 'red-winged-blackbird-sound.mp3', 
+                image: 'redwinged.png',
                 color: '#4CAF50', 
                 habitat: 'wetland',
                 description: 'Distinctive "conk-la-ree" call with metallic trill',
@@ -70,6 +78,7 @@ class BirdLearningGame {
             sparrow: { 
                 name: 'House Sparrow', 
                 sound: 'sparrow-sound-effect.mp3', 
+                image: 'sparrow.png',
                 color: '#96CEB4', 
                 habitat: 'urban',
                 description: 'Simple chirp and chatter',
@@ -80,6 +89,7 @@ class BirdLearningGame {
             dove: { 
                 name: 'Mourning Dove', 
                 sound: 'dove-bird-call-sound.mp3', 
+                image: 'dove.png',
                 color: '#DDA0DD', 
                 habitat: 'urban',
                 description: 'Soft, mournful "coo-ah, coo, coo, coo"',
@@ -90,14 +100,40 @@ class BirdLearningGame {
             goose: { 
                 name: 'Canada Goose', 
                 sound: 'goose-sounds.mp3', 
+                image: 'goose.png',
                 color: '#87CEEB', 
                 habitat: 'wetland',
                 description: 'Loud, honking calls in flight',
                 ecosystem: 'Lakes, ponds, and open water areas',
                 behavior: 'Migratory, forms V-shaped flocks',
                 frequency: [220, 196, 220, 196, 220]
+            },
+            woodpecker: { 
+                name: 'Woodpecker', 
+                sound: 'woodpecker-sounds.mp3', 
+                image: 'woodpecker.png',
+                color: '#8B4513', 
+                habitat: 'forest',
+                description: 'Distinctive drumming and tapping sounds',
+                ecosystem: 'Forests and wooded areas',
+                behavior: 'Drills holes in trees for food and nesting',
+                frequency: [220, 220, 220, 220, 220]
+            },
+            raven: { 
+                name: 'Common Raven', 
+                sound: 'raven-sounds.mp3', 
+                image: 'raven.png',
+                color: '#2C3E50', 
+                habitat: 'forest',
+                description: 'Deep, croaking calls and various vocalizations',
+                ecosystem: 'Forests, mountains, and open areas',
+                behavior: 'Highly intelligent, complex social behavior',
+                frequency: [196, 220, 196, 220, 196]
             }
-        };
+                };
+        
+        // Initialize bird keys for randomization
+        this.allBirdKeys = Object.keys(this.birdData);
         
         this.init();
     }
@@ -187,6 +223,75 @@ class BirdLearningGame {
         });
     }
     
+    // Randomization methods
+    selectNextMysteryBird() {
+        // If we've used all birds, reset the used list
+        if (this.usedBirds.length >= this.allBirdKeys.length) {
+            this.usedBirds = [];
+        }
+        
+        // Get available birds (not yet used)
+        const availableBirds = this.allBirdKeys.filter(bird => !this.usedBirds.includes(bird));
+        
+        // Select a random bird from available ones
+        const randomIndex = Math.floor(Math.random() * availableBirds.length);
+        const selectedBird = availableBirds[randomIndex];
+        
+        // Mark this bird as used
+        this.usedBirds.push(selectedBird);
+        this.currentMysteryBird = selectedBird;
+        
+        console.log('🎯 Selected mystery bird:', selectedBird, 'Name:', this.birdData[selectedBird].name, 'Used birds:', this.usedBirds);
+        return selectedBird;
+    }
+    
+    getComparisonChoices() {
+        if (!this.currentMysteryBird) return [];
+        
+        // Always include the correct answer
+        const choices = [this.currentMysteryBird];
+        
+        // Get 3 more random birds (excluding the correct answer)
+        const otherBirds = this.allBirdKeys.filter(bird => bird !== this.currentMysteryBird);
+        const shuffledOthers = otherBirds.sort(() => 0.5 - Math.random());
+        
+        // Add 3 more choices
+        for (let i = 0; i < 3 && i < shuffledOthers.length; i++) {
+            choices.push(shuffledOthers[i]);
+        }
+        
+        // Shuffle the final choices so correct answer isn't always first
+        return choices.sort(() => 0.5 - Math.random());
+    }
+    
+    // Removed getBirdEmoji method - now using bird images instead
+    
+    // Test method to verify all bird sounds work
+    testAllBirdSounds() {
+        console.log('🧪 Testing all bird sounds...');
+        const birdKeys = Object.keys(this.birdData);
+        
+        birdKeys.forEach((birdKey, index) => {
+            setTimeout(() => {
+                const bird = this.birdData[birdKey];
+                console.log(`🔊 Testing ${index + 1}/${birdKeys.length}: ${bird.name} (${bird.sound})`);
+                
+                const audio = new Audio(`assets/sounds/bird-sounds/${bird.sound}`);
+                audio.preload = 'auto';
+                
+                audio.addEventListener('canplaythrough', () => {
+                    console.log(`✅ ${bird.name} audio loaded successfully`);
+                });
+                
+                audio.addEventListener('error', (e) => {
+                    console.log(`❌ ${bird.name} audio failed to load:`, e);
+                });
+                
+                audio.load();
+            }, index * 1000); // Test each sound 1 second apart
+        });
+    }
+    
     startActivity(activityType) {
         console.log('Starting activity:', activityType);
         this.currentActivity = activityType;
@@ -211,6 +316,12 @@ class BirdLearningGame {
     }
     
     showBirdsongDetectiveActivity() {
+        // Select a new mystery bird for this challenge
+        this.selectNextMysteryBird();
+        
+        // Reset mystery audio for new challenge
+        this.mysteryAudio = null;
+        
         const modal = document.getElementById('activityModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
@@ -266,9 +377,6 @@ class BirdLearningGame {
                         </div>
                         <div class="audio-controls">
                         <button class="play-mystery-sound" onclick="game.playMysterySound()">🔊 Play Evidence</button>
-                            <button class="pause-mystery-sound" onclick="game.pauseMysterySound()" style="display: none;">⏸️ Pause</button>
-                            <button class="stop-mystery-sound" onclick="game.stopMysterySound()" style="display: none;">⏹️ Stop</button>
-                        <button class="replay-mystery-sound" onclick="game.replayMysterySound()" style="display: none;">🔄 Replay Evidence</button>
                         </div>
                         
                         <div class="hypothesis-form" style="display: none;" id="hypothesisForm">
@@ -318,14 +426,31 @@ class BirdLearningGame {
     
     playMysterySound() {
         const btn = document.querySelector('.play-mystery-sound');
-        const replayBtn = document.querySelector('.replay-mystery-sound');
-        const pauseBtn = document.querySelector('.pause-mystery-sound');
-        const stopBtn = document.querySelector('.stop-mystery-sound');
         
-        // Initialize audio if not already done
+        // Check if audio is currently playing
+        if (this.mysteryAudio && !this.mysteryAudio.paused) {
+            // Audio is playing, so pause it
+            this.mysteryAudio.pause();
+            btn.innerHTML = '▶️ Resume Evidence';
+            btn.onclick = () => this.playMysterySound();
+            return;
+        }
+        
+        // Check if audio is paused
+        if (this.mysteryAudio && this.mysteryAudio.paused && this.mysteryAudio.currentTime > 0) {
+            // Audio is paused, so resume it
+            this.mysteryAudio.play().then(() => {
+                btn.innerHTML = '⏸️ Pause Evidence';
+                btn.onclick = () => this.playMysterySound();
+            });
+            return;
+        }
+        
+        // Always initialize audio with current mystery bird
         if (!this.mysteryAudio) {
-            console.log('Initializing mystery audio...');
-            this.mysteryAudio = new Audio('assets/sounds/bird-sounds/robin-sound.mp3');
+            console.log('Initializing mystery audio for bird:', this.currentMysteryBird);
+            const birdData = this.birdData[this.currentMysteryBird];
+            this.mysteryAudio = new Audio(`assets/sounds/bird-sounds/${birdData.sound}`);
             this.mysteryAudio.preload = 'auto';
             
             // Handle audio events
@@ -347,9 +472,7 @@ class BirdLearningGame {
         // Play the audio
         this.mysteryAudio.play().then(() => {
             btn.innerHTML = '⏸️ Pause Evidence';
-            btn.onclick = () => this.pauseMysterySound();
-            pauseBtn.style.display = 'inline-block';
-            stopBtn.style.display = 'inline-block';
+            btn.onclick = () => this.playMysterySound();
             
             // Mark as completed and show hypothesis form
             this.mysterySoundPlayed = true;
@@ -404,27 +527,15 @@ class BirdLearningGame {
     
     onMysterySoundEnded() {
         const btn = document.querySelector('.play-mystery-sound');
-        const replayBtn = document.querySelector('.replay-mystery-sound');
-        const pauseBtn = document.querySelector('.pause-mystery-sound');
-        const stopBtn = document.querySelector('.stop-mystery-sound');
         
-        btn.innerHTML = '🔊 Play Evidence';
+        btn.innerHTML = '🔄 Replay Evidence';
         btn.onclick = () => this.playMysterySound();
-        btn.style.display = 'none';
-        replayBtn.style.display = 'inline-block';
-        pauseBtn.style.display = 'none';
-        stopBtn.style.display = 'none';
     }
     
     useFallbackSound() {
         // Fallback to synthetic sound if audio file is not available
         console.log('Using fallback sound system');
         const btn = document.querySelector('.play-mystery-sound');
-        const replayBtn = document.querySelector('.replay-mystery-sound');
-        const pauseBtn = document.querySelector('.pause-mystery-sound');
-        const stopBtn = document.querySelector('.stop-mystery-sound');
-        
-        console.log('Buttons found:', {btn, replayBtn, pauseBtn, stopBtn});
         
         // Show status message
         const statusDiv = document.getElementById('audioStatus');
@@ -454,8 +565,8 @@ class BirdLearningGame {
             oscillator.connect(gainNode);
             gainNode.connect(this.audioContext.destination);
             
-            // Create a complex, mysterious sound pattern (American Robin)
-            const frequencies = this.birdData.robin.frequency;
+            // Create a complex, mysterious sound pattern for current mystery bird
+            const frequencies = this.birdData[this.currentMysteryBird].frequency;
             const duration = 0.5; // 0.5 seconds per note
             
             oscillator.type = 'sine';
@@ -479,23 +590,17 @@ class BirdLearningGame {
             oscillator.stop(this.audioContext.currentTime + 4);
             
             setTimeout(() => {
-                btn.innerHTML = '🔊 Play Evidence';
+                btn.innerHTML = '🔄 Replay Evidence';
                 btn.disabled = false;
-                btn.style.display = 'none';
-                replayBtn.style.display = 'inline-block';
-                pauseBtn.style.display = 'none';
-                stopBtn.style.display = 'none';
+                btn.onclick = () => this.playMysterySound();
             }, 4000);
         } else {
             // Final fallback
         setTimeout(() => {
-            btn.innerHTML = '🔊 Play Evidence';
+            btn.innerHTML = '🔄 Replay Evidence';
             btn.disabled = false;
-                btn.style.display = 'none';
-                replayBtn.style.display = 'inline-block';
-                pauseBtn.style.display = 'none';
-                stopBtn.style.display = 'none';
-        }, 3000);
+            btn.onclick = () => this.playMysterySound();
+            }, 3000);
         }
     }
     
@@ -520,6 +625,14 @@ class BirdLearningGame {
         if (!hypothesis) {
             alert('Please enter your hypothesis before submitting! 🔬');
             return;
+        }
+        
+        // Auto-pause mystery audio when moving to next step
+        if (this.mysteryAudio && !this.mysteryAudio.paused) {
+            this.mysteryAudio.pause();
+            const btn = document.querySelector('.play-mystery-sound');
+            btn.innerHTML = '▶️ Resume Evidence';
+            btn.onclick = () => this.playMysterySound();
         }
         
         // Award XP for submitting hypothesis
@@ -563,9 +676,8 @@ class BirdLearningGame {
         feedback.innerHTML += `
             <div class="investigation-phase">
                 <h6>🔍 Investigation Phase</h6>
-                <p>Based on your hypothesis, let's use Robin's AI technology to identify this bird!</p>
+                <p>Based on your hypothesis, let's compare this mystery sound with known bird calls to identify it!</p>
                 <div class="investigation-tools">
-                    <button class="investigate-btn" onclick="game.identifyBird()">🤖 Use AI Identification</button>
                     <button class="investigate-btn" onclick="game.compareSounds()">🎵 Compare with Known Birds</button>
                 </div>
                 <div class="investigation-results" style="display: none;" id="investigationResults">
@@ -577,89 +689,44 @@ class BirdLearningGame {
         this.saveProgress();
     }
     
-    identifyBird() {
-        // Simulate AI identification
-        const resultsDiv = document.getElementById('investigationResults');
-        resultsDiv.innerHTML = `
-            <h6>🤖 AI Identification Results</h6>
-            <div class="ai-results">
-                <div class="confidence-score">
-                    <span class="score-label">Confidence:</span>
-                    <span class="score-value">94%</span>
-                </div>
-                <div class="identified-species">
-                    <h4>🐦 American Robin (Turdus migratorius)</h4>
-                    <p><strong>Evidence:</strong> The melodic, liquid song pattern matches the characteristic "cheerily, cheer up" pattern of the American Robin.</p>
-                </div>
-                <div class="species-info">
-                    <h5>Species Information:</h5>
-                    <ul>
-                        <li><strong>Habitat:</strong> Forest edges, open woodlands, suburban areas</li>
-                        <li><strong>Behavior:</strong> Ground forager, builds cup nests</li>
-                        <li><strong>Song Purpose:</strong> Territory marking and mate attraction</li>
-                        <li><strong>Ecosystem Role:</strong> Seed disperser, insect controller</li>
-                    </ul>
-                </div>
-            </div>
-        `;
-        resultsDiv.style.display = 'block';
-        
-        // Update progress
-        this.updateStep('step-analyze');
-        this.xp += 40;
-        this.updateProgressDisplay();
-        
-        // Show final report button
-        setTimeout(() => {
-            resultsDiv.innerHTML += `
-                <div class="final-report-section">
-                    <h6>📊 Analysis Complete!</h6>
-                    <p>You've successfully completed the scientific investigation. Ready to submit your final report?</p>
-                    <button class="submit-report-btn" onclick="game.submitFinalReport()">📤 Submit Final Report</button>
-                </div>
-            `;
-        }, 2000);
-        
-        this.saveProgress();
-    }
+    // Removed identifyBird() method - using only compareSounds() now
     
     compareSounds() {
+        // Auto-pause mystery audio when moving to comparison step
+        if (this.mysteryAudio && !this.mysteryAudio.paused) {
+            this.mysteryAudio.pause();
+            const btn = document.querySelector('.play-mystery-sound');
+            btn.innerHTML = '▶️ Resume Evidence';
+            btn.onclick = () => this.playMysterySound();
+        }
+        
         const resultsDiv = document.getElementById('investigationResults');
+        
+        // Get randomized comparison choices (4 birds including the correct answer)
+        const comparisonChoices = this.getComparisonChoices();
+        
+        // Generate HTML for comparison choices
+        let comparisonHTML = '';
+        comparisonChoices.forEach(birdKey => {
+            const bird = this.birdData[birdKey];
+            comparisonHTML += `
+                <div class="sound-option">
+                    <div class="bird-image-container">
+                        <img src="assets/img/bird-images/${bird.image}" alt="${bird.name}" class="bird-image" />
+                    </div>
+                    <h5>${bird.name}</h5>
+                    <button onclick="game.playComparisonSound('${birdKey}')">🔊 Play</button>
+                    <p>${bird.description}</p>
+                </div>
+            `;
+        });
+        
         resultsDiv.innerHTML = `
             <h6>🎵 Sound Comparison Analysis</h6>
             <p>Listen to these known bird sounds and compare them to the mystery sound. Which one matches best?</p>
             <div class="sound-comparison">
                 <div class="comparison-grid">
-                    <div class="sound-option">
-                        <h5>🐦 American Robin</h5>
-                        <button onclick="game.playComparisonSound('robin')">🔊 Play</button>
-                        <p>Melodic, liquid song - "cheerily, cheer up"</p>
-                    </div>
-                    <div class="sound-option">
-                        <h5>🔴 Northern Cardinal</h5>
-                        <button onclick="game.playComparisonSound('cardinal')">🔊 Play</button>
-                        <p>Clear, whistled song - "birdy, birdy, birdy"</p>
-                    </div>
-                    <div class="sound-option">
-                        <h5>🔵 Blue Jay</h5>
-                        <button onclick="game.playComparisonSound('bluejay')">🔊 Play</button>
-                        <p>Harsh, loud calls - "jay jay jay"</p>
-                    </div>
-                    <div class="sound-option">
-                        <h5>⚫ Red-winged Blackbird</h5>
-                        <button onclick="game.playComparisonSound('redwinged')">🔊 Play</button>
-                        <p>Distinctive "conk-la-ree" call</p>
-                    </div>
-                    <div class="sound-option">
-                        <h5>🐦 House Sparrow</h5>
-                        <button onclick="game.playComparisonSound('sparrow')">🔊 Play</button>
-                        <p>Simple chirp and chatter</p>
-                    </div>
-                    <div class="sound-option">
-                        <h5>🕊️ Mourning Dove</h5>
-                        <button onclick="game.playComparisonSound('dove')">🔊 Play</button>
-                        <p>Soft, mournful "coo-ah, coo, coo"</p>
-                    </div>
+                    ${comparisonHTML}
                 </div>
                 <div class="comparison-conclusion">
                     <p><strong>Analysis:</strong> Compare the pitch, rhythm, and complexity of each sound to the mystery sound. Which bird's call matches most closely?</p>
@@ -684,11 +751,11 @@ class BirdLearningGame {
         
         const birdData = this.birdData[birdType];
         if (!birdData) {
-            console.log('Bird data not found for:', birdType);
+            console.log('❌ Bird data not found for:', birdType);
             return;
         }
         
-        console.log('Playing comparison sound for:', birdData.name, 'File:', birdData.sound);
+        console.log('🔊 Playing comparison sound for:', birdData.name, 'File:', birdData.sound, 'Type:', birdType);
         
         // Create audio element for this bird sound
         const audio = new Audio(`assets/sounds/bird-sounds/${birdData.sound}`);
@@ -699,7 +766,7 @@ class BirdLearningGame {
         
         // Handle audio events
         audio.addEventListener('error', (e) => {
-            console.log('Audio file not found for', birdData.name, 'using fallback');
+            console.log('❌ Audio file not found for', birdData.name, 'File:', birdData.sound, 'Error:', e);
             this.playComparisonFallback(birdType);
         });
         
@@ -710,17 +777,18 @@ class BirdLearningGame {
         
         // Play the audio
         audio.play().then(() => {
+            console.log('✅ Successfully started playing', birdData.name, 'sound');
             // Stop the audio after 5 seconds
-            setTimeout(() => {
+        setTimeout(() => {
                 if (audio === this.currentComparisonAudio) {
                     audio.pause();
                     audio.currentTime = 0;
                     this.currentComparisonAudio = null;
-                    console.log('Comparison sound stopped after 5 seconds for', birdData.name);
+                    console.log('⏹️ Comparison sound stopped after 5 seconds for', birdData.name);
                 }
             }, 5000);
         }).catch((error) => {
-            console.log('Audio play failed for', birdData.name, 'using fallback:', error);
+            console.log('❌ Audio play failed for', birdData.name, 'using fallback:', error);
             this.playComparisonFallback(birdType);
         });
     }
@@ -763,19 +831,26 @@ class BirdLearningGame {
     
     revealAnswer() {
         const resultsDiv = document.getElementById('investigationResults');
+        const birdData = this.birdData[this.currentMysteryBird];
+        
+        console.log('🎯 Revealing answer for mystery bird:', this.currentMysteryBird, 'Name:', birdData.name);
+        
         resultsDiv.innerHTML += `
             <div class="answer-reveal">
-                <h6>🎯 The Answer: American Robin!</h6>
+                <div class="answer-bird-image">
+                    <img src="assets/img/bird-images/${birdData.image}" alt="${birdData.name}" class="bird-image-large" />
+                </div>
+                <h6>🎯 The Answer: ${birdData.name}!</h6>
                 <div class="answer-explanation">
-                    <p><strong>Correct Identification:</strong> The mystery sound was an American Robin!</p>
-                    <p><strong>Why it's a Robin:</strong></p>
+                    <p><strong>Correct Identification:</strong> The mystery sound was a ${birdData.name}!</p>
+                    <p><strong>Why it's a ${birdData.name}:</strong></p>
                     <ul>
-                        <li>✅ Melodic, liquid quality typical of thrush family birds</li>
-                        <li>✅ Complex pattern with rising and falling notes</li>
-                        <li>✅ Repetitive structure suggesting territorial behavior</li>
-                        <li>✅ Clear, musical tone unlike harsh calls of jays or simple chirps of sparrows</li>
+                        <li>✅ ${birdData.description}</li>
+                        <li>✅ Found in ${birdData.ecosystem}</li>
+                        <li>✅ ${birdData.behavior}</li>
+                        <li>✅ Distinctive sound pattern that matches this species</li>
                     </ul>
-                    <p><strong>Scientific Connection:</strong> American Robins use their songs to establish territory and communicate with other robins. The complex melody helps them share information about their location and presence in the ecosystem.</p>
+                    <p><strong>Scientific Connection:</strong> ${birdData.name}s use their songs to establish territory and communicate with other birds. The complex melody helps them share information about their location and presence in the ecosystem.</p>
                     <button class="final-report-btn" onclick="game.submitFinalReport()">📤 Submit Final Report</button>
                 </div>
             </div>
@@ -1046,7 +1121,12 @@ class BirdLearningGame {
             modal.style.display = 'none';
         }, 300);
         
-        console.log('Modal closed - all sounds stopped');
+        // Reset challenge state for next time
+        this.mysterySoundPlayed = false;
+        this.hypothesisSubmitted = false;
+        this.currentStep = 0;
+        
+        console.log('Modal closed - all sounds stopped, challenge state reset');
     }
     
     saveProgress() {
@@ -1094,7 +1174,13 @@ let game;
 document.addEventListener('DOMContentLoaded', function() {
     game = new BirdLearningGame();
     
-    console.log('Educators page loaded successfully');
+    // Make test function globally accessible
+    window.testBirdSounds = () => {
+        game.testAllBirdSounds();
+    };
+    
+    console.log('🎮 Educators page loaded successfully');
+    console.log('🧪 Run testBirdSounds() in console to test all audio files');
     
     // Add some CSS for badge notifications and activity styles
     const style = document.createElement('style');

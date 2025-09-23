@@ -24,6 +24,8 @@ To add bird sound files to the Birdsong Detective Challenge:
 - `sparrow-sound-effect.mp3` - House Sparrow sounds
 - `dove-bird-call-sound.mp3` - Mourning Dove call
 - `goose-sounds.mp3` - Canada Goose sounds
+- `woodpecker-sounds.mp3` - Woodpecker drumming and tapping sounds
+- `raven-sounds.mp3` - Common Raven calls and vocalizations
 
 ## Supported Formats
 
