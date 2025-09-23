@@ -1,0 +1,18 @@
+BIRD SOUNDS FOLDER
+
+This folder contains all bird sound files for the educational activities.
+
+Current files:
+- robin-sound.mp3 (American Robin - mystery sound)
+- cardinal-bird-call.mp3 (Northern Cardinal)
+- blue-jay-sounds.mp3 (Blue Jay)
+- red-winged-blackbird-sound.mp3 (Red-winged Blackbird)
+- sparrow-sound-effect.mp3 (House Sparrow)
+- dove-bird-call-sound.mp3 (Mourning Dove)
+- goose-sounds.mp3 (Canada Goose)
+
+To add more bird sounds:
+1. Use descriptive filenames
+2. Place MP3, WAV, or OGG files here
+3. Update the birdData object in educators.js
+4. Recommended duration: 10-30 seconds
