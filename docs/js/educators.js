@@ -415,7 +415,7 @@ class BirdLearningGame {
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
         
-        modalTitle.innerHTML = '<span style="color: #C0483A;">Birdsong Detectives Challenge</span>';
+        modalTitle.innerHTML = '<span style="color: #C0483A;">🎵 PHASE 2 ACTIVE - Birdsong Detectives Challenge</span>';
         modalBody.innerHTML = `
             <div class="birdsong-detective-activity">
                 <div class="curriculum-info">
@@ -1487,3 +1487,4 @@ document.addEventListener('DOMContentLoaded', function() {
     `;
     document.head.appendChild(style);
 });
+/* Cache bust: Tue Sep 23 20:27:24 EDT 2025 */
