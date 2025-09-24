@@ -197,24 +197,39 @@ class BirdLearningGame {
         const width = canvas.width;
         const height = canvas.height;
         
-        let animationId;
         let time = 0;
         
         const animate = () => {
+            // Only animate if audio is playing
+            if (!this.mysteryAudio || this.mysteryAudio.paused) {
+                this.stopWaveformAnimation();
+                return;
+            }
+            
             ctx.clearRect(0, 0, width, height);
             
-            // Draw animated waveform
-            ctx.strokeStyle = '#6B8E23';
+            // Create bird-like sound wave pattern
+            ctx.strokeStyle = '#2d5016';
             ctx.lineWidth = 2;
             ctx.beginPath();
             
             const centerY = height / 2;
-            const amplitude = 20;
             
-            for (let x = 0; x < width; x += 2) {
-                const frequency = 0.02;
-                const wave = Math.sin(x * frequency + time) * amplitude;
-                const y = centerY + wave;
+            // Create multiple frequency components like real bird sounds
+            for (let x = 0; x < width; x += 1) {
+                let y = centerY;
+                
+                // Primary frequency (main melody)
+                y += Math.sin((x * 0.03) + (time * 0.08)) * 25;
+                
+                // Secondary frequency (harmonics)
+                y += Math.sin((x * 0.06) + (time * 0.12)) * 12;
+                
+                // Tertiary frequency (trill effect)
+                y += Math.sin((x * 0.15) + (time * 0.25)) * 8;
+                
+                // Add some randomness for natural variation
+                y += Math.sin((x * 0.01) + (time * 0.05)) * 5;
                 
                 if (x === 0) {
                     ctx.moveTo(x, y);
@@ -225,14 +240,25 @@ class BirdLearningGame {
             
             ctx.stroke();
             
+            // Add subtle background pattern
+            ctx.strokeStyle = 'rgba(45, 80, 22, 0.1)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let x = 0; x < width; x += 4) {
+                const y = centerY + Math.sin((x * 0.02) + (time * 0.03)) * 15;
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+            
             time += 0.1;
-            animationId = requestAnimationFrame(animate);
+            this.waveformAnimation = requestAnimationFrame(animate);
         };
         
         animate();
-        
-        // Store animation ID for cleanup
-        this.waveformAnimation = animationId;
     }
     
     stopWaveformAnimation() {
@@ -569,6 +595,16 @@ class BirdLearningGame {
                 this.onMysterySoundEnded();
             });
             
+            // Add timeupdate event for timer
+            this.mysteryAudio.addEventListener('timeupdate', () => {
+                this.updateAudioTimer();
+            });
+            
+            // Add loadedmetadata event to set duration
+            this.mysteryAudio.addEventListener('loadedmetadata', () => {
+                this.updateAudioTimer();
+            });
+            
             this.mysteryAudio.addEventListener('error', (e) => {
                 console.log('Audio file not found, using fallback:', e);
                 this.useFallbackSound();
@@ -638,6 +674,22 @@ class BirdLearningGame {
         }
     }
     
+    updateAudioTimer() {
+        const timerElement = document.querySelector('.playback-time');
+        if (timerElement && this.mysteryAudio) {
+            const current = this.formatTime(this.mysteryAudio.currentTime);
+            const duration = this.formatTime(this.mysteryAudio.duration || 0);
+            timerElement.textContent = `${current} / ${duration}`;
+        }
+    }
+    
+    formatTime(seconds) {
+        if (isNaN(seconds) || seconds === 0) return '00:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+    
     onMysterySoundEnded() {
         const btn = document.querySelector('.play-mystery-sound');
         
@@ -646,6 +698,9 @@ class BirdLearningGame {
         
         // Stop waveform animation
         this.stopWaveformAnimation();
+        
+        // Update timer to show completed state
+        this.updateAudioTimer();
     }
     
     useFallbackSound() {
