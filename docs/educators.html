@@ -31,25 +31,896 @@
     </header>
 
     <main id="main-content">
-        <!-- RobinRoots Initiative Section -->
-        <section class="robinroots-section">
+        <!-- Introduction Section -->
+        <section class="intro-section">
             <div class="container">
-                <div class="robinroots-content">
-                    <div class="robinroots-header">
-                        <img src="assets/img/app-logo.png" alt="Robin Logo" class="robin-logo">
-                        <img src="assets/img/GLSILogo.gif" alt="GLSI Logo" class="glsi-logo">
+                <div class="intro-content">
+                    <h1>Transform Science Education with <span class="highlight">Robin</span></h1>
+                    <p>Empower your students with AI-powered bird identification and interactive learning experiences that meet NGSS standards</p>
+                    <div class="intro-actions">
+                        <button class="btn btn-primary" onclick="scrollToActivities()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            Explore Activities
+                        </button>
+                        <a href="contact.html" class="btn btn-secondary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10,8 16,12 10,16 10,8"></polygon>
+                            </svg>
+                            Get Started
+                        </a>
                     </div>
-                    <h2>RobinRoots Initiative</h2>
-                    <p>Empowering educators with innovative tools for bird identification and ecological education. Our partnership with the Great Lakes Science Institute brings cutting-edge technology to K-12 classrooms, fostering environmental awareness and scientific curiosity in the next generation of learners.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partnership Section -->
+        <section class="partnership-section">
+            <div class="container">
+                <div class="partnership-content">
+                    <div class="partnership-logos">
+                        <div class="logo-item">
+                            <img src="assets/img/app-logo.png" alt="Robin Logo" class="partner-logo">
+                            <span>Robin</span>
+                        </div>
+                        <div class="partnership-symbol">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14"></path>
+                                <path d="M5 12h14"></path>
+                            </svg>
+                        </div>
+                        <div class="logo-item">
+                            <img src="assets/img/GLSILogo.gif" alt="GLSI Logo" class="partner-logo">
+                            <span>GLSI</span>
+                        </div>
+                    </div>
+                    <div class="partnership-text">
+                        <h2>RobinRoots Initiative</h2>
+                        <p>A collaborative partnership between Robin and the Great Lakes Stewardship Initiative (GLSI) to create comprehensive educational resources. Together, we're developing curriculum-aligned lesson plans, interactive tools, and outdoor learning experiences that make environmental science accessible and engaging for all learners.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Benefits Section -->
+        <section class="benefits-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose Robin for Education?</h2>
+                <p class="section-description">Transform your science classroom with AI-powered bird identification and interactive learning experiences</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Curriculum Aligned</h3>
+                        <p>Meets NGSS standards MS-LS1-8 and MS-LS2-2 for life science and environmental education</p>
+                        <div class="benefit-badges">
+                            <span class="badge">NGSS</span>
+                            <span class="badge">STEM</span>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                <polyline points="9,11 12,14 15,11"></polyline>
+                                <path d="M12 2v12"></path>
+                            </svg>
+                        </div>
+                        <h3>Scientific Method</h3>
+                        <p>Teaches observation, hypothesis formation, data analysis, and critical thinking through hands-on investigation</p>
+                        <div class="benefit-badges">
+                            <span class="badge">Investigation</span>
+                            <span class="badge">Analysis</span>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"></path>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </div>
+                        <h3>Environmental Awareness</h3>
+                        <p>Builds connection to local ecosystems, biodiversity, and conservation through authentic learning experiences</p>
+                        <div class="benefit-badges">
+                            <span class="badge">Ecology</span>
+                            <span class="badge">Conservation</span>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>Technology Integration</h3>
+                        <p>Engages digital natives with modern AI-powered tools while maintaining educational rigor</p>
+                        <div class="benefit-badges">
+                            <span class="badge">AI</span>
+                            <span class="badge">Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Lesson Plan Section -->
+        <section class="featured-lesson-section" id="activities">
+            <div class="container">
+                <h2 class="section-title">Featured Learning Activity</h2>
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-title-section">
+                            <div class="lesson-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <div class="lesson-title-content">
+                                <h3 class="lesson-title">Birdsong Detectives Challenge</h3>
+                                <p class="lesson-subtitle">Scientific investigation simulation for grades 6-8</p>
+                            </div>
+                        </div>
+                        <div class="lesson-meta">
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                <span class="meta-label">Grade Level:</span>
+                                <span class="meta-value">6-8</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                <span class="meta-label">Duration:</span>
+                                <span class="meta-value">45 minutes</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                    <polyline points="9,11 12,14 15,11"></polyline>
+                                    <path d="M12 2v12"></path>
+                                </svg>
+                                <span class="meta-label">Standards:</span>
+                                <span class="meta-value">MS-LS1-8, MS-LS2-2</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lesson-content">
+                        <div class="lesson-description">
+                            <p>Students become bird detectives, using the scientific method to identify birds by their sounds and solve ecological mysteries. This interactive investigation teaches observation skills, hypothesis formation, and data analysis through engaging, curriculum-aligned activities.</p>
+                        </div>
+                        
+                        <div class="lesson-details">
+                            <div class="lesson-objectives">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                        <polyline points="9,11 12,14 15,11"></polyline>
+                                        <path d="M12 2v12"></path>
+                                    </svg>
+                                    Learning Objectives
+                                </h4>
+                                <ul>
+                                    <li>Apply the scientific method to bird identification</li>
+                                    <li>Analyze sound patterns and frequencies</li>
+                                    <li>Connect bird behavior to ecosystem health</li>
+                                    <li>Develop observation and recording skills</li>
+                                    <li>Practice hypothesis formation and testing</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="lesson-materials">
+                                <h4>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10,9 9,9 8,9"></polyline>
+                                    </svg>
+                                    Materials Needed
+                                </h4>
+                                <ul>
+                                    <li>Robin app (mobile device or web browser)</li>
+                                    <li>Student worksheets (provided)</li>
+                                    <li>Audio recording device (optional)</li>
+                                    <li>Field notebook or digital journal</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="lesson-actions">
+                            <button class="start-activity-btn primary" data-activity="birdsong-detective">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                                </svg>
+                                Start Interactive Lesson
+                            </button>
+                            <a href="assets/educators/lesson-plans/birdsong-detectives-lesson.pdf" class="download-btn" target="_blank">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Download PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Activities Section -->
+        <section class="activities-section">
+            <div class="container">
+                <h2 class="section-title">Interactive Learning Activities</h2>
+                <p class="section-description">Engage students with gamified, curriculum-aligned activities</p>
+                
+                <div class="activities-grid">
+                    <div class="activity-card featured">
+                        <div class="activity-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Birdsong Detective Challenge</h3>
+                        <p>Scientific investigation simulation where students use the scientific method to identify mystery birds</p>
+                        <div class="activity-meta">
+                            <span class="duration">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                45 min
+                            </span>
+                            <span class="grade">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                6-8
+                            </span>
+                            <span class="xp">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"></polygon>
+                                </svg>
+                                +150 XP
+                            </span>
+                        </div>
+                        <button class="start-activity-btn" data-activity="birdsong-detective">Start Challenge</button>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                        </div>
+                        <h3>Sound Identification Challenge</h3>
+                        <p>5-question multiple choice quiz testing bird identification skills with immediate feedback</p>
+                        <div class="activity-meta">
+                            <span class="duration">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                15 min
+                            </span>
+                            <span class="grade">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                4-8
+                            </span>
+                            <span class="xp">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"></polygon>
+                                </svg>
+                                +75 XP
+                            </span>
+                        </div>
+                        <button class="start-activity-btn" data-activity="sound-identification">Start Quiz</button>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18"></path>
+                                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
+                            </svg>
+                        </div>
+                        <h3>Pattern Matching Exercise</h3>
+                        <p>Visual pattern recognition game connecting sound patterns to visual representations</p>
+                        <div class="activity-meta">
+                            <span class="duration">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                20 min
+                            </span>
+                            <span class="grade">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                5-8
+                            </span>
+                            <span class="xp">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"></polygon>
+                                </svg>
+                                +100 XP
+                            </span>
+                        </div>
+                        <button class="start-activity-btn" data-activity="pattern-matching">Start Exercise</button>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"></path>
+                                <polyline points="8,2 8,6"></polyline>
+                                <polyline points="16,6 16,10"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Interactive Sound Map</h3>
+                        <p>Canvas-based mapping tool for creating and exploring bird soundscapes</p>
+                        <div class="activity-meta">
+                            <span class="duration">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                30 min
+                            </span>
+                            <span class="grade">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                6-8
+                            </span>
+                            <span class="xp">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"></polygon>
+                                </svg>
+                                +125 XP
+                            </span>
+                        </div>
+                        <button class="start-activity-btn" data-activity="sound-mapping">Start Mapping</button>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Habitat Explorer Adventure</h3>
+                        <p>Interactive exploration of different ecosystems and their bird inhabitants</p>
+                        <div class="activity-meta">
+                            <span class="duration">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                25 min
+                            </span>
+                            <span class="grade">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                4-8
+                            </span>
+                            <span class="xp">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"></polygon>
+                                </svg>
+                                +100 XP
+                            </span>
+                        </div>
+                        <button class="start-activity-btn" data-activity="habitat-explorer">Start Exploring</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classroom Resources Section -->
+        <section class="resources-section">
+            <div class="container">
+                <h2 class="section-title">Classroom Resources Hub</h2>
+                <p class="section-description">Everything you need to implement Robin in your classroom</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <h3>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                                Lesson Plans
+                            </h3>
+                            <span class="count">5 Plans</span>
+                        </div>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Birdsong Detectives</h4>
+                                <p>Scientific investigation through bird identification</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="birdsong-detective">Start</button>
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Sound Pattern Analysis</h4>
+                                <p>Understanding frequency and rhythm in nature</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="pattern-matching">Start</button>
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Ecosystem Exploration</h4>
+                                <p>Connecting birds to their habitats and roles</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="habitat-explorer">Start</button>
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <h3>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                                Interactive Activities
+                            </h3>
+                            <span class="count">5 Activities</span>
+                        </div>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Sound Identification Challenge</h4>
+                                <p>Test your bird identification skills with audio</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="sound-identification">Start</button>
+                                    <span class="difficulty easy">Easy</span>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Sound Map Creator</h4>
+                                <p>Create your own interactive soundscape</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="sound-mapping">Start</button>
+                                    <span class="difficulty medium">Medium</span>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Habitat Explorer</h4>
+                                <p>Discover birds in different ecosystems</p>
+                                <div class="resource-actions">
+                                    <button class="start-activity-btn small" data-activity="habitat-explorer">Start</button>
+                                    <span class="difficulty easy">Easy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <h3>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 3v18h18"></path>
+                                    <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
+                                </svg>
+                                Assessment Tools
+                            </h3>
+                            <span class="count">4 Tools</span>
+                        </div>
+                        <div class="resource-list">
+                            <div class="resource-item">
+                                <h4>Knowledge Quiz</h4>
+                                <p>Test understanding of bird identification concepts</p>
+                                <div class="resource-actions">
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        Download
+                                    </a>
+                                    <span class="type">Assessment</span>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Reflection Journal</h4>
+                                <p>Guide students through scientific thinking</p>
+                                <div class="resource-actions">
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        Download
+                                    </a>
+                                    <span class="type">Worksheet</span>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <h4>Peer Review Rubric</h4>
+                                <p>Assess student presentations and findings</p>
+                                <div class="resource-actions">
+                                    <a href="#" class="download-link">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7,10 12,15 17,10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                        Download
+                                    </a>
+                                    <span class="type">Rubric</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Guide Section -->
+        <section class="implementation-section">
+            <div class="container">
+                <h2 class="section-title">Implementation Guide</h2>
+                <p class="section-description">Follow this 4-step process to successfully integrate Robin into your classroom</p>
+                
+                <div class="implementation-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Setup & Preparation</h3>
+                            <p>Download the Robin app, review lesson materials, and prepare your classroom environment for outdoor learning. Set up student devices and test audio functionality.</p>
+                            <div class="step-resources">
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                                    </svg>
+                                    App Download
+                                </a>
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                        <polyline points="9,11 12,14 15,11"></polyline>
+                                        <path d="M12 2v12"></path>
+                                    </svg>
+                                    Setup Checklist
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Introduction & Engagement</h3>
+                            <p>Introduce students to bird identification concepts and the scientific method through interactive demonstrations. Use the Birdsong Detective Challenge to hook their interest.</p>
+                            <div class="step-resources">
+                                <button class="start-activity-btn small" data-activity="birdsong-detective">Start Demo</button>
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polygon points="10,8 16,12 10,16 10,8"></polygon>
+                                    </svg>
+                                    Introduction Slides
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Hands-on Investigation</h3>
+                            <p>Guide students through the interactive activities, encouraging observation and hypothesis formation. Use all five activities to reinforce learning objectives.</p>
+                            <div class="step-resources">
+                                <button class="start-activity-btn small" data-activity="sound-identification">Start Activity</button>
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14,2 14,8 20,8"></polyline>
+                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                        <polyline points="10,9 9,9 8,9"></polyline>
+                                    </svg>
+                                    Teacher Guide
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Analysis & Discussion</h3>
+                            <p>Facilitate group discussions about findings and connect observations to broader ecological concepts. Use reflection journals and peer review rubrics.</p>
+                            <div class="step-resources">
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 3v18h18"></path>
+                                        <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
+                                    </svg>
+                                    Discussion Prompts
+                                </a>
+                                <a href="#" class="resource-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                        <polyline points="9,11 12,14 15,11"></polyline>
+                                        <path d="M12 2v12"></path>
+                                    </svg>
+                                    Assessment Rubric
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section class="success-stories-section">
+            <div class="container">
+                <h2 class="section-title">Success Stories</h2>
+                <p class="section-description">Hear from educators who are transforming their classrooms with Robin</p>
+                
+                <div class="stories-grid">
+                    <div class="story-card">
+                        <div class="story-content">
+                            <div class="quote-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1 0 1-1 2-2 2z"></path>
+                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 0 1z"></path>
+                                </svg>
+                            </div>
+                            <p class="story-quote">My students were completely engaged! The interactive activities made complex concepts accessible and fun. They're now excited about science and asking to do more bird investigations.</p>
+                        </div>
+                        <div class="story-author">
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <span>Middle School Science Teacher</span>
+                            </div>
+                            <div class="school-info">
+                                <span>Portland, OR</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-card">
+                        <div class="story-content">
+                            <div class="quote-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1 0 1-1 2-2 2z"></path>
+                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 0 1z"></path>
+                                </svg>
+                            </div>
+                            <p class="story-quote">The curriculum alignment is perfect. It seamlessly integrates with our NGSS standards and enhances student learning. The gamification elements keep them motivated throughout the lesson.</p>
+                        </div>
+                        <div class="story-author">
+                            <div class="author-info">
+                                <h4>Michael Chen</h4>
+                                <span>Environmental Science Teacher</span>
+                            </div>
+                            <div class="school-info">
+                                <span>Austin, TX</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="story-card">
+                        <div class="story-content">
+                            <div class="quote-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1 0 1-1 2-2 2z"></path>
+                                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 0 1z"></path>
+                                </svg>
+                            </div>
+                            <p class="story-quote">Robin has revolutionized how I teach about ecosystems. Students are making real connections between bird behavior and environmental health. The reflection journal feature is especially valuable.</p>
+                        </div>
+                        <div class="story-author">
+                            <div class="author-info">
+                                <h4>Dr. Lisa Rodriguez</h4>
+                                <span>Biology Teacher & Department Head</span>
+                            </div>
+                            <div class="school-info">
+                                <span>Miami, FL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Transform Your Science Classroom?</h2>
+                    <p>Join hundreds of educators using Robin to create engaging, standards-aligned learning experiences</p>
+                    <div class="cta-stats">
+                        <div class="cta-stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Teachers</span>
+                        </div>
+                        <div class="cta-stat">
+                            <span class="stat-number">15,000+</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                        <div class="cta-stat">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Engagement</span>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="contact.html" class="cta-btn primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            Get Started Today
+                        </a>
+                        <a href="getting-started.html" class="cta-btn secondary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="10,8 16,12 10,16 10,8"></polygon>
+                            </svg>
+                            Watch Demo
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Fun Fact Bubble -->
-    <div id="fun-fact-bubble"></div>
+    <script>
+        // Smooth scroll function for the hero button
+        function scrollToActivities() {
+            document.getElementById('activities').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
 
-    <script src="js/main.js"></script>
-    <script src="fun-fact-bubble.js"></script>
+    <!-- Activity Modal -->
+    <div id="activityModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Interactive Activity</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Activity content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- XP and Progress Display -->
+    <div id="progressDisplay" class="progress-display">
+        <div class="xp-counter">
+            <span class="xp-icon">⭐</span>
+            <span class="xp-amount">0 XP</span>
+        </div>
+        <div class="badges-display">
+            <span class="badge-count">🏆 0 badges</span>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Robin</h3>
+                    <p>AI-powered bird song identification for everyone.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="getting-started.html">Getting Started</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="impact.html">Impact</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Education</h4>
+                    <ul>
+                        <li><a href="educators.html">For Educators</a></li>
+                        <li><a href="educators.html">Lesson Plans</a></li>
+                        <li><a href="educators.html">Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Robin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script defer src="js/main.js"></script>
+    <script defer src="js/educators.js"></script>
+    <script defer src="fun-fact-bubble.js"></script>
 </body>
 </html>
