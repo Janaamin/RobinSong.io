@@ -411,9 +411,9 @@ class BirdLearningGame {
                                 </div>
                             </div>
                             <div class="playback-controls">
-                                <button class="play-mystery-sound" onclick="game.playMysterySound()">🔊 Play Evidence</button>
-                            </div>
+                        <button class="play-mystery-sound" onclick="game.playMysterySound()">🔊 Play Evidence</button>
                         </div>
+                    </div>
                         
                         <div class="hypothesis-form" style="display: none;" id="hypothesisForm">
                             <h6>🔬 What Do You Think?</h6>
