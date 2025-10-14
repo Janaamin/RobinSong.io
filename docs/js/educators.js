@@ -156,121 +156,6 @@ class BirdLearningGame {
         }
     }
     
-    initWaveformVisualization() {
-        const canvas = document.getElementById('waveformCanvas');
-        if (!canvas) return;
-        
-        const ctx = canvas.getContext('2d');
-        const width = canvas.width;
-        const height = canvas.height;
-        
-        // Clear canvas
-        ctx.clearRect(0, 0, width, height);
-        
-        // Draw static waveform
-        ctx.strokeStyle = '#8FBC8F';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        
-        const centerY = height / 2;
-        const amplitude = 20;
-        
-        for (let x = 0; x < width; x += 2) {
-            const frequency = 0.02;
-            const y = centerY + Math.sin(x * frequency) * amplitude * Math.random();
-            
-            if (x === 0) {
-                ctx.moveTo(x, y);
-            } else {
-                ctx.lineTo(x, y);
-            }
-        }
-        
-        ctx.stroke();
-    }
-    
-    animateWaveform() {
-        const canvas = document.getElementById('waveformCanvas');
-        if (!canvas) return;
-        
-        const ctx = canvas.getContext('2d');
-        const width = canvas.width;
-        const height = canvas.height;
-        
-        let time = 0;
-        
-        const animate = () => {
-            // Only animate if audio is playing
-            if (!this.mysteryAudio || this.mysteryAudio.paused) {
-                this.stopWaveformAnimation();
-                return;
-            }
-            
-            ctx.clearRect(0, 0, width, height);
-            
-            // Create bird-like sound wave pattern
-            ctx.strokeStyle = '#2d5016';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            
-            const centerY = height / 2;
-            
-            // Create multiple frequency components like real bird sounds
-            for (let x = 0; x < width; x += 1) {
-                let y = centerY;
-                
-                // Primary frequency (main melody)
-                y += Math.sin((x * 0.03) + (time * 0.08)) * 25;
-                
-                // Secondary frequency (harmonics)
-                y += Math.sin((x * 0.06) + (time * 0.12)) * 12;
-                
-                // Tertiary frequency (trill effect)
-                y += Math.sin((x * 0.15) + (time * 0.25)) * 8;
-                
-                // Add some randomness for natural variation
-                y += Math.sin((x * 0.01) + (time * 0.05)) * 5;
-                
-                if (x === 0) {
-                    ctx.moveTo(x, y);
-                } else {
-                    ctx.lineTo(x, y);
-                }
-            }
-            
-            ctx.stroke();
-            
-            // Add subtle background pattern
-            ctx.strokeStyle = 'rgba(45, 80, 22, 0.1)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            for (let x = 0; x < width; x += 4) {
-                const y = centerY + Math.sin((x * 0.02) + (time * 0.03)) * 15;
-                if (x === 0) {
-                    ctx.moveTo(x, y);
-                } else {
-                    ctx.lineTo(x, y);
-                }
-            }
-            ctx.stroke();
-            
-            time += 0.1;
-            this.waveformAnimation = requestAnimationFrame(animate);
-        };
-        
-        animate();
-    }
-    
-    stopWaveformAnimation() {
-        if (this.waveformAnimation) {
-            cancelAnimationFrame(this.waveformAnimation);
-            this.waveformAnimation = null;
-        }
-        
-        // Reset to static waveform
-        this.initWaveformVisualization();
-    }
-    
     createModalSystem() {
         // Create modal if it doesn't exist
         if (!document.getElementById('activityModal')) {
@@ -441,74 +326,100 @@ class BirdLearningGame {
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
         
-        modalTitle.innerHTML = '<span style="color: #C0483A;">🎵 PHASE 2 ACTIVE - Birdsong Detectives Challenge</span>';
+        modalTitle.innerHTML = '🕵️ <span style="color: #C0483A;">Birdsong Detectives Challenge</span>';
         modalBody.innerHTML = `
             <div class="birdsong-detective-activity">
                 <div class="curriculum-info">
-                    <div class="standard-badge">MS-LS1-8 & MS-LS2-2</div>
+                    <div class="standard-badge">📚 MS-LS1-8 & MS-LS2-2</div>
                     <div class="objective-text">Learning: Use scientific investigation to analyze sensory data and ecosystem patterns</div>
                 </div>
                 
                 <div class="detective-intro">
-                    <h3>Welcome, Detective!</h3>
-                    <p>Your mission: Use your detective skills to identify birds by their sounds and solve the mystery of the missing songbird. This is a real scientific investigation following the scientific method!</p>
+                    <h3>🕵️ Welcome, Detective!</h3>
+                    <p>Hey there, bird detective! Ready for an exciting adventure? We've got a mystery on our hands - a beautiful songbird has been spotted in the area, and we need your help to identify it. Think of yourself as a real scientist using the scientific method to solve this puzzle!</p>
                 </div>
                 
                 <div class="detective-mission">
-                    <h4>Mission Briefing</h4>
+                    <h4>📋 Your Mission</h4>
                     <div class="mission-story">
-                        <p><strong>Case:</strong> A rare songbird has been spotted in the area, but we need your help to identify it and understand its behavior patterns.</p>
+                        <p><strong>The Mystery:</strong> A rare songbird has been spotted in the area, but we need your help to identify it and understand its behavior patterns.</p>
                         <p><strong>Your Task:</strong> Follow the scientific method to gather evidence and solve this mystery!</p>
                     </div>
                     <ol>
-                        <li><strong>Observe:</strong> Listen to the mystery bird sound</li>
-                        <li><strong>Hypothesize:</strong> Make predictions about the bird's identity</li>
-                        <li><strong>Investigate:</strong> Compare with known bird sounds</li>
-                        <li><strong>Analyze:</strong> Record your findings in your detective journal</li>
-                        <li><strong>Report:</strong> Submit your scientific conclusions</li>
+                        <li>🎧 <strong>Listen:</strong> Hear the mystery bird sound</li>
+                        <li>🔍 <strong>Think:</strong> Make predictions about the bird's identity</li>
+                        <li>📝 <strong>Compare:</strong> Listen to known bird sounds</li>
+                        <li>📊 <strong>Analyze:</strong> Record your findings</li>
+                        <li>📤 <strong>Report:</strong> Submit your scientific conclusions</li>
                     </ol>
                 </div>
                 
                 <div class="detective-tools">
-                    <button class="detective-btn" onclick="game.startMission()">Start Investigation</button>
-                    <button class="detective-btn" onclick="game.openJournal()">Detective Journal</button>
+                    <button class="detective-btn" onclick="game.startMission()">🚀 Start Investigation</button>
+                    <button class="detective-btn" onclick="game.openJournal()">📖 Detective Journal</button>
                 </div>
                 
                 <div class="mission-progress" style="display: none;">
-                    <h4>Investigation Progress</h4>
+                    <h4>🎯 Investigation Progress</h4>
                     <div class="progress-steps">
-                        <div class="step" id="step-observe">Listen to sound</div>
-                        <div class="step" id="step-hypothesize">Form hypothesis</div>
-                        <div class="step" id="step-investigate">Record findings</div>
-                        <div class="step" id="step-analyze">Analyze data</div>
-                        <div class="step" id="step-report">Submit report</div>
+                        <div class="step" id="step-observe">
+                            <div class="progress-node"></div>
+                            <h5>Listen</h5>
+                            <p>Hear the sound</p>
+                        </div>
+                        <div class="step" id="step-hypothesize">
+                            <div class="progress-node"></div>
+                            <h5>Think</h5>
+                            <p>Form hypothesis</p>
+                        </div>
+                        <div class="step" id="step-investigate">
+                            <div class="progress-node"></div>
+                            <h5>Compare</h5>
+                            <p>Record findings</p>
+                        </div>
+                        <div class="step" id="step-analyze">
+                            <div class="progress-node"></div>
+                            <h5>Analyze</h5>
+                            <p>Analyze data</p>
+                        </div>
+                        <div class="step" id="step-report">
+                            <div class="progress-node"></div>
+                            <h5>Report</h5>
+                            <p>Submit report</p>
+                        </div>
                     </div>
                     
                     <div class="mystery-sound-section">
-                        <h5>Listen to the Evidence</h5>
+                        <h5>🎧 Mystery Sound Evidence</h5>
                         <p class="sound-instructions">Listen carefully to this mystery bird sound. Pay attention to the pitch, rhythm, and any patterns you notice. You can pause, resume, or replay it as many times as you need!</p>
                         <div id="audioStatus" style="display: none; background: #fff3cd; border: 1px solid #ffeaa7; padding: 0.5rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.9rem;">
-                            Using synthetic sound (audio file not found)
+                            🔊 Using synthetic sound (audio file not found)
                         </div>
-                        
                         <div class="audio-player">
                             <div class="waveform-visualization">
-                                <canvas id="waveformCanvas" width="400" height="60"></canvas>
+                                <div class="waveform-bars">
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                    <div class="waveform-bar"></div>
+                                </div>
                             </div>
                             <div class="playback-controls">
-                                <button class="play-mystery-sound" onclick="game.playMysterySound()">
-                                    <span class="play-icon"></span>
-                                    Play Mystery Sound
-                                </button>
-                                <div class="playback-time">00:00 / 00:00</div>
+                                <button class="play-mystery-sound" onclick="game.playMysterySound()">🔊 Play Evidence</button>
                             </div>
                         </div>
                         
                         <div class="hypothesis-form" style="display: none;" id="hypothesisForm">
-                            <h6>Your Hypothesis</h6>
+                            <h6>🔬 What Do You Think?</h6>
                             <p class="hypothesis-instructions">Based on what you heard, what do you think this bird is? Use your observation skills and describe what evidence supports your hypothesis.</p>
                             <textarea id="hypothesisInput" placeholder="What do you think this bird is? Why? What evidence supports your hypothesis? Consider: pitch, rhythm, complexity, and any patterns you notice." rows="4"></textarea>
-                            <button class="submit-hypothesis" onclick="game.submitHypothesis()">Submit Hypothesis</button>
+                            <button class="submit-hypothesis" onclick="game.submitHypothesis()">🔬 Submit Your Thoughts</button>
                         </div>
                         
                         <div class="hypothesis-feedback" style="display: none;" id="hypothesisFeedback">
@@ -522,11 +433,6 @@ class BirdLearningGame {
         modal.classList.add('show');
         modal.style.display = 'flex';
         console.log('Modal displayed for: birdsong-detective');
-        
-        // Initialize waveform visualization after modal is shown
-        setTimeout(() => {
-            this.initWaveformVisualization();
-        }, 100);
         
         // Debug: Check if buttons are created
         setTimeout(() => {
@@ -561,11 +467,8 @@ class BirdLearningGame {
         if (this.mysteryAudio && !this.mysteryAudio.paused) {
             // Audio is playing, so pause it
             this.mysteryAudio.pause();
-            btn.innerHTML = '<span class="play-icon"></span>Resume Evidence';
+            btn.innerHTML = '▶️ Resume Evidence';
             btn.onclick = () => this.playMysterySound();
-            
-            // Stop waveform animation
-            this.stopWaveformAnimation();
             return;
         }
         
@@ -573,11 +476,8 @@ class BirdLearningGame {
         if (this.mysteryAudio && this.mysteryAudio.paused && this.mysteryAudio.currentTime > 0) {
             // Audio is paused, so resume it
             this.mysteryAudio.play().then(() => {
-                btn.innerHTML = '<span class="play-icon"></span>Pause Evidence';
+                btn.innerHTML = '⏸️ Pause Evidence';
                 btn.onclick = () => this.playMysterySound();
-                
-                // Resume waveform animation
-                this.animateWaveform();
             });
             return;
         }
@@ -595,16 +495,6 @@ class BirdLearningGame {
                 this.onMysterySoundEnded();
             });
             
-            // Add timeupdate event for timer
-            this.mysteryAudio.addEventListener('timeupdate', () => {
-                this.updateAudioTimer();
-            });
-            
-            // Add loadedmetadata event to set duration
-            this.mysteryAudio.addEventListener('loadedmetadata', () => {
-                this.updateAudioTimer();
-            });
-            
             this.mysteryAudio.addEventListener('error', (e) => {
                 console.log('Audio file not found, using fallback:', e);
                 this.useFallbackSound();
@@ -617,11 +507,8 @@ class BirdLearningGame {
         
         // Play the audio
         this.mysteryAudio.play().then(() => {
-            btn.innerHTML = '<span class="play-icon"></span>Pause Evidence';
+            btn.innerHTML = '⏸️ Pause Evidence';
             btn.onclick = () => this.playMysterySound();
-            
-            // Start waveform animation
-            this.animateWaveform();
             
             // Mark as completed and show hypothesis form
             this.mysterySoundPlayed = true;
@@ -674,33 +561,11 @@ class BirdLearningGame {
         }
     }
     
-    updateAudioTimer() {
-        const timerElement = document.querySelector('.playback-time');
-        if (timerElement && this.mysteryAudio) {
-            const current = this.formatTime(this.mysteryAudio.currentTime);
-            const duration = this.formatTime(this.mysteryAudio.duration || 0);
-            timerElement.textContent = `${current} / ${duration}`;
-        }
-    }
-    
-    formatTime(seconds) {
-        if (isNaN(seconds) || seconds === 0) return '00:00';
-        const mins = Math.floor(seconds / 60);
-        const secs = Math.floor(seconds % 60);
-        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-    }
-    
     onMysterySoundEnded() {
         const btn = document.querySelector('.play-mystery-sound');
         
-        btn.innerHTML = '<span class="play-icon"></span>Replay Evidence';
+        btn.innerHTML = '🔄 Replay Evidence';
         btn.onclick = () => this.playMysterySound();
-        
-        // Stop waveform animation
-        this.stopWaveformAnimation();
-        
-        // Update timer to show completed state
-        this.updateAudioTimer();
     }
     
     useFallbackSound() {
@@ -782,12 +647,11 @@ class BirdLearningGame {
     updateStep(stepId) {
         const stepElement = document.getElementById(stepId);
         if (stepElement) {
-            stepElement.classList.add('completed');
-            // Update the icon
-            const icon = stepElement.textContent.charAt(0);
-            if (icon !== '✅') {
-                stepElement.textContent = '✅' + stepElement.textContent.substring(1);
+            const progressNode = stepElement.querySelector('.progress-node');
+            if (progressNode) {
+                progressNode.classList.add('completed');
             }
+            stepElement.classList.add('completed');
         }
     }
     
@@ -817,9 +681,9 @@ class BirdLearningGame {
         
         const feedback = document.getElementById('hypothesisFeedback');
         feedback.innerHTML = `
-            <h6>🎉 Excellent Detective Work!</h6>
+            <h6>🎉 Great Thinking!</h6>
             <p><strong>Your Hypothesis:</strong> "${hypothesis}"</p>
-            <p><strong>Scientific Analysis:</strong> Your observation skills are excellent! This sound pattern suggests a bird that uses complex vocalizations for territory marking and mate attraction.</p>
+            <p><strong>What We're Learning:</strong> Your observation skills are excellent! This sound pattern suggests a bird that uses complex vocalizations for territory marking and mate attraction.</p>
             <p><strong>Key Observations:</strong></p>
             <ul>
                 <li>✅ Complex melodic pattern with rising and falling notes</li>
@@ -846,7 +710,7 @@ class BirdLearningGame {
         const feedback = document.getElementById('hypothesisFeedback');
         feedback.innerHTML += `
             <div class="investigation-phase">
-                <h6>🔍 Investigation Phase</h6>
+                <h6>🔍 Time to Investigate!</h6>
                 <p>Based on your hypothesis, let's compare this mystery sound with known bird calls to identify it!</p>
                 <div class="investigation-tools">
                     <button class="investigate-btn" onclick="game.compareSounds()">🎵 Compare with Known Birds</button>
@@ -893,14 +757,14 @@ class BirdLearningGame {
         });
         
         resultsDiv.innerHTML = `
-            <h6>🎵 Sound Comparison Analysis</h6>
+            <h6>🎵 Let's Compare Sounds!</h6>
             <p>Listen to these known bird sounds and compare them to the mystery sound. Which one matches best?</p>
             <div class="sound-comparison">
                 <div class="comparison-grid">
                     ${comparisonHTML}
                 </div>
                 <div class="comparison-conclusion">
-                    <p><strong>Analysis:</strong> Compare the pitch, rhythm, and complexity of each sound to the mystery sound. Which bird's call matches most closely?</p>
+                    <p><strong>What to Look For:</strong> Compare the pitch, rhythm, and complexity of each sound to the mystery sound. Which bird's call matches most closely?</p>
                     <button class="conclusion-btn" onclick="game.revealAnswer()">🎯 Reveal the Answer</button>
                 </div>
             </div>
@@ -1013,7 +877,7 @@ class BirdLearningGame {
                 </div>
                 <h6>🎯 The Answer: ${birdData.name}!</h6>
                 <div class="answer-explanation">
-                    <p><strong>Correct Identification:</strong> The mystery sound was a ${birdData.name}!</p>
+                    <p><strong>You Found It!</strong> The mystery sound was a ${birdData.name}!</p>
                     <p><strong>Why it's a ${birdData.name}:</strong></p>
                     <ul>
                         <li>✅ ${birdData.description}</li>
@@ -1021,7 +885,7 @@ class BirdLearningGame {
                         <li>✅ ${birdData.behavior}</li>
                         <li>✅ Distinctive sound pattern that matches this species</li>
                     </ul>
-                    <p><strong>Scientific Connection:</strong> ${birdData.name}s use their songs to establish territory and communicate with other birds. The complex melody helps them share information about their location and presence in the ecosystem.</p>
+                    <p><strong>What We Learned:</strong> ${birdData.name}s use their songs to establish territory and communicate with other birds. The complex melody helps them share information about their location and presence in the ecosystem.</p>
                     <button class="final-report-btn" onclick="game.submitFinalReport()">📤 Submit Final Report</button>
                 </div>
             </div>
@@ -1059,7 +923,7 @@ class BirdLearningGame {
                 </div>
                 <div class="completion-message">
                     <p>🏆 Congratulations, Detective! You've successfully completed the Birdsong Detective Challenge using the scientific method. You've demonstrated excellent observation skills, hypothesis formation, and data analysis abilities.</p>
-                    <p><strong>Learning Achievement:</strong> You've mastered MS-LS1-8 and MS-LS2-2 standards by applying scientific investigation to analyze sensory data and understand ecosystem patterns.</p>
+                    <p><strong>What You've Learned:</strong> You've mastered MS-LS1-8 and MS-LS2-2 standards by applying scientific investigation to analyze sensory data and understand ecosystem patterns.</p>
                 </div>
                 <button class="continue-btn" onclick="game.closeModal()">✅ Mission Complete</button>
             </div>
@@ -1285,9 +1149,6 @@ class BirdLearningGame {
             this.currentComparisonAudio.currentTime = 0;
             this.currentComparisonAudio = null;
         }
-        
-        // Stop waveform animation
-        this.stopWaveformAnimation();
         
         const modal = document.getElementById('activityModal');
         modal.classList.remove('show');
@@ -1542,4 +1403,3 @@ document.addEventListener('DOMContentLoaded', function() {
     `;
     document.head.appendChild(style);
 });
-/* Cache bust: Tue Sep 23 20:27:24 EDT 2025 */
