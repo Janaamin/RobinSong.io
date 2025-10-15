@@ -417,11 +417,11 @@ class SoundIdentificationV2 {
             </div>
         `;
         
-        // Attach listeners
+        // Attach listeners with delay to ensure DOM is ready
         setTimeout(() => {
             this.attachPracticeAudio(questionData.bird);
             this.attachOptionListeners(questionData.bird);
-        }, 100);
+        }, 200);
     }
     
     renderBirdOption(birdKey) {
@@ -503,25 +503,22 @@ class SoundIdentificationV2 {
     
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log(`🎯 Attaching listeners to ${cards.length} bird cards for practice`);
+        console.log(`🎯 Attaching listeners to ${cards.length} bird cards`);
         
         cards.forEach(card => {
-            // Remove any existing listeners
-            card.replaceWith(card.cloneNode(true));
-        });
-        
-        // Re-query after cloning
-        const freshCards = document.querySelectorAll('.sound-bird-card');
-        
-        freshCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const selected = card.dataset.bird;
-                console.log(`🐦 Practice: Selected ${selected}, correct is ${correctBird}`);
+            // Remove any existing listeners by cloning
+            const newCard = card.cloneNode(true);
+            card.parentNode.replaceChild(newCard, card);
+            
+            // Add fresh event listener
+            newCard.addEventListener('click', () => {
+                const selected = newCard.dataset.bird;
+                console.log(`🐦 Selected: ${selected}, Correct: ${correctBird}`);
                 this.checkPracticeAnswer(selected, correctBird);
             });
             
-            // Add visual feedback on click
-            card.style.cursor = 'pointer';
+            // Visual feedback
+            newCard.style.cursor = 'pointer';
         });
     }
     
@@ -695,11 +692,11 @@ class SoundIdentificationV2 {
         // Start timer
         this.startMasteryTimer();
         
-        // Attach listeners
+        // Attach listeners with delay to ensure DOM is ready
         setTimeout(() => {
             this.attachMasteryAudio(questionData.bird);
             this.attachMasteryOptionListeners(questionData.bird);
-        }, 100);
+        }, 200);
     }
     
     startMasteryTimer() {
@@ -776,17 +773,14 @@ class SoundIdentificationV2 {
         console.log(`🏆 Attaching listeners to ${cards.length} bird cards for mastery`);
         
         cards.forEach(card => {
-            // Remove any existing listeners
-            card.replaceWith(card.cloneNode(true));
-        });
-        
-        // Re-query after cloning
-        const freshCards = document.querySelectorAll('.sound-bird-card');
-        
-        freshCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const selected = card.dataset.bird;
-                console.log(`🐦 Mastery: Selected ${selected}, correct is ${correctBird}`);
+            // Remove any existing listeners by cloning
+            const newCard = card.cloneNode(true);
+            card.parentNode.replaceChild(newCard, card);
+            
+            // Add fresh event listener
+            newCard.addEventListener('click', () => {
+                const selected = newCard.dataset.bird;
+                console.log(`🐦 Mastery selected: ${selected}, Correct: ${correctBird}`);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -796,8 +790,8 @@ class SoundIdentificationV2 {
                 this.checkMasteryAnswer(selected, correctBird);
             });
             
-            // Add visual feedback on click
-            card.style.cursor = 'pointer';
+            // Visual feedback
+            newCard.style.cursor = 'pointer';
         });
     }
     
