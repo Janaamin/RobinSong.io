@@ -131,12 +131,17 @@ class SoundIdentificationV2 {
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
                     <!-- Top Navigation Bar (matching Birdsong Detective) -->
-                    <div class="sound-challenge-header">
-                        <div style="display: flex; align-items: center; gap: 1rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="color: #2C5530;">
-                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                            </svg>
-                            <h2 class="sound-challenge-title">Sound Identification Master</h2>
+                    <div class="sound-modal-nav">
+                        <div class="sound-modal-brand">
+                            <div class="sound-modal-brand-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </div>
+                            <div class="sound-modal-brand-text">
+                                <h2>Sound Identification Master</h2>
+                                <p>Develop your bird call recognition skills</p>
+                            </div>
                         </div>
                         <button class="sound-close-btn" onclick="window.soundIdentificationV2.closeChallenge()">×</button>
                     </div>
@@ -1209,11 +1214,30 @@ class SoundIdentificationV2 {
     }
     
     /**
-     * Update progress (internal tracking only, no visual progress bar like Birdsong Detective)
+     * Update progress bar
      */
     updateProgress() {
-        // Progress tracking for internal state only
-        // No UI update needed as we removed the progress bar to match Birdsong Detective
+        let progress = 0;
+        const totalSteps = this.learningQuestions.length + this.practiceQuestions.length + this.masteryQuestions.length;
+        let completedSteps = 0;
+        
+        if (this.state.phase === 'learning') {
+            completedSteps = this.state.currentQuestion;
+        } else if (this.state.phase === 'practice') {
+            completedSteps = this.learningQuestions.length + this.state.currentQuestion;
+        } else if (this.state.phase === 'mastery') {
+            completedSteps = this.learningQuestions.length + this.practiceQuestions.length + this.state.currentQuestion;
+        } else if (this.state.phase === 'results') {
+            completedSteps = totalSteps;
+        }
+        
+        progress = (completedSteps / totalSteps) * 100;
+        
+        const fill = document.getElementById('soundProgressFill');
+        const text = document.getElementById('soundProgressText');
+        
+        if (fill) fill.style.width = `${progress}%`;
+        if (text) text.textContent = `${Math.round(progress)}%`;
     }
     
     /**

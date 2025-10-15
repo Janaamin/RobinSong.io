@@ -29,7 +29,7 @@
 }
 
 /* =====================================================
-   IMMERSIVE MODAL (matching Birdsong Detective)
+   IMMERSIVE MODAL (matching Birdsong Detective exactly)
    ===================================================== */
 
 #activityModal.sound-immersive {
@@ -38,13 +38,14 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     z-index: 99999;
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 
+/* Hide default modal header and close button */
 #activityModal.sound-immersive .modal-header,
 #activityModal.sound-immersive .modal-close {
     display: none !important;
@@ -83,33 +84,54 @@
 }
 
 /* =====================================================
-   HEADER & PROGRESS (matching Birdsong Detective)
+   TOP NAVIGATION BAR (matching Birdsong Detective exactly)
    ===================================================== */
 
-.sound-challenge-header {
+.sound-modal-nav {
     position: sticky;
     top: 0;
     left: 0;
     right: 0;
+    height: 70px;
     background: #ffffff;
     border-bottom: 2px solid #e0e0e0;
-    padding: var(--sound-space-lg) var(--sound-space-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sound-space-xl);
     z-index: 100;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
-.sound-challenge-title {
-    font-family: var(--sound-font-heading);
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--sound-primary);
-    margin: 0;
+.sound-modal-brand {
     display: flex;
     align-items: center;
-    gap: var(--sound-space-sm);
+    gap: var(--sound-space-md);
+}
+
+.sound-modal-brand-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2C5530 0%, #3d7545 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.sound-modal-brand-text h2 {
+    font-size: 1.25rem;
+    color: var(--sound-primary);
+    margin: 0;
+    font-weight: 700;
+}
+
+.sound-modal-brand-text p {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0;
 }
 
 .sound-close-btn {
@@ -164,7 +186,7 @@
 }
 
 /* =====================================================
-   SCROLLABLE CONTENT (matching Birdsong Detective)
+   SCROLLABLE CONTENT (matching Birdsong Detective exactly)
    ===================================================== */
 
 .sound-content-scroll {
