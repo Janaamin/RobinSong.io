@@ -503,12 +503,25 @@ class SoundIdentificationV2 {
     
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
+        console.log(`🎯 Attaching listeners to ${cards.length} bird cards for practice`);
         
         cards.forEach(card => {
-            card.onclick = () => {
+            // Remove any existing listeners
+            card.replaceWith(card.cloneNode(true));
+        });
+        
+        // Re-query after cloning
+        const freshCards = document.querySelectorAll('.sound-bird-card');
+        
+        freshCards.forEach(card => {
+            card.addEventListener('click', () => {
                 const selected = card.dataset.bird;
+                console.log(`🐦 Practice: Selected ${selected}, correct is ${correctBird}`);
                 this.checkPracticeAnswer(selected, correctBird);
-            };
+            });
+            
+            // Add visual feedback on click
+            card.style.cursor = 'pointer';
         });
     }
     
@@ -760,10 +773,20 @@ class SoundIdentificationV2 {
     
     attachMasteryOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
+        console.log(`🏆 Attaching listeners to ${cards.length} bird cards for mastery`);
         
         cards.forEach(card => {
-            card.onclick = () => {
+            // Remove any existing listeners
+            card.replaceWith(card.cloneNode(true));
+        });
+        
+        // Re-query after cloning
+        const freshCards = document.querySelectorAll('.sound-bird-card');
+        
+        freshCards.forEach(card => {
+            card.addEventListener('click', () => {
                 const selected = card.dataset.bird;
+                console.log(`🐦 Mastery: Selected ${selected}, correct is ${correctBird}`);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -771,7 +794,10 @@ class SoundIdentificationV2 {
                 }
                 
                 this.checkMasteryAnswer(selected, correctBird);
-            };
+            });
+            
+            // Add visual feedback on click
+            card.style.cursor = 'pointer';
         });
     }
     
