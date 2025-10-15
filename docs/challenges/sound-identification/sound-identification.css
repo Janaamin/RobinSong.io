@@ -33,7 +33,7 @@
    ===================================================== */
 
 /* Make modal full-screen and immersive like Birdsong Detective */
-#activityModal:has(.sound-identification-challenge) {
+#activityModal.sound-immersive {
     position: fixed;
     top: 0;
     left: 0;
@@ -47,13 +47,13 @@
 }
 
 /* Hide default modal elements */
-#activityModal:has(.sound-identification-challenge) .modal-header,
-#activityModal:has(.sound-identification-challenge) .modal-close,
-#activityModal:has(.sound-identification-challenge) #closeModal {
+#activityModal.sound-immersive .modal-header,
+#activityModal.sound-immersive .modal-close,
+#activityModal.sound-immersive #closeModal {
     display: none !important;
 }
 
-#activityModal:has(.sound-identification-challenge) .modal-content {
+#activityModal.sound-immersive .modal-content {
     width: 100%;
     height: 100%;
     max-width: none;
@@ -62,7 +62,7 @@
     box-shadow: none;
 }
 
-#activityModal:has(.sound-identification-challenge) .modal-body {
+#activityModal.sound-immersive .modal-body {
     padding: 0;
     height: 100%;
     overflow: visible;

@@ -116,6 +116,9 @@ class SoundIdentificationV2 {
             return;
         }
         
+        // Add immersive class to modal
+        modal.classList.add('sound-immersive');
+        
         // Set modal title
         const modalTitle = document.getElementById('modalTitle');
         if (modalTitle) {
@@ -505,6 +508,13 @@ class SoundIdentificationV2 {
     checkPracticeAnswer(selected, correct) {
         const isCorrect = selected === correct;
         
+        // Stop any currently playing audio immediately
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
+        }
+        
         // Store attempt
         this.state.attempts.push({
             phase: 'practice',
@@ -569,13 +579,6 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
-        }
-        
-        // Stop any currently playing audio when moving to next question
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
         }
         
         // Move to next question or phase
@@ -769,6 +772,13 @@ class SoundIdentificationV2 {
         const isCorrect = selected === correct;
         const timeSpent = Date.now() - this.state.phaseStartTime;
         
+        // Stop any currently playing audio immediately
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
+        }
+        
         // Store attempt
         this.state.attempts.push({
             phase: 'mastery',
@@ -840,13 +850,6 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
-        }
-        
-        // Stop any currently playing audio when moving to next question
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
         }
         
         // Move to next question or results
@@ -1225,10 +1228,11 @@ class SoundIdentificationV2 {
             // Clear state
             this.clearState();
             
-            // Close modal
+            // Close modal and remove immersive class
             const modal = document.getElementById('activityModal');
             if (modal) {
                 modal.classList.remove('show');
+                modal.classList.remove('sound-immersive');
                 modal.style.display = 'none';
             }
         }
