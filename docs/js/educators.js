@@ -478,9 +478,12 @@ class BirdLearningGame {
                 break;
             case 'sound-identification':
                 // Use V2 if available, otherwise fall back to V1
+                console.log('🔍 Checking for SoundIdentificationV2:', !!window.SoundIdentificationV2);
                 if (window.SoundIdentificationV2) {
+                    console.log('✅ SoundIdentificationV2 found, launching V2');
                     this.showSoundIdentificationV2();
                 } else {
+                    console.log('❌ SoundIdentificationV2 not found, using fallback');
                     this.showSoundIdentificationActivity();
                 }
                 break;
@@ -542,17 +545,9 @@ class BirdLearningGame {
             window.soundIdentificationV2 = new window.SoundIdentificationV2(this);
         }
         
-        // Show modal - V2 handles its own UI completely
-        const modal = document.getElementById('activityModal');
+        console.log('✅ Initializing Sound Identification V2...');
         
-        if (!modal) {
-            console.error('❌ Modal not found');
-            return;
-        }
-        
-        console.log('✅ Modal found, initializing Sound Identification V2...');
-        
-        // Initialize V2 (wait for DOM to be ready)
+        // Initialize V2 (it will handle showing the modal)
         setTimeout(() => {
             window.soundIdentificationV2.initialize();
         }, 100);
