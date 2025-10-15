@@ -2238,7 +2238,26 @@ class BirdLearningGame {
         this.hypothesisSubmitted = false;
         this.currentStep = 0;
         
-        console.log('Modal closed - all sounds stopped, challenge state reset');
+        // Reset all activity buttons to their original state
+        document.querySelectorAll('.start-activity-btn').forEach(btn => {
+            const activityType = btn.getAttribute('data-activity');
+            // Reset button text based on context
+            if (btn.classList.contains('small')) {
+                btn.innerHTML = 'Start';
+            } else {
+                const activityNames = {
+                    'birdsong-detective': 'Start Challenge',
+                    'sound-identification': 'Start Quiz',
+                    'pattern-matching': 'Start Exercise',
+                    'sound-mapping': 'Create Map',
+                    'habitat-explorer': 'Explore Now'
+                };
+                btn.innerHTML = activityNames[activityType] || 'Start Activity';
+            }
+            btn.disabled = false;
+        });
+        
+        console.log('Modal closed - all sounds stopped, challenge state reset, buttons restored');
     }
     
     saveProgress() {

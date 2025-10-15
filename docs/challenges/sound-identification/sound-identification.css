@@ -29,10 +29,9 @@
 }
 
 /* =====================================================
-   MAIN CONTAINER - IMMERSIVE FULL SCREEN
+   IMMERSIVE MODAL (matching Birdsong Detective)
    ===================================================== */
 
-/* Make modal full-screen and immersive like Birdsong Detective */
 #activityModal.sound-immersive {
     position: fixed;
     top: 0;
@@ -46,10 +45,8 @@
     flex-direction: column;
 }
 
-/* Hide default modal elements */
 #activityModal.sound-immersive .modal-header,
-#activityModal.sound-immersive .modal-close,
-#activityModal.sound-immersive #closeModal {
+#activityModal.sound-immersive .modal-close {
     display: none !important;
 }
 
@@ -68,6 +65,10 @@
     overflow: visible;
 }
 
+/* =====================================================
+   MAIN CONTAINER
+   ===================================================== */
+
 .sound-identification-challenge {
     height: 100%;
     display: flex;
@@ -82,7 +83,7 @@
 }
 
 /* =====================================================
-   TOP NAVIGATION BAR (like Birdsong Detective)
+   HEADER & PROGRESS (matching Birdsong Detective)
    ===================================================== */
 
 .sound-challenge-header {
@@ -90,20 +91,19 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 70px;
     background: #ffffff;
     border-bottom: 2px solid #e0e0e0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 var(--sound-space-xl);
+    padding: var(--sound-space-lg) var(--sound-space-xl);
     z-index: 100;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .sound-challenge-title {
     font-family: var(--sound-font-heading);
-    font-size: 1.25rem;
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--sound-primary);
     margin: 0;
@@ -134,13 +134,37 @@
     transform: scale(1.05);
 }
 
-/* Progress is now in header, hide old container */
 .sound-progress-container {
-    display: none;
+    width: 100%;
+    margin-top: var(--sound-space-md);
+}
+
+.sound-progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--sound-space-sm);
+    font-size: 0.875rem;
+    color: #666;
+}
+
+.sound-progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #E0E0E0;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.sound-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sound-primary) 0%, var(--sound-secondary) 50%, var(--sound-accent) 100%);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(44, 85, 48, 0.2);
 }
 
 /* =====================================================
-   SCROLLABLE CONTENT AREA
+   SCROLLABLE CONTENT (matching Birdsong Detective)
    ===================================================== */
 
 .sound-content-scroll {
@@ -149,10 +173,13 @@
     overflow-x: hidden;
 }
 
-.sound-content {
+.sound-content-wrapper {
     max-width: 900px;
     margin: 0 auto;
     padding: var(--sound-space-xl) var(--sound-space-xl);
+}
+
+.sound-content {
     animation: fadeIn 0.5s ease-out;
 }
 

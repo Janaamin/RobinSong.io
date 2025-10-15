@@ -116,7 +116,7 @@ class SoundIdentificationV2 {
             return;
         }
         
-        // Add immersive class to modal
+        // Add immersive class (matching Birdsong Detective)
         modal.classList.add('sound-immersive');
         
         // Set modal title
@@ -125,12 +125,12 @@ class SoundIdentificationV2 {
             modalTitle.innerHTML = '🎵 Bird Sound Identification Master';
         }
         
-        // Create content container
+        // Create content container (matching Birdsong Detective structure)
         const modalBody = document.getElementById('modalBody');
         if (modalBody) {
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
-                    <!-- Top Navigation Bar (like Birdsong Detective) -->
+                    <!-- Top Navigation Bar (matching Birdsong Detective) -->
                     <div class="sound-challenge-header">
                         <div style="display: flex; align-items: center; gap: 1rem;">
                             <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="color: #2C5530;">
@@ -143,8 +143,10 @@ class SoundIdentificationV2 {
                     
                     <!-- Scrollable Content Area -->
                     <div class="sound-content-scroll">
-                        <div class="sound-content" id="soundContent">
-                            <!-- Content will be dynamically inserted here -->
+                        <div class="sound-content-wrapper">
+                            <div class="sound-content" id="soundContent">
+                                <!-- Content will be dynamically inserted here -->
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1207,11 +1209,11 @@ class SoundIdentificationV2 {
     }
     
     /**
-     * Update progress (no visual progress bar needed)
+     * Update progress (internal tracking only, no visual progress bar like Birdsong Detective)
      */
     updateProgress() {
         // Progress tracking for internal state only
-        // No UI update needed as we removed the progress bar
+        // No UI update needed as we removed the progress bar to match Birdsong Detective
     }
     
     /**
