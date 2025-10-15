@@ -503,22 +503,16 @@ class SoundIdentificationV2 {
     
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log(`🎯 Attaching listeners to ${cards.length} bird cards`);
+        console.log(`🎯 Attaching listeners to ${cards.length} bird cards for practice`);
         
         cards.forEach(card => {
-            // Remove any existing listeners by cloning
-            const newCard = card.cloneNode(true);
-            card.parentNode.replaceChild(newCard, card);
-            
-            // Add fresh event listener
-            newCard.addEventListener('click', () => {
-                const selected = newCard.dataset.bird;
-                console.log(`🐦 Selected: ${selected}, Correct: ${correctBird}`);
+            card.style.cursor = 'pointer';
+            card.onclick = (e) => {
+                e.stopPropagation();
+                const selected = card.dataset.bird;
+                console.log(`🐦 Practice selected: ${selected}, Correct: ${correctBird}`);
                 this.checkPracticeAnswer(selected, correctBird);
-            });
-            
-            // Visual feedback
-            newCard.style.cursor = 'pointer';
+            };
         });
     }
     
@@ -773,13 +767,10 @@ class SoundIdentificationV2 {
         console.log(`🏆 Attaching listeners to ${cards.length} bird cards for mastery`);
         
         cards.forEach(card => {
-            // Remove any existing listeners by cloning
-            const newCard = card.cloneNode(true);
-            card.parentNode.replaceChild(newCard, card);
-            
-            // Add fresh event listener
-            newCard.addEventListener('click', () => {
-                const selected = newCard.dataset.bird;
+            card.style.cursor = 'pointer';
+            card.onclick = (e) => {
+                e.stopPropagation();
+                const selected = card.dataset.bird;
                 console.log(`🐦 Mastery selected: ${selected}, Correct: ${correctBird}`);
                 
                 // Stop timer
@@ -788,10 +779,7 @@ class SoundIdentificationV2 {
                 }
                 
                 this.checkMasteryAnswer(selected, correctBird);
-            });
-            
-            // Visual feedback
-            newCard.style.cursor = 'pointer';
+            };
         });
     }
     
