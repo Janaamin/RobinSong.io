@@ -580,6 +580,13 @@ class SoundIdentificationV2 {
             modal.remove();
         }
         
+        // Stop any currently playing audio
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
+        }
+        
         // Move to next question or phase
         this.state.currentQuestion++;
         
@@ -842,6 +849,13 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
+        }
+        
+        // Stop any currently playing audio
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
         }
         
         // Move to next question or results
