@@ -29,21 +29,51 @@
 }
 
 /* =====================================================
-   MAIN CONTAINER
+   MAIN CONTAINER - IMMERSIVE FULL SCREEN
    ===================================================== */
 
-.sound-identification-challenge {
-    min-height: 100vh;
+/* Make modal full-screen and immersive like Birdsong Detective */
+#activityModal:has(.sound-identification-challenge) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     background: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%);
-    padding: 0;
-    font-family: var(--sound-font-body);
-    user-select: none;
+    z-index: 99999;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-/* Hide default modal close button when Sound ID is active */
-body:has(.sound-identification-challenge) #activityModal .modal-close,
-body:has(.sound-identification-challenge) #closeModal {
+/* Hide default modal elements */
+#activityModal:has(.sound-identification-challenge) .modal-header,
+#activityModal:has(.sound-identification-challenge) .modal-close,
+#activityModal:has(.sound-identification-challenge) #closeModal {
     display: none !important;
+}
+
+#activityModal:has(.sound-identification-challenge) .modal-content {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#activityModal:has(.sound-identification-challenge) .modal-body {
+    padding: 0;
+    height: 100%;
+    overflow: visible;
+}
+
+.sound-identification-challenge {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sound-font-body);
+    user-select: none;
 }
 
 .sound-identification-challenge input,
@@ -52,25 +82,28 @@ body:has(.sound-identification-challenge) #closeModal {
 }
 
 /* =====================================================
-   HEADER & PROGRESS
+   TOP NAVIGATION BAR (like Birdsong Detective)
    ===================================================== */
 
 .sound-challenge-header {
-    background: white;
-    border-radius: 0;
-    padding: var(--sound-space-lg) var(--sound-space-xl);
-    margin-bottom: 0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #ffffff;
+    border-bottom: 2px solid #e0e0e0;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: var(--sound-space-md);
+    justify-content: space-between;
+    padding: 0 var(--sound-space-xl);
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
 .sound-challenge-title {
     font-family: var(--sound-font-heading);
-    font-size: 1.75rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--sound-primary);
     margin: 0;
@@ -80,13 +113,13 @@ body:has(.sound-identification-challenge) #closeModal {
 }
 
 .sound-close-btn {
-    background: none;
-    border: 2px solid var(--sound-border);
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: transparent;
+    border: 2px solid #e0e0e0;
     color: #666;
     font-size: 1.5rem;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s;
     display: flex;
@@ -95,43 +128,26 @@ body:has(.sound-identification-challenge) #closeModal {
 }
 
 .sound-close-btn:hover {
+    background: #fee;
     border-color: var(--sound-error);
     color: var(--sound-error);
-    transform: rotate(90deg);
+    transform: scale(1.05);
 }
 
+/* Progress is now in header, hide old container */
 .sound-progress-container {
-    width: 100%;
-    margin-top: var(--sound-space-md);
-}
-
-.sound-progress-label {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: var(--sound-space-sm);
-    font-size: 0.875rem;
-    color: #666;
-}
-
-.sound-progress-bar {
-    width: 100%;
-    height: 12px;
-    background: #E0E0E0;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
-}
-
-.sound-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--sound-primary) 0%, var(--sound-secondary) 50%, var(--sound-accent) 100%);
-    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 4px rgba(44, 85, 48, 0.2);
+    display: none;
 }
 
 /* =====================================================
-   CONTENT CONTAINER
+   SCROLLABLE CONTENT AREA
    ===================================================== */
+
+.sound-content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
 
 .sound-content {
     max-width: 900px;

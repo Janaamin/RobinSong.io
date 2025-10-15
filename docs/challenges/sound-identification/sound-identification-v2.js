@@ -127,31 +127,22 @@ class SoundIdentificationV2 {
         if (modalBody) {
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
-                    <!-- Header with progress -->
+                    <!-- Top Navigation Bar (like Birdsong Detective) -->
                     <div class="sound-challenge-header">
-                        <h2 class="sound-challenge-title">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="color: #2C5530;">
                                 <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
                             </svg>
-                            Sound Identification Master
-                        </h2>
+                            <h2 class="sound-challenge-title">Sound Identification Master</h2>
+                        </div>
                         <button class="sound-close-btn" onclick="window.soundIdentificationV2.closeChallenge()">×</button>
                     </div>
                     
-                    <!-- Progress Bar -->
-                    <div class="sound-progress-container">
-                        <div class="sound-progress-label">
-                            <span>Progress</span>
-                            <span id="soundProgressText">0%</span>
+                    <!-- Scrollable Content Area -->
+                    <div class="sound-content-scroll">
+                        <div class="sound-content" id="soundContent">
+                            <!-- Content will be dynamically inserted here -->
                         </div>
-                        <div class="sound-progress-bar">
-                            <div class="sound-progress-fill" id="soundProgressFill" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Content Area -->
-                    <div class="sound-content" id="soundContent">
-                        <!-- Content will be dynamically inserted here -->
                     </div>
                 </div>
             `;
@@ -514,6 +505,13 @@ class SoundIdentificationV2 {
     checkPracticeAnswer(selected, correct) {
         const isCorrect = selected === correct;
         
+        // Stop any currently playing audio immediately
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
+        }
+        
         // Store attempt
         this.state.attempts.push({
             phase: 'practice',
@@ -578,13 +576,6 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
-        }
-        
-        // Stop any currently playing audio
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
         }
         
         // Move to next question or phase
@@ -778,6 +769,13 @@ class SoundIdentificationV2 {
         const isCorrect = selected === correct;
         const timeSpent = Date.now() - this.state.phaseStartTime;
         
+        // Stop any currently playing audio immediately
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
+        }
+        
         // Store attempt
         this.state.attempts.push({
             phase: 'mastery',
@@ -849,13 +847,6 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
-        }
-        
-        // Stop any currently playing audio
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
         }
         
         // Move to next question or results
@@ -1158,9 +1149,9 @@ class SoundIdentificationV2 {
     }
     
     scrollToTop() {
-        const content = document.getElementById('soundContent');
-        if (content) {
-            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const scrollContainer = document.querySelector('.sound-content-scroll');
+        if (scrollContainer) {
+            scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
     
@@ -1213,30 +1204,11 @@ class SoundIdentificationV2 {
     }
     
     /**
-     * Update progress bar
+     * Update progress (no visual progress bar needed)
      */
     updateProgress() {
-        let progress = 0;
-        const totalSteps = this.learningQuestions.length + this.practiceQuestions.length + this.masteryQuestions.length;
-        let completedSteps = 0;
-        
-        if (this.state.phase === 'learning') {
-            completedSteps = this.state.currentQuestion;
-        } else if (this.state.phase === 'practice') {
-            completedSteps = this.learningQuestions.length + this.state.currentQuestion;
-        } else if (this.state.phase === 'mastery') {
-            completedSteps = this.learningQuestions.length + this.practiceQuestions.length + this.state.currentQuestion;
-        } else if (this.state.phase === 'results') {
-            completedSteps = totalSteps;
-        }
-        
-        progress = (completedSteps / totalSteps) * 100;
-        
-        const fill = document.getElementById('soundProgressFill');
-        const text = document.getElementById('soundProgressText');
-        
-        if (fill) fill.style.width = `${progress}%`;
-        if (text) text.textContent = `${Math.round(progress)}%`;
+        // Progress tracking for internal state only
+        // No UI update needed as we removed the progress bar
     }
     
     /**

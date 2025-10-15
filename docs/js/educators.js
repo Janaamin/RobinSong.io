@@ -356,20 +356,15 @@ class BirdLearningGame {
     addLoadingStates() {
         // Add loading states to buttons
         document.querySelectorAll('.start-activity-btn').forEach(btn => {
-            // Store original content as data attribute
-            if (!btn.dataset.originalContent) {
-                btn.dataset.originalContent = btn.innerHTML;
-            }
-            
             btn.addEventListener('click', function() {
+                const originalContent = this.innerHTML;
                 this.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Loading...';
                 this.disabled = true;
                 
-                // Reset after modal opens
                 setTimeout(() => {
-                    this.innerHTML = this.dataset.originalContent;
+                    this.innerHTML = originalContent;
                     this.disabled = false;
-                }, 500);
+                }, 1500);
             });
         });
     }
@@ -489,7 +484,7 @@ class BirdLearningGame {
                     this.showSoundIdentificationV2();
                 } else {
                     console.log('❌ SoundIdentificationV2 not found, using fallback');
-                    this.showSoundIdentificationActivity();
+                this.showSoundIdentificationActivity();
                 }
                 break;
             case 'pattern-matching':
