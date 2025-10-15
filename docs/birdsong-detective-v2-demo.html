@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birdsong Detective Challenge V2.0 - Demo</title>
+    <link rel="stylesheet" href="css/birdsong-detective-v2.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2C5530;
+        }
+        
+        .demo-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .demo-header p {
+            font-size: 1.2rem;
+            color: #757575;
+        }
+        
+        .demo-badge {
+            display: inline-block;
+            background: #FFB347;
+            color: #2C5530;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>🦜 Birdsong Detective Challenge V2.0</h1>
+        <div class="demo-badge">🎨 Professional Design System Demo</div>
+        <p>Comprehensive UI/UX Component Library</p>
+    </div>
+
+    <div class="birdsong-detective-v2">
+        <div class="detective-container">
+            
+            <!-- Section 1: Progress System -->
+            <section class="detective-card detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">1. Progress Tracking System</h2>
+                    <p class="detective-card-subtitle">Visual progress indicators for educational journeys</p>
+                </div>
+                
+                <div class="detective-mb-4">
+                    <h4 class="detective-mb-2">Progress Bar</h4>
+                    <div class="detective-progress-bar">
+                        <div class="detective-progress-fill" style="width: 65%;"></div>
+                    </div>
+                    <p class="detective-text-secondary detective-mt-1" style="font-size: 0.875rem;">65% Complete - Keep going!</p>
+                </div>
+                
+                <div>
+                    <h4 class="detective-mb-3">Step Indicator</h4>
+                    <div class="detective-step-indicator">
+                        <div class="detective-step completed">
+                            <div class="detective-step-circle">✓</div>
+                            <span class="detective-step-label">Observe</span>
+                        </div>
+                        <div class="detective-step completed">
+                            <div class="detective-step-circle">✓</div>
+                            <span class="detective-step-label">Hypothesize</span>
+                        </div>
+                        <div class="detective-step active">
+                            <div class="detective-step-circle">3</div>
+                            <span class="detective-step-label">Investigate</span>
+                        </div>
+                        <div class="detective-step">
+                            <div class="detective-step-circle">4</div>
+                            <span class="detective-step-label">Analyze</span>
+                        </div>
+                        <div class="detective-step">
+                            <div class="detective-step-circle">5</div>
+                            <span class="detective-step-label">Report</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Button System -->
+            <section class="detective-card detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">2. Button System</h2>
+                    <p class="detective-card-subtitle">Consistent, accessible interactive elements</p>
+                </div>
+                
+                <div class="detective-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div>
+                        <h5 class="detective-mb-2">Primary Actions</h5>
+                        <button class="detective-btn detective-btn-primary detective-mb-2" style="width: 100%;">
+                            🎵 Play Mystery Sound
+                        </button>
+                        <button class="detective-btn detective-btn-primary detective-btn-lg" style="width: 100%;">
+                            Large Button
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h5 class="detective-mb-2">Secondary Actions</h5>
+                        <button class="detective-btn detective-btn-secondary detective-mb-2" style="width: 100%;">
+                            📝 Record Observations
+                        </button>
+                        <button class="detective-btn detective-btn-outline" style="width: 100%;">
+                            Outline Style
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h5 class="detective-mb-2">Ghost & Disabled</h5>
+                        <button class="detective-btn detective-btn-ghost detective-mb-2" style="width: 100%;">
+                            Ghost Button
+                        </button>
+                        <button class="detective-btn detective-btn-primary" disabled style="width: 100%;">
+                            Disabled State
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Audio Player -->
+            <section class="detective-card detective-card-elevated detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">3. Professional Audio Player</h2>
+                    <p class="detective-card-subtitle">Beautiful, functional audio controls</p>
+                </div>
+                
+                <div class="detective-audio-player">
+                    <div class="detective-audio-header">
+                        <h3 class="detective-audio-title">🎵 Mystery Bird Sound</h3>
+                        <span class="detective-badge detective-badge-info">Playing</span>
+                    </div>
+                    
+                    <div class="detective-audio-waveform">
+                        <div class="detective-waveform-bar" style="height: 40%;"></div>
+                        <div class="detective-waveform-bar" style="height: 60%;"></div>
+                        <div class="detective-waveform-bar" style="height: 80%;"></div>
+                        <div class="detective-waveform-bar" style="height: 100%;"></div>
+                        <div class="detective-waveform-bar" style="height: 70%;"></div>
+                        <div class="detective-waveform-bar" style="height: 90%;"></div>
+                        <div class="detective-waveform-bar" style="height: 60%;"></div>
+                        <div class="detective-waveform-bar" style="height: 50%;"></div>
+                        <div class="detective-waveform-bar" style="height: 70%;"></div>
+                        <div class="detective-waveform-bar" style="height: 85%;"></div>
+                        <div class="detective-waveform-bar" style="height: 95%;"></div>
+                        <div class="detective-waveform-bar" style="height: 75%;"></div>
+                        <div class="detective-waveform-bar" style="height: 55%;"></div>
+                        <div class="detective-waveform-bar" style="height: 45%;"></div>
+                        <div class="detective-waveform-bar" style="height: 65%;"></div>
+                    </div>
+                    
+                    <div class="detective-audio-controls">
+                        <button class="detective-audio-btn" title="Play">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                        
+                        <div class="detective-audio-timeline">
+                            <span class="detective-audio-time">0:03</span>
+                            <div class="detective-audio-progress">
+                                <div class="detective-audio-progress-fill" style="width: 25%;"></div>
+                            </div>
+                            <span class="detective-audio-time">0:12</span>
+                        </div>
+                        
+                        <button class="detective-audio-btn" title="Volume">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Form System -->
+            <section class="detective-card detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">4. Educational Form System</h2>
+                    <p class="detective-card-subtitle">Structured input with real-time validation</p>
+                </div>
+                
+                <div class="detective-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div class="detective-form-group">
+                        <label class="detective-label detective-label-required">Student Name</label>
+                        <input type="text" class="detective-input" placeholder="Enter your name" value="Jane Smith">
+                        <span class="detective-input-hint">Your name will be on your field report</span>
+                    </div>
+                    
+                    <div class="detective-form-group">
+                        <label class="detective-label">Grade Level</label>
+                        <select class="detective-select">
+                            <option>Grade 6</option>
+                            <option>Grade 7</option>
+                            <option>Grade 8</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="detective-form-group">
+                    <label class="detective-label detective-label-required">Your Hypothesis</label>
+                    <textarea class="detective-textarea" placeholder="Based on what I heard, I think this bird is...">I believe this is an American Robin because the call has a cheerful, melodious quality with distinct phrases.</textarea>
+                </div>
+                
+                <div class="detective-form-group">
+                    <label class="detective-label">Confidence Level</label>
+                    <input type="range" min="0" max="100" value="75" style="width: 100%; accent-color: var(--detective-primary);">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.875rem; color: #757575;">
+                        <span>Not sure</span>
+                        <span style="font-weight: 600; color: var(--detective-primary);">75%</span>
+                        <span>Very confident</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Badges & Alerts -->
+            <section class="detective-card detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">5. Badges & Alert System</h2>
+                    <p class="detective-card-subtitle">Feedback and status indicators</p>
+                </div>
+                
+                <div class="detective-mb-4">
+                    <h4 class="detective-mb-2">Status Badges</h4>
+                    <div class="detective-flex" style="flex-wrap: wrap;">
+                        <span class="detective-badge detective-badge-success">✓ Correct Match</span>
+                        <span class="detective-badge detective-badge-warning">⚠ Needs Review</span>
+                        <span class="detective-badge detective-badge-error">✗ Incorrect</span>
+                        <span class="detective-badge detective-badge-info">ℹ In Progress</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="detective-mb-2">Alert Messages</h4>
+                    <div class="detective-alert detective-alert-success">
+                        <strong>🎉 Great work!</strong> You correctly identified the American Robin!
+                    </div>
+                    <div class="detective-alert detective-alert-info">
+                        <strong>💡 Tip:</strong> Listen carefully for the pitch and rhythm patterns.
+                    </div>
+                    <div class="detective-alert detective-alert-warning">
+                        <strong>⏰ Time remaining:</strong> Complete your investigation in the next 5 minutes.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Card Grid Layout -->
+            <section class="detective-card detective-mb-4">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">6. Bird Comparison Grid</h2>
+                    <p class="detective-card-subtitle">Interactive card-based selection system</p>
+                </div>
+                
+                <div class="detective-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <div class="detective-card" style="padding: 16px; cursor: pointer; border: 2px solid var(--detective-primary);">
+                        <div style="width: 100%; height: 120px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            🐦
+                        </div>
+                        <h4 style="margin-bottom: 8px; color: var(--detective-primary);">American Robin</h4>
+                        <p style="font-size: 0.875rem; color: #757575; margin-bottom: 12px;">Listen to compare</p>
+                        <button class="detective-btn detective-btn-primary detective-btn-sm" style="width: 100%;">
+                            ▶ Play Sound
+                        </button>
+                    </div>
+                    
+                    <div class="detective-card" style="padding: 16px; cursor: pointer;">
+                        <div style="width: 100%; height: 120px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            🦅
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Cardinal</h4>
+                        <p style="font-size: 0.875rem; color: #757575; margin-bottom: 12px;">Listen to compare</p>
+                        <button class="detective-btn detective-btn-outline detective-btn-sm" style="width: 100%;">
+                            ▶ Play Sound
+                        </button>
+                    </div>
+                    
+                    <div class="detective-card" style="padding: 16px; cursor: pointer;">
+                        <div style="width: 100%; height: 120px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+                            🕊️
+                        </div>
+                        <h4 style="margin-bottom: 8px;">Blue Jay</h4>
+                        <p style="font-size: 0.875rem; color: #757575; margin-bottom: 12px;">Listen to compare</p>
+                        <button class="detective-btn detective-btn-outline detective-btn-sm" style="width: 100%;">
+                            ▶ Play Sound
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Typography System -->
+            <section class="detective-card">
+                <div class="detective-card-header">
+                    <h2 class="detective-card-title">7. Typography Scale</h2>
+                    <p class="detective-card-subtitle">Hierarchical text system for readability</p>
+                </div>
+                
+                <div>
+                    <h1 class="detective-mb-2">H1 Heading - Extra Large (36px)</h1>
+                    <h2 class="detective-mb-2">H2 Heading - Large (30px)</h2>
+                    <h3 class="detective-mb-2">H3 Heading - Medium (24px)</h3>
+                    <h4 class="detective-mb-2">H4 Heading - Small (20px)</h4>
+                    <p class="detective-mb-2" style="font-size: var(--text-lg);">Lead text - Slightly larger (18px)</p>
+                    <p class="detective-mb-2">Body text - Base size (16px) - This is the standard reading text used throughout the application.</p>
+                    <p style="font-size: var(--text-sm); color: var(--text-secondary);">Small text - Secondary information (14px)</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; color: #757575;">
+        <p><strong>Birdsong Detective Challenge V2.0</strong></p>
+        <p>Professional Educational Experience Design</p>
+        <p style="font-size: 0.875rem;">Design System featuring 1000+ lines of professional CSS, comprehensive component library, and accessibility-first approach</p>
+    </div>
+
+    <script>
+        // Add some interactive demo functionality
+        document.querySelectorAll('.detective-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                console.log('Button clicked:', this.textContent);
+            });
+        });
+        
+        // Animate progress bar on load
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.detective-progress-fill');
+            progressFill.style.width = '0%';
+            setTimeout(() => {
+                progressFill.style.width = '65%';
+            }, 100);
+        });
+        
+        // Add waveform animation
+        setInterval(() => {
+            document.querySelectorAll('.detective-waveform-bar').forEach(bar => {
+                const randomHeight = Math.random() * 100;
+                bar.style.height = `${randomHeight}%`;
+            });
+        }, 200);
+    </script>
+</body>
+</html>
+

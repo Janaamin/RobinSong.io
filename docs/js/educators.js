@@ -469,7 +469,12 @@ class BirdLearningGame {
         
         switch(activityType) {
             case 'birdsong-detective':
+                // Use V2 if available, otherwise fall back to V1
+                if (window.BirdsongDetectiveV2) {
+                    this.showBirdsongDetectiveV2();
+                } else {
                 this.showBirdsongDetectiveActivity();
+                }
                 break;
             case 'sound-identification':
                 this.showSoundIdentificationActivity();
@@ -486,219 +491,489 @@ class BirdLearningGame {
         }
     }
     
+    showBirdsongDetectiveV2() {
+        console.log('🚀 Launching Birdsong Detective V2...');
+        
+        // Initialize V2 instance
+        if (!window.birdsongV2) {
+            window.birdsongV2 = new window.BirdsongDetectiveV2(this);
+        }
+        
+        // Show modal
+        const modal = document.getElementById('activityModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        
+        if (!modal || !modalTitle || !modalBody) {
+            console.error('❌ Modal elements not found', { modal, modalTitle, modalBody });
+            return;
+        }
+        
+        console.log('✅ Modal elements found, preparing V2...');
+        
+        // Create a container div with the ID that V2 expects
+        modalBody.innerHTML = '<div id="activityModalContent"></div>';
+        
+        // Set title
+        modalTitle.innerHTML = '🦜 Birdsong Detective Challenge V2.0';
+        
+        // Show modal
+        modal.classList.add('show');
+        modal.style.display = 'flex';
+        
+        console.log('✅ Modal displayed, initializing V2...');
+        
+        // Initialize V2 (wait for DOM to be ready)
+        setTimeout(() => {
+            window.birdsongV2.initialize();
+        }, 100);
+    }
+    
     showBirdsongDetectiveActivity() {
         // Select a new mystery bird for this challenge
         this.selectNextMysteryBird();
         
         // Reset mystery audio for new challenge
         this.mysteryAudio = null;
+        this.currentStep = 0;
+        this.hypothesisSubmitted = false;
         
         const modal = document.getElementById('activityModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
         
-        modalTitle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> <span style="color: #C0483A;">Birdsong Detectives Challenge</span>';
+        modalTitle.innerHTML = `
+            <div class="modal-title-content">
+                <div class="title-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                </div>
+                <div class="title-text">
+                    <h2>🔍 Birdsong Detective Challenge</h2>
+                    <p class="title-subtitle">Scientific Investigation • Grades 6-8 • 45 minutes</p>
+                </div>
+            </div>
+        `;
+        
         modalBody.innerHTML = `
             <div class="birdsong-detective-activity">
-                <div class="curriculum-info">
-                    <div class="standard-badge">
+                <!-- Hero Section -->
+                <div class="activity-hero">
+                    <div class="hero-content">
+                        <div class="hero-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h1 class="hero-title">Welcome, Detective!</h1>
+                        <p class="hero-description">
+                            You're about to embark on a scientific investigation to identify a mystery bird using the scientific method. 
+                            This is real detective work that will help you understand how scientists study nature!
+                        </p>
+                        <div class="hero-badges">
+                            <span class="hero-badge">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                         </svg>
                         MS-LS1-8 & MS-LS2-2
+                            </span>
+                            <span class="hero-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12,6 12,12 16,14"></polyline>
+                                </svg>
+                                45 minutes
+                            </span>
+                            <span class="hero-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                                Grades 6-8
+                            </span>
                     </div>
-                    <div class="objective-text">Learning: Use scientific investigation to analyze sensory data and ecosystem patterns</div>
+                </div>
                 </div>
                 
-                <div class="detective-intro">
-                    <h3>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                            <path d="M2 17l10 5 10-5"></path>
-                            <path d="M2 12l10 5 10-5"></path>
-                        </svg>
-                        Welcome, Detective!
-                    </h3>
-                    <p>Your mission: Use your detective skills to identify birds by their sounds and solve the mystery of the missing songbird. This is a real scientific investigation following the scientific method!</p>
-                </div>
-                
-                <div class="detective-mission">
-                    <h4>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <!-- Investigation Overview -->
+                <div class="investigation-overview" style="background: #ffffff !important; border: 2px solid #E6E6FA !important; border-radius: 20px !important; padding: 2.5rem !important; margin-bottom: 2.5rem !important; box-shadow: 0 4px 20px rgba(45, 80, 22, 0.08) !important;">
+                    <h3 class="overview-title" style="font-size: 1.5rem !important; font-weight: 600 !important; color: #2F4F4F !important; margin-bottom: 2rem !important; display: flex !important; align-items: center !important; gap: 0.75rem !important;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2F4F4F" stroke-width="2">
                             <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
                             <polyline points="9,11 12,14 15,11"></polyline>
                             <path d="M12 2v12"></path>
                         </svg>
-                        Mission Briefing
-                    </h4>
-                    <div class="mission-story">
-                        <p><strong>Case:</strong> A rare songbird has been spotted in the area, but we need your help to identify it and understand its behavior patterns.</p>
-                        <p><strong>Your Task:</strong> Follow the scientific method to gather evidence and solve this mystery!</p>
+                        Your Investigation Mission
+                    </h3>
+                    <div class="mission-story" style="display: grid !important; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important; gap: 1.5rem !important;">
+                        <div class="story-card" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important; border-radius: 16px !important; padding: 2rem !important; border: 1px solid #E6E6FA !important; display: flex !important; align-items: flex-start !important; gap: 1rem !important;">
+                            <div class="story-icon" style="font-size: 2rem !important; flex-shrink: 0 !important;">🕵️‍♀️</div>
+                            <div class="story-content">
+                                <h4 style="font-size: 1.1rem !important; font-weight: 600 !important; color: #2F4F4F !important; margin-bottom: 0.5rem !important; margin-top: 0 !important;">The Case</h4>
+                                <p style="color: #708090 !important; line-height: 1.6 !important; margin: 0 !important; font-size: 1rem !important;">A mysterious bird has been heard in the area, and local scientists need your help to identify it. This could be an important discovery for understanding local wildlife!</p>
                     </div>
-                    <ol>
-                        <li>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        </div>
+                        <div class="story-card" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important; border-radius: 16px !important; padding: 2rem !important; border: 1px solid #E6E6FA !important; display: flex !important; align-items: flex-start !important; gap: 1rem !important;">
+                            <div class="story-icon" style="font-size: 2rem !important; flex-shrink: 0 !important;">🔬</div>
+                            <div class="story-content">
+                                <h4 style="font-size: 1.1rem !important; font-weight: 600 !important; color: #2F4F4F !important; margin-bottom: 0.5rem !important; margin-top: 0 !important;">Your Role</h4>
+                                <p style="color: #708090 !important; line-height: 1.6 !important; margin: 0 !important; font-size: 1rem !important;">You're a scientific detective who will use observation, hypothesis formation, and investigation to solve this mystery using the scientific method.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scientific Method Steps -->
+                <div class="scientific-method">
+                    <h3 class="method-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        The Scientific Method
+                    </h3>
+                    <div class="method-steps">
+                        <div class="method-step" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9 18V5l12-2v13"></path>
                                 <circle cx="6" cy="18" r="3"></circle>
                                 <circle cx="18" cy="16" r="3"></circle>
                             </svg>
-                            <strong>Observe:</strong> Listen to the mystery bird sound
-                        </li>
-                        <li>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            </div>
+                            <div class="step-content">
+                                <h4>Observe</h4>
+                                <p>Listen carefully to the mystery bird sound and record your observations</p>
+                            </div>
+                        </div>
+                        <div class="method-step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <path d="M21 21l-4.35-4.35"></path>
                             </svg>
-                            <strong>Hypothesize:</strong> Make predictions about the bird's identity
-                        </li>
-                        <li>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            </div>
+                            <div class="step-content">
+                                <h4>Hypothesize</h4>
+                                <p>Make an educated guess about what bird this might be</p>
+                            </div>
+                        </div>
+                        <div class="method-step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14,2 14,8 20,8"></polyline>
                                 <line x1="16" y1="13" x2="8" y2="13"></line>
                                 <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10,9 9,9 8,9"></polyline>
                             </svg>
-                            <strong>Investigate:</strong> Use Robin to identify the species
-                        </li>
-                        <li>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            </div>
+                            <div class="step-content">
+                                <h4>Investigate</h4>
+                                <p>Compare with known bird sounds to test your hypothesis</p>
+                            </div>
+                        </div>
+                        <div class="method-step" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M3 3v18h18"></path>
                                 <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
                             </svg>
-                            <strong>Analyze:</strong> Record your findings in your detective journal
-                        </li>
-                        <li>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            </div>
+                            <div class="step-content">
+                                <h4>Analyze</h4>
+                                <p>Review all evidence and draw scientific conclusions</p>
+                            </div>
+                        </div>
+                        <div class="method-step" data-step="5">
+                            <div class="step-number">5</div>
+                            <div class="step-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7,10 12,15 17,10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
                             </svg>
-                            <strong>Report:</strong> Submit your scientific conclusions
-                        </li>
-                    </ol>
+                            </div>
+                            <div class="step-content">
+                                <h4>Report</h4>
+                                <p>Present your findings and scientific reasoning</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="detective-tools">
-                    <button class="detective-btn" onclick="game.startMission()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <!-- Action Buttons -->
+                <div class="activity-actions">
+                    <button class="primary-action-btn" onclick="game.startInvestigation()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <polygon points="5,3 19,12 5,21 5,3"></polygon>
                         </svg>
                         Start Investigation
                     </button>
-                    <button class="detective-btn" onclick="game.openJournal()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    <button class="secondary-action-btn" onclick="game.showInvestigationGuide()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
                         </svg>
-                        Detective Journal
+                        Investigation Guide
                     </button>
                 </div>
                 
-                <div class="mission-progress" style="display: none;">
-                    <h4>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polygon points="10,8 16,12 10,16 10,8"></polygon>
+                <!-- Investigation Interface (Hidden Initially) -->
+                <div class="investigation-interface" id="investigationInterface" style="display: none;">
+                    <div class="investigation-header">
+                        <h3 class="investigation-title">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
                         </svg>
-                        Investigation Progress
-                    </h4>
-                    <div class="progress-steps">
-                        <div class="step" id="step-observe">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            Active Investigation
+                        </h3>
+                        <div class="investigation-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">Step 1 of 5: Observation</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Observation -->
+                    <div class="investigation-step" id="step1" data-step="1">
+                        <div class="step-header">
+                            <div class="step-indicator">
+                                <div class="step-icon active">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9 18V5l12-2v13"></path>
                                 <circle cx="6" cy="18" r="3"></circle>
                                 <circle cx="18" cy="16" r="3"></circle>
                             </svg>
-                            Listen to sound
                         </div>
-                        <div class="step" id="step-hypothesize">
+                                <div class="step-info">
+                                    <h4>Step 1: Observe the Evidence</h4>
+                                    <p>Listen to the mystery bird sound and record your observations</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="audio-player">
+                            <div class="audio-header">
+                                <h5>🎵 Mystery Bird Sound</h5>
+                                <div class="audio-status" id="audioStatus" style="display: none;">
+                                    <span class="status-indicator">⚠️</span>
+                                    <span>Using synthetic sound (audio file not found)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="waveform-container">
+                                <div class="waveform-visualization" id="waveform">
+                                    <div class="waveform-bars">
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                        <div class="waveform-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="playback-controls">
+                                <button class="play-mystery-sound primary-audio-btn" onclick="game.playMysterySound()">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                                    </svg>
+                                    Play Mystery Sound
+                                </button>
+                                <div class="playback-info">
+                                    <span class="playback-time" id="playbackTime">0:00</span>
+                                    <span class="playback-hint">Listen carefully for patterns!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="observation-form">
+                            <h5>📝 Record Your Observations</h5>
+                            <div class="observation-prompts">
+                                <div class="prompt-item">
+                                    <label>What do you notice about the pitch (high/low)?</label>
+                                    <input type="text" id="pitchObservation" placeholder="e.g., high-pitched, medium, low...">
+                                </div>
+                                <div class="prompt-item">
+                                    <label>Describe the rhythm and pattern:</label>
+                                    <input type="text" id="rhythmObservation" placeholder="e.g., fast, slow, steady, irregular...">
+                                </div>
+                                <div class="prompt-item">
+                                    <label>Any other characteristics you notice?</label>
+                                    <input type="text" id="otherObservation" placeholder="e.g., musical, harsh, melodic...">
+                                </div>
+                            </div>
+                            <button class="continue-btn" onclick="game.proceedToHypothesis()" disabled id="observeContinueBtn">
+                                Continue to Hypothesis
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9,18 15,12 9,6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Hypothesis -->
+                    <div class="investigation-step" id="step2" data-step="2" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-indicator">
+                                <div class="step-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <circle cx="11" cy="11" r="8"></circle>
                                 <path d="M21 21l-4.35-4.35"></path>
                             </svg>
-                            Form hypothesis
                         </div>
-                        <div class="step" id="step-investigate">
+                                <div class="step-info">
+                                    <h4>Step 2: Form Your Hypothesis</h4>
+                                    <p>Based on your observations, what do you think this bird might be?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hypothesis-form">
+                            <div class="hypothesis-instructions">
+                                <p>A hypothesis is an educated guess based on evidence. Use what you observed to make your prediction!</p>
+                            </div>
+                            <div class="hypothesis-input-container">
+                                <label for="hypothesisInput">My hypothesis is:</label>
+                                <textarea id="hypothesisInput" placeholder="Based on my observations of [pitch/rhythm/etc.], I think this bird might be a [bird name] because [your reasoning]..." rows="4"></textarea>
+                                <div class="hypothesis-tips">
+                                    <h6>💡 Tips for a good hypothesis:</h6>
+                                    <ul>
+                                        <li>Base it on your observations</li>
+                                        <li>Include your reasoning</li>
+                                        <li>Be specific about what evidence supports your guess</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="continue-btn" onclick="game.proceedToInvestigation()" disabled id="hypothesisContinueBtn">
+                                Test My Hypothesis
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9,18 15,12 9,6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Investigation -->
+                    <div class="investigation-step" id="step3" data-step="3" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-indicator">
+                                <div class="step-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14,2 14,8 20,8"></polyline>
                                 <line x1="16" y1="13" x2="8" y2="13"></line>
                                 <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10,9 9,9 8,9"></polyline>
                             </svg>
-                            Record findings
                         </div>
-                        <div class="step" id="step-analyze">
+                                <div class="step-info">
+                                    <h4>Step 3: Investigate & Compare</h4>
+                                    <p>Listen to different bird sounds to test your hypothesis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="comparison-section">
+                            <h5>🔍 Compare with Known Birds</h5>
+                            <p>Listen to these bird sounds and see which one matches your mystery sound best:</p>
+                            
+                            <div class="comparison-grid" id="comparisonGrid">
+                                <!-- Comparison options will be populated by JavaScript -->
+                            </div>
+                            
+                            <div class="comparison-conclusion" style="display: none;" id="comparisonConclusion">
+                                <h6>Which bird do you think matches best?</h6>
+                                <div class="final-choice" id="finalChoice">
+                                    <!-- Final choice will be populated here -->
+                                </div>
+                                <button class="continue-btn" onclick="game.proceedToAnalysis()">
+                                    Continue to Analysis
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9,18 15,12 9,6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Analysis -->
+                    <div class="investigation-step" id="step4" data-step="4" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-indicator">
+                                <div class="step-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M3 3v18h18"></path>
                                 <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path>
                             </svg>
-                            Analyze data
                         </div>
-                        <div class="step" id="step-report">
+                                <div class="step-info">
+                                    <h4>Step 4: Analyze Your Evidence</h4>
+                                    <p>Review all your findings and draw conclusions</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analysis-section">
+                            <div class="evidence-summary">
+                                <h5>📊 Evidence Summary</h5>
+                                <div class="evidence-items" id="evidenceSummary">
+                                    <!-- Evidence will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="conclusion-form">
+                                <h5>🎯 Final Conclusion</h5>
+                                <label for="finalConclusion">Based on all your evidence, what is your final conclusion?</label>
+                                <textarea id="finalConclusion" placeholder="After comparing the mystery sound with known bird sounds and analyzing the evidence, I conclude that this bird is..." rows="4"></textarea>
+                                <button class="continue-btn" onclick="game.proceedToReport()" disabled id="analysisContinueBtn">
+                                    Submit Final Report
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="9,18 15,12 9,6"></polyline>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Report -->
+                    <div class="investigation-step" id="step5" data-step="5" style="display: none;">
+                        <div class="step-header">
+                            <div class="step-indicator">
+                                <div class="step-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7,10 12,15 17,10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
                             </svg>
-                            Submit report
+                                </div>
+                                <div class="step-info">
+                                    <h4>Step 5: Present Your Findings</h4>
+                                    <p>Share your scientific investigation results</p>
+                                </div>
                         </div>
                     </div>
                     
-                    <div class="mystery-sound-section">
-                        <h5>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18V5l12-2v13"></path>
-                                <circle cx="6" cy="18" r="3"></circle>
-                                <circle cx="18" cy="16" r="3"></circle>
-                            </svg>
-                            Mystery Sound Evidence
-                        </h5>
-                        <p class="sound-instructions">Listen carefully to this mystery bird sound. Pay attention to the pitch, rhythm, and any patterns you notice. You can pause, resume, or replay it as many times as you need!</p>
-                        <div id="audioStatus" style="display: none; background: #fff3cd; border: 1px solid #ffeaa7; padding: 0.5rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.9rem;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18V5l12-2v13"></path>
-                                <circle cx="6" cy="18" r="3"></circle>
-                                <circle cx="18" cy="16" r="3"></circle>
-                            </svg>
-                            Using synthetic sound (audio file not found)
-                        </div>
-                        <div class="audio-controls">
-                        <button class="play-mystery-sound" onclick="game.playMysterySound()">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 18V5l12-2v13"></path>
-                                <circle cx="6" cy="18" r="3"></circle>
-                                <circle cx="18" cy="16" r="3"></circle>
-                            </svg>
-                            Play Evidence
-                        </button>
-                        </div>
-                        
-                        <div class="hypothesis-form" style="display: none;" id="hypothesisForm">
-                            <h6>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                                </svg>
-                                Your Hypothesis:
-                            </h6>
-                            <p class="hypothesis-instructions">Based on what you heard, what do you think this bird is? Use your observation skills and describe what evidence supports your hypothesis.</p>
-                            <textarea id="hypothesisInput" placeholder="What do you think this bird is? Why? What evidence supports your hypothesis? Consider: pitch, rhythm, complexity, and any patterns you notice." rows="4"></textarea>
-                            <button class="submit-hypothesis" onclick="game.submitHypothesis()">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14,2 14,8 20,8"></polyline>
-                                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                                    <polyline points="10,9 9,9 8,9"></polyline>
-                                </svg>
-                                Submit Hypothesis
-                            </button>
-                        </div>
-                        
-                        <div class="hypothesis-feedback" style="display: none;" id="hypothesisFeedback">
-                            <!-- Feedback will be populated here -->
+                        <div class="report-section" id="reportSection">
+                            <!-- Report will be populated here -->
                         </div>
                     </div>
                 </div>
@@ -709,14 +984,531 @@ class BirdLearningGame {
         modal.style.display = 'flex';
         console.log('Modal displayed for: birdsong-detective');
         
-        // Debug: Check if buttons are created
-        setTimeout(() => {
-            const playBtn = document.querySelector('.play-mystery-sound');
-            const pauseBtn = document.querySelector('.pause-mystery-sound');
-            const stopBtn = document.querySelector('.stop-mystery-sound');
-            const replayBtn = document.querySelector('.replay-mystery-sound');
-            console.log('Audio control buttons:', {playBtn, pauseBtn, stopBtn, replayBtn});
-        }, 100);
+        // Setup form validation
+        this.setupFormValidation();
+    }
+    
+    setupFormValidation() {
+        // Setup observation form validation
+        const observeInputs = ['pitchObservation', 'rhythmObservation', 'otherObservation'];
+        const observeBtn = document.getElementById('observeContinueBtn');
+        
+        observeInputs.forEach(inputId => {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('input', () => {
+                    const allFilled = observeInputs.every(id => 
+                        document.getElementById(id).value.trim().length > 0
+                    );
+                    observeBtn.disabled = !allFilled;
+                });
+            }
+        });
+        
+        // Setup hypothesis form validation
+        const hypothesisInput = document.getElementById('hypothesisInput');
+        const hypothesisBtn = document.getElementById('hypothesisContinueBtn');
+        
+        if (hypothesisInput && hypothesisBtn) {
+            hypothesisInput.addEventListener('input', () => {
+                hypothesisBtn.disabled = hypothesisInput.value.trim().length < 10;
+            });
+        }
+        
+        // Setup analysis form validation
+        const conclusionInput = document.getElementById('finalConclusion');
+        const analysisBtn = document.getElementById('analysisContinueBtn');
+        
+        if (conclusionInput && analysisBtn) {
+            conclusionInput.addEventListener('input', () => {
+                analysisBtn.disabled = conclusionInput.value.trim().length < 10;
+            });
+        }
+    }
+    
+    startInvestigation() {
+        // Hide intro content and show investigation interface
+        document.querySelector('.activity-hero').style.display = 'none';
+        document.querySelector('.investigation-overview').style.display = 'none';
+        document.querySelector('.scientific-method').style.display = 'none';
+        document.querySelector('.activity-actions').style.display = 'none';
+        document.getElementById('investigationInterface').style.display = 'block';
+        
+        // Award XP for starting
+        this.xp += 25;
+        this.updateProgressDisplay();
+        this.saveProgress();
+        
+        // Start with step 1
+        this.currentStep = 1;
+        this.updateProgressBar();
+        
+        // Check for badge
+        this.checkBadges();
+    }
+    
+    showInvestigationGuide() {
+        alert('Investigation Guide:\n\n1. Listen carefully to the mystery sound\n2. Record detailed observations\n3. Form a hypothesis based on evidence\n4. Compare with known bird sounds\n5. Analyze all evidence and draw conclusions\n6. Present your scientific findings\n\nRemember: Good scientists are observant, curious, and use evidence to support their conclusions!');
+    }
+    
+    updateProgressBar() {
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        if (progressFill && progressText) {
+            const percentage = (this.currentStep / 5) * 100;
+            progressFill.style.width = percentage + '%';
+            
+            const stepNames = ['', 'Observation', 'Hypothesis', 'Investigation', 'Analysis', 'Report'];
+            progressText.textContent = `Step ${this.currentStep} of 5: ${stepNames[this.currentStep]}`;
+        }
+    }
+    
+    proceedToHypothesis() {
+        // Validate observations
+        const pitchObs = document.getElementById('pitchObservation').value.trim();
+        const rhythmObs = document.getElementById('rhythmObservation').value.trim();
+        const otherObs = document.getElementById('otherObservation').value.trim();
+        
+        if (!pitchObs || !rhythmObs || !otherObs) {
+            alert('Please complete all observation fields before continuing.');
+            return;
+        }
+        
+        // Store observations
+        this.observations = {
+            pitch: pitchObs,
+            rhythm: rhythmObs,
+            other: otherObs
+        };
+        
+        // Move to step 2
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        
+        this.currentStep = 2;
+        this.updateProgressBar();
+        
+        // Award XP
+        this.xp += 30;
+        this.updateProgressDisplay();
+    }
+    
+    proceedToInvestigation() {
+        console.log('proceedToInvestigation called');
+        const hypothesisInput = document.getElementById('hypothesisInput');
+        
+        if (!hypothesisInput) {
+            console.error('Hypothesis input not found');
+            alert('Error: Cannot find hypothesis input field. Please refresh and try again.');
+            return;
+        }
+        
+        const hypothesis = hypothesisInput.value.trim();
+        console.log('Hypothesis:', hypothesis);
+        
+        if (hypothesis.length < 10) {
+            alert('Please write a more detailed hypothesis (at least 10 characters) before continuing.');
+            return;
+        }
+        
+        // Store hypothesis
+        this.hypothesis = hypothesis;
+        console.log('Moving to step 3: Investigation');
+        
+        // Move to step 3
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        
+        if (!step2 || !step3) {
+            console.error('Step elements not found');
+            alert('Error: Cannot find step elements. Please refresh and try again.');
+            return;
+        }
+        
+        step2.style.display = 'none';
+        step3.style.display = 'block';
+        
+        this.currentStep = 3;
+        this.updateProgressBar();
+        
+        // Populate comparison grid
+        this.populateComparisonGrid();
+        
+        // Award XP
+        this.xp += 35;
+        this.updateProgressDisplay();
+        
+        console.log('Successfully moved to Investigation step');
+    }
+    
+    populateComparisonGrid() {
+        const comparisonGrid = document.getElementById('comparisonGrid');
+        if (!comparisonGrid) return;
+        
+        // Get 4 random birds (including the mystery bird)
+        const allBirds = [...this.allBirdKeys];
+        const mysteryBird = this.currentMysteryBird;
+        const otherBirds = allBirds.filter(bird => bird !== mysteryBird);
+        
+        // Shuffle and take 3 other birds
+        const shuffledOthers = otherBirds.sort(() => Math.random() - 0.5).slice(0, 3);
+        const comparisonBirds = [mysteryBird, ...shuffledOthers].sort(() => Math.random() - 0.5);
+        
+        comparisonGrid.innerHTML = comparisonBirds.map(birdKey => {
+            const bird = this.birdData[birdKey];
+            return `
+                <div class="sound-option" data-bird="${birdKey}">
+                    <div class="bird-image-container">
+                        <img src="assets/img/bird-images/${bird.image}" alt="${bird.name}" class="bird-image">
+                    </div>
+                    <h5>${bird.name}</h5>
+                    <button class="play-comparison-sound" onclick="game.playComparisonSound('${birdKey}')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                            </svg>
+                        Play Sound
+                    </button>
+                    <p>${bird.description}</p>
+                    <button class="select-bird-btn" onclick="game.selectBird('${birdKey}')" style="display: none;">
+                        This is my choice
+                        </button>
+                        </div>
+            `;
+        }).join('');
+    }
+    
+    playComparisonSound(birdKey) {
+        const bird = this.birdData[birdKey];
+        if (!bird) {
+            console.error('No bird data found for:', birdKey);
+            return;
+        }
+        
+        const soundOption = document.querySelector(`[data-bird="${birdKey}"]`);
+        const playBtn = soundOption ? soundOption.querySelector('.play-comparison-sound') : null;
+        
+        if (!playBtn) {
+            console.error('Play button not found');
+            return;
+        }
+        
+        // Check if this bird's audio is already loaded and playing/paused
+        if (this.currentComparisonAudio && this.currentComparisonAudio.src.includes(bird.sound)) {
+            // Same bird - toggle play/pause
+            if (this.currentComparisonAudio.paused) {
+                // Resume playing
+                this.currentComparisonAudio.play().then(() => {
+                    playBtn.innerHTML = `
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                        Pause Sound
+                    `;
+                });
+            } else {
+                // Pause playing
+                this.currentComparisonAudio.pause();
+                playBtn.innerHTML = `
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                                </svg>
+                    Play Sound
+                `;
+            }
+            return;
+        }
+        
+        // Stop any other bird's audio
+        if (this.currentComparisonAudio) {
+            this.currentComparisonAudio.pause();
+            this.currentComparisonAudio.currentTime = 0;
+            // Reset other buttons
+            document.querySelectorAll('.play-comparison-sound').forEach(btn => {
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                    </svg>
+                    Play Sound
+                `;
+            });
+        }
+        
+        // Create new audio for this bird
+        this.currentComparisonAudio = new Audio(`assets/sounds/bird-sounds/${bird.sound}`);
+        this.currentComparisonAudio.preload = 'auto';
+        
+        // Handle audio events
+        this.currentComparisonAudio.addEventListener('ended', () => {
+            console.log('Comparison audio ended');
+            playBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                </svg>
+                Play Sound
+            `;
+            // Show selection button
+            const selectBtn = soundOption.querySelector('.select-bird-btn');
+            if (selectBtn) {
+                selectBtn.style.display = 'block';
+            }
+        });
+        
+        this.currentComparisonAudio.addEventListener('error', (e) => {
+            console.log('Comparison audio file not found:', e);
+            alert('Audio file not found: ' + bird.sound);
+            // Show selection button anyway
+            const selectBtn = soundOption.querySelector('.select-bird-btn');
+            if (selectBtn) {
+                selectBtn.style.display = 'block';
+            }
+        });
+        
+        // Play the audio
+        this.currentComparisonAudio.play().then(() => {
+            console.log('Comparison audio playing successfully');
+            playBtn.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                Pause Sound
+            `;
+            // Show selection button
+            const selectBtn = soundOption.querySelector('.select-bird-btn');
+            if (selectBtn) {
+                selectBtn.style.display = 'block';
+            }
+        }).catch(e => {
+            console.log('Audio playback failed:', e);
+            // Show selection button anyway
+            const selectBtn = soundOption.querySelector('.select-bird-btn');
+            if (selectBtn) {
+                selectBtn.style.display = 'block';
+            }
+        });
+    }
+    
+    selectBird(birdKey) {
+        console.log('selectBird called with:', birdKey);
+        
+        // Store the selected bird
+        this.selectedBird = birdKey;
+        
+        // Hide all selection buttons
+        document.querySelectorAll('.select-bird-btn').forEach(btn => {
+            btn.style.display = 'none';
+        });
+        
+        // Show comparison conclusion
+        const conclusion = document.getElementById('comparisonConclusion');
+        console.log('Conclusion element:', conclusion);
+        
+        if (conclusion) {
+            conclusion.style.display = 'block';
+            console.log('Showing conclusion section');
+            
+            const bird = this.birdData[birdKey];
+            const finalChoice = document.getElementById('finalChoice');
+            
+            if (finalChoice) {
+                finalChoice.innerHTML = `
+                    <div class="selected-bird">
+                        <img src="assets/img/bird-images/${bird.image}" alt="${bird.name}" class="bird-image" style="max-width: 150px; border-radius: 10px;">
+                        <h6 style="color: #2F4F4F; font-size: 1.2rem; margin: 1rem 0 0.5rem 0;">✅ Your Selection</h6>
+                        <p style="color: #708090; font-size: 1rem;"><strong>${bird.name}</strong></p>
+                        <p style="color: #708090; font-size: 0.9rem; margin-top: 0.5rem;">You can now proceed to analyze your findings!</p>
+                        </div>
+                `;
+                console.log('Updated final choice display');
+            } else {
+                console.error('finalChoice element not found');
+            }
+        } else {
+            console.error('comparisonConclusion element not found');
+        }
+        
+        // Award XP
+        this.xp += 40;
+        this.updateProgressDisplay();
+        
+        console.log('Bird selection complete. Continue to Analysis button should be visible.');
+    }
+    
+    proceedToAnalysis() {
+        if (!this.selectedBird) {
+            alert('Please select a bird before continuing.');
+            return;
+        }
+        
+        // Move to step 4
+        document.getElementById('step3').style.display = 'none';
+        document.getElementById('step4').style.display = 'block';
+        
+        this.currentStep = 4;
+        this.updateProgressBar();
+        
+        // Populate evidence summary
+        this.populateEvidenceSummary();
+        
+        // Award XP
+        this.xp += 45;
+        this.updateProgressDisplay();
+    }
+    
+    populateEvidenceSummary() {
+        const evidenceSummary = document.getElementById('evidenceSummary');
+        if (!evidenceSummary) return;
+        
+        evidenceSummary.innerHTML = `
+            <div class="evidence-item">
+                <h6>🎵 Sound Observations</h6>
+                <p><strong>Pitch:</strong> ${this.observations.pitch}</p>
+                <p><strong>Rhythm:</strong> ${this.observations.rhythm}</p>
+                <p><strong>Other characteristics:</strong> ${this.observations.other}</p>
+                        </div>
+            <div class="evidence-item">
+                <h6>💭 Hypothesis</h6>
+                <p>${this.hypothesis}</p>
+                    </div>
+            <div class="evidence-item">
+                <h6>🔍 Investigation Results</h6>
+                <p><strong>Selected bird:</strong> ${this.birdData[this.selectedBird].name}</p>
+                <p><strong>Reasoning:</strong> Based on comparison with known bird sounds</p>
+            </div>
+        `;
+    }
+    
+    proceedToReport() {
+        const conclusion = document.getElementById('finalConclusion').value.trim();
+        
+        if (conclusion.length < 10) {
+            alert('Please write a more detailed conclusion before submitting your report.');
+            return;
+        }
+        
+        // Store final conclusion
+        this.finalConclusion = conclusion;
+        
+        // Move to step 5
+        document.getElementById('step4').style.display = 'none';
+        document.getElementById('step5').style.display = 'block';
+        
+        this.currentStep = 5;
+        this.updateProgressBar();
+        
+        // Generate final report
+        this.generateFinalReport();
+        
+        // Award XP and complete activity
+        this.xp += 100;
+        this.score += 150;
+        this.updateProgressDisplay();
+        this.saveProgress();
+        
+        // Check if correct
+        const isCorrect = this.selectedBird === this.currentMysteryBird;
+        if (isCorrect) {
+            this.xp += 50; // Bonus for correct identification
+            this.showBadgeNotification('🎯 Perfect Detective!');
+        }
+        
+        this.checkBadges();
+    }
+    
+    generateFinalReport() {
+        const reportSection = document.getElementById('reportSection');
+        if (!reportSection) return;
+        
+        const mysteryBird = this.birdData[this.currentMysteryBird];
+        const selectedBird = this.birdData[this.selectedBird];
+        const isCorrect = this.selectedBird === this.currentMysteryBird;
+        
+        reportSection.innerHTML = `
+            <div class="final-report">
+                <div class="report-header">
+                    <h4>🏆 Investigation Complete!</h4>
+                    <div class="report-status ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✅ Correct Identification!' : '❌ Keep Learning!'}
+                    </div>
+                </div>
+                
+                <div class="report-content">
+                    <div class="mystery-reveal">
+                        <h5>🔍 The Mystery Bird Was:</h5>
+                        <div class="revealed-bird">
+                            <img src="assets/img/bird-images/${mysteryBird.image}" alt="${mysteryBird.name}" class="bird-image-large">
+                            <h6>${mysteryBird.name}</h6>
+                            <p>${mysteryBird.description}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="your-investigation">
+                        <h5>📋 Your Investigation Summary:</h5>
+                        <div class="investigation-summary">
+                            <div class="summary-item">
+                                <strong>Observations:</strong> ${this.observations.pitch}, ${this.observations.rhythm}, ${this.observations.other}
+                            </div>
+                            <div class="summary-item">
+                                <strong>Hypothesis:</strong> ${this.hypothesis}
+                            </div>
+                            <div class="summary-item">
+                                <strong>Selected Bird:</strong> ${selectedBird.name}
+                            </div>
+                            <div class="summary-item">
+                                <strong>Final Conclusion:</strong> ${this.finalConclusion}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="learning-reflection">
+                        <h5>🧠 What You Learned:</h5>
+                        <ul>
+                            <li>How to use the scientific method for investigation</li>
+                            <li>Importance of careful observation in science</li>
+                            <li>How to form and test hypotheses</li>
+                            <li>Bird identification through sound patterns</li>
+                            ${isCorrect ? '<li>Successfully applied scientific reasoning!</li>' : '<li>Practice makes perfect - keep investigating!</li>'}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="report-actions">
+                    <button class="continue-btn" onclick="game.restartInvestigation()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 4v6h6"></path>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                                </svg>
+                        Try Another Mystery
+                    </button>
+                    <button class="secondary-action-btn" onclick="game.closeModal()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7,10 12,15 17,10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                        Close Investigation
+                            </button>
+                </div>
+            </div>
+        `;
+    }
+    
+    restartInvestigation() {
+        // Reset all investigation data
+        this.currentStep = 0;
+        this.hypothesisSubmitted = false;
+        this.observations = null;
+        this.hypothesis = null;
+        this.selectedBird = null;
+        this.finalConclusion = null;
+        
+        // Select new mystery bird
+        this.selectNextMysteryBird();
+        
+        // Restart the activity
+        this.showBirdsongDetectiveActivity();
     }
     
     startMission() {
@@ -736,14 +1528,14 @@ class BirdLearningGame {
     }
     
     playMysterySound() {
-        const btn = document.querySelector('.play-mystery-sound');
+        const btn = document.querySelector('.play-mystery-sound') || document.querySelector('.primary-audio-btn');
+        if (!btn) return;
         
         // Check if audio is currently playing
         if (this.mysteryAudio && !this.mysteryAudio.paused) {
             // Audio is playing, so pause it
             this.mysteryAudio.pause();
-            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"></polygon></svg> Resume Evidence';
-            btn.onclick = () => this.playMysterySound();
+            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"></polygon></svg> Resume Mystery Sound';
             return;
         }
         
@@ -751,39 +1543,54 @@ class BirdLearningGame {
         if (this.mysteryAudio && this.mysteryAudio.paused && this.mysteryAudio.currentTime > 0) {
             // Audio is paused, so resume it
             this.mysteryAudio.play().then(() => {
-                btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause Evidence';
-                btn.onclick = () => this.playMysterySound();
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause Mystery Sound';
+            }).catch(e => {
+                console.log('Audio resume failed:', e);
             });
             return;
         }
         
-        // Always initialize audio with current mystery bird
+        // Initialize audio with current mystery bird (direct bird sound, no overlay)
         if (!this.mysteryAudio) {
             console.log('Initializing mystery audio for bird:', this.currentMysteryBird);
             const birdData = this.birdData[this.currentMysteryBird];
+            if (!birdData) {
+                console.error('No bird data found for:', this.currentMysteryBird);
+                return;
+            }
+            
+            // Create audio directly with bird sound file
             this.mysteryAudio = new Audio(`assets/sounds/bird-sounds/${birdData.sound}`);
             this.mysteryAudio.preload = 'auto';
             
             // Handle audio events
             this.mysteryAudio.addEventListener('ended', () => {
-                console.log('Audio ended');
-                this.onMysterySoundEnded();
+                console.log('Mystery bird audio ended');
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"></polygon></svg> Play Mystery Sound';
             });
             
             this.mysteryAudio.addEventListener('error', (e) => {
-                console.log('Audio file not found, using fallback:', e);
-                this.useFallbackSound();
+                console.log('Audio file not found:', e);
+                const audioStatus = document.getElementById('audioStatus');
+                if (audioStatus) {
+                    audioStatus.style.display = 'block';
+                    audioStatus.innerHTML = '<span class="status-indicator">⚠️</span><span>Audio file not found: ' + birdData.sound + '</span>';
+                }
+                btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"></polygon></svg> Play Mystery Sound';
             });
             
             this.mysteryAudio.addEventListener('canplaythrough', () => {
-                console.log('Audio can play through');
+                console.log('Audio ready to play');
+                const audioStatus = document.getElementById('audioStatus');
+                if (audioStatus) {
+                    audioStatus.style.display = 'none';
+                }
             });
         }
         
         // Play the audio
         this.mysteryAudio.play().then(() => {
-            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause Evidence';
-            btn.onclick = () => this.playMysterySound();
+            btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pause Mystery Sound';
             
             // Mark as completed and show hypothesis form
             this.mysterySoundPlayed = true;
@@ -837,82 +1644,26 @@ class BirdLearningGame {
     }
     
     onMysterySoundEnded() {
-        const btn = document.querySelector('.play-mystery-sound');
+        const btn = document.querySelector('.play-mystery-sound') || document.querySelector('.primary-audio-btn');
+        if (!btn) return;
         
-        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"></polyline><polyline points="1,20 1,14 7,14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Replay Evidence';
-        btn.onclick = () => this.playMysterySound();
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"></polyline><polyline points="1,20 1,14 7,14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Replay Mystery Sound';
     }
     
     useFallbackSound() {
-        // Fallback to synthetic sound if audio file is not available
-        console.log('Using fallback sound system');
-        const btn = document.querySelector('.play-mystery-sound');
+        // Simple fallback - just show error message
+        console.log('Audio file not available');
+        const btn = document.querySelector('.play-mystery-sound') || document.querySelector('.primary-audio-btn');
+        if (!btn) return;
         
         // Show status message
         const statusDiv = document.getElementById('audioStatus');
         if (statusDiv) {
             statusDiv.style.display = 'block';
+            statusDiv.innerHTML = '<span class="status-indicator">⚠️</span><span>Audio file not available</span>';
         }
         
-        btn.innerHTML = '🔊 Playing Evidence...';
-        btn.disabled = true;
-        
-        // Mark as completed and show hypothesis form
-        this.mysterySoundPlayed = true;
-        this.updateStep('step-observe');
-        
-        // Show hypothesis form
-        document.getElementById('hypothesisForm').style.display = 'block';
-        
-        // Award XP
-        this.xp += 15;
-        this.updateProgressDisplay();
-        this.saveProgress();
-        
-        if (this.audioContext) {
-            const oscillator = this.audioContext.createOscillator();
-            const gainNode = this.audioContext.createGain();
-            
-            oscillator.connect(gainNode);
-            gainNode.connect(this.audioContext.destination);
-            
-            // Create a complex, mysterious sound pattern for current mystery bird
-            const frequencies = this.birdData[this.currentMysteryBird].frequency;
-            const duration = 0.5; // 0.5 seconds per note
-            
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(frequencies[0], this.audioContext.currentTime);
-            
-            // Create a melodic pattern
-            frequencies.forEach((freq, index) => {
-                const startTime = this.audioContext.currentTime + (index * duration);
-                oscillator.frequency.setValueAtTime(freq, startTime);
-            });
-            
-            // Add some variation to make it more realistic
-            oscillator.frequency.setValueAtTime(frequencies[0] + 50, this.audioContext.currentTime + 2);
-            oscillator.frequency.setValueAtTime(frequencies[1] - 30, this.audioContext.currentTime + 2.5);
-            oscillator.frequency.setValueAtTime(frequencies[2] + 20, this.audioContext.currentTime + 3);
-            
-            gainNode.gain.setValueAtTime(0.15, this.audioContext.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 4);
-            
-            oscillator.start();
-            oscillator.stop(this.audioContext.currentTime + 4);
-            
-            setTimeout(() => {
-                btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"></polyline><polyline points="1,20 1,14 7,14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Replay Evidence';
-                btn.disabled = false;
-                btn.onclick = () => this.playMysterySound();
-            }, 4000);
-        } else {
-            // Final fallback
-        setTimeout(() => {
-            btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"></polyline><polyline points="1,20 1,14 7,14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Replay Evidence';
-            btn.disabled = false;
-            btn.onclick = () => this.playMysterySound();
-            }, 3000);
-        }
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21 5,3"></polygon></svg> Play Mystery Sound';
     }
     
     replayMysterySound() {
@@ -987,42 +1738,7 @@ class BirdLearningGame {
         this.checkBadges();
     }
     
-    proceedToInvestigation() {
-        // Update progress
-        this.updateStep('step-investigate');
-        this.xp += 25;
-        this.updateProgressDisplay();
-        
-        // Show investigation phase
-        const feedback = document.getElementById('hypothesisFeedback');
-        feedback.innerHTML += `
-            <div class="investigation-phase">
-                <h6>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="M21 21l-4.35-4.35"></path>
-                    </svg>
-                    Investigation Phase
-                </h6>
-                <p>Based on your hypothesis, let's compare this mystery sound with known bird calls to identify it!</p>
-                <div class="investigation-tools">
-                    <button class="investigate-btn" onclick="game.compareSounds()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M9 18V5l12-2v13"></path>
-                            <circle cx="6" cy="18" r="3"></circle>
-                            <circle cx="18" cy="16" r="3"></circle>
-                        </svg>
-                        Compare with Known Birds
-                    </button>
-                </div>
-                <div class="investigation-results" style="display: none;" id="investigationResults">
-                    <!-- Results will be populated here -->
-                </div>
-            </div>
-        `;
-        
-        this.saveProgress();
-    }
+    // Removed OLD proceedToInvestigation() method - using new redesigned version above
     
     // Removed identifyBird() method - using only compareSounds() now
     
@@ -1090,56 +1806,7 @@ class BirdLearningGame {
         this.saveProgress();
     }
     
-    playComparisonSound(birdType) {
-        // Stop any currently playing comparison sound
-        if (this.currentComparisonAudio) {
-            this.currentComparisonAudio.pause();
-            this.currentComparisonAudio.currentTime = 0;
-        }
-        
-        const birdData = this.birdData[birdType];
-        if (!birdData) {
-            console.log('Bird data not found for:', birdType);
-            return;
-        }
-        
-        console.log('🔊 Playing comparison sound for:', birdData.name, 'File:', birdData.sound, 'Type:', birdType);
-        
-        // Create audio element for this bird sound
-        const audio = new Audio(`assets/sounds/bird-sounds/${birdData.sound}`);
-        audio.preload = 'auto';
-        
-        // Store reference to current audio for stopping later
-        this.currentComparisonAudio = audio;
-        
-        // Handle audio events
-        audio.addEventListener('error', (e) => {
-            console.log('Audio file not found for', birdData.name, 'File:', birdData.sound, 'Error:', e);
-            this.playComparisonFallback(birdType);
-        });
-        
-        audio.addEventListener('ended', () => {
-            console.log('Comparison sound ended for', birdData.name);
-            this.currentComparisonAudio = null;
-        });
-        
-        // Play the audio
-        audio.play().then(() => {
-            console.log('Successfully started playing', birdData.name, 'sound');
-            // Stop the audio after 5 seconds
-        setTimeout(() => {
-                if (audio === this.currentComparisonAudio) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                    this.currentComparisonAudio = null;
-                    console.log('Comparison sound stopped after 5 seconds for', birdData.name);
-                }
-            }, 5000);
-        }).catch((error) => {
-            console.log('Audio play failed for', birdData.name, 'using fallback:', error);
-            this.playComparisonFallback(birdType);
-        });
-    }
+    // OLD playComparisonSound method removed - using the new redesigned version above at line ~1138
     
     playComparisonFallback(birdType) {
         // Stop any currently playing comparison sound
