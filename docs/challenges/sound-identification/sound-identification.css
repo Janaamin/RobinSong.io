@@ -29,15 +29,20 @@
 }
 
 /* =====================================================
-   MAIN CONTAINER
+   MAIN CONTAINER (Immersive Modal Style)
    ===================================================== */
 
 .sound-identification-challenge {
-    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
     background: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%);
-    padding: var(--sound-space-lg);
     font-family: var(--sound-font-body);
     user-select: none;
+    overflow-y: auto;
+    z-index: 99999;
 }
 
 .sound-identification-challenge input,
@@ -46,25 +51,27 @@
 }
 
 /* =====================================================
-   HEADER & PROGRESS
+   HEADER & PROGRESS (Top Bar Style like Birdsong)
    ===================================================== */
 
 .sound-challenge-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
     background: white;
-    border-radius: 16px;
-    padding: var(--sound-space-lg);
-    margin-bottom: var(--sound-space-lg);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding: var(--sound-space-lg) var(--sound-space-xl);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: var(--sound-space-md);
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .sound-challenge-title {
     font-family: var(--sound-font-heading);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--sound-primary);
     margin: 0;
@@ -77,20 +84,22 @@
     background: none;
     border: 2px solid var(--sound-border);
     color: #666;
-    font-size: 1.5rem;
-    width: 40px;
-    height: 40px;
+    font-size: 1.75rem;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s;
     display: flex;
     align-items: center;
     justify-content: center;
+    line-height: 1;
 }
 
 .sound-close-btn:hover {
     border-color: var(--sound-error);
     color: var(--sound-error);
+    background: rgba(229, 115, 115, 0.1);
     transform: rotate(90deg);
 }
 
@@ -124,13 +133,13 @@
 }
 
 /* =====================================================
-   CONTENT CONTAINER
+   CONTENT CONTAINER (Centered like Birdsong)
    ===================================================== */
 
 .sound-content {
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 var(--sound-space-lg);
+    padding: var(--sound-space-xl) var(--sound-space-xl);
     animation: fadeIn 0.5s ease-out;
 }
 

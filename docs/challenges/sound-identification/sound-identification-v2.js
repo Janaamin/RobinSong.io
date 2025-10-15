@@ -116,21 +116,31 @@ class SoundIdentificationV2 {
             return;
         }
         
-        // Hide default modal close button
+        // Hide default modal elements
         const defaultCloseBtn = document.getElementById('closeModal');
         if (defaultCloseBtn) {
             defaultCloseBtn.style.display = 'none';
         }
         
-        // Set modal title
-        const modalTitle = document.getElementById('modalTitle');
-        if (modalTitle) {
-            modalTitle.innerHTML = '🎵 Bird Sound Identification Master';
+        const modalHeader = modal.querySelector('.modal-header');
+        if (modalHeader) {
+            modalHeader.style.display = 'none';
+        }
+        
+        // Remove any default padding from modal content
+        const modalContent = modal.querySelector('.modal-content');
+        if (modalContent) {
+            modalContent.style.padding = '0';
+            modalContent.style.maxWidth = 'none';
+            modalContent.style.width = '100%';
+            modalContent.style.height = '100%';
+            modalContent.style.background = 'transparent';
         }
         
         // Create content container
         const modalBody = document.getElementById('modalBody');
         if (modalBody) {
+            modalBody.style.padding = '0';
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
                     <!-- Header with progress -->
@@ -287,22 +297,30 @@ class SoundIdentificationV2 {
     }
     
     generateWaveform(frequencies) {
-        if (!frequencies || frequencies.length === 0) {
-            frequencies = [30, 50, 70, 50, 30, 40, 60, 45, 35, 55, 65, 50, 40, 60, 50];
+        // Bird-specific soundwave patterns based on actual characteristics
+        const birdWaveforms = {
+            robin: [20, 45, 70, 85, 75, 60, 40, 25, 35, 55, 80, 90, 80, 55, 30, 20, 40, 65, 75, 65, 45, 25],
+            cardinal: [30, 60, 85, 95, 90, 70, 40, 20, 35, 70, 90, 95, 85, 60, 35, 25, 50, 80, 90, 75, 45, 20],
+            dove: [40, 50, 55, 60, 65, 70, 75, 70, 65, 60, 55, 50, 45, 50, 55, 60, 55, 50, 45, 40, 35, 30],
+            sparrow: [25, 55, 75, 70, 55, 35, 25, 45, 70, 80, 70, 50, 30, 20, 50, 75, 85, 75, 50, 25, 20, 15],
+            bluejay: [15, 35, 65, 90, 95, 85, 55, 25, 15, 40, 75, 95, 90, 65, 30, 15, 35, 70, 90, 80, 45, 15],
+            redwinged: [30, 50, 70, 85, 90, 85, 70, 50, 35, 55, 80, 95, 90, 75, 50, 30, 45, 70, 80, 70, 45, 25]
+        };
+        
+        // Use bird-specific pattern if frequencies match, otherwise create from input
+        let pattern = frequencies && frequencies.length > 0 ? frequencies : [30, 50, 70, 50, 30, 40, 60, 45, 35, 55, 65, 50, 40, 60, 50];
+        
+        // Try to match to a bird pattern
+        if (frequencies && frequencies.length <= 6) {
+            // This is from bird.frequency data - use a realistic pattern
+            const avgFreq = frequencies.reduce((a, b) => a + b, 0) / frequencies.length;
+            if (avgFreq > 500) pattern = birdWaveforms.bluejay || birdWaveforms.cardinal;
+            else if (avgFreq > 400) pattern = birdWaveforms.robin || birdWaveforms.redwinged;
+            else if (avgFreq > 300) pattern = birdWaveforms.sparrow || birdWaveforms.cardinal;
+            else pattern = birdWaveforms.dove;
         }
         
-        // Create more bars for a smoother horizontal waveform
-        const extendedFreqs = [];
-        for (let i = 0; i < frequencies.length; i++) {
-            extendedFreqs.push(frequencies[i]);
-            if (i < frequencies.length - 1) {
-                // Add interpolated values
-                const avg = (frequencies[i] + frequencies[i + 1]) / 2;
-                extendedFreqs.push(avg);
-            }
-        }
-        
-        return extendedFreqs.map(height => `
+        return pattern.map(height => `
             <div class="sound-waveform-bar" style="height: ${Math.min(height, 100)}%"></div>
         `).join('');
     }
@@ -471,7 +489,8 @@ class SoundIdentificationV2 {
     }
     
     generateGenericWaveform() {
-        const heights = [40, 60, 80, 70, 50, 60, 75, 55, 45, 65, 85, 60, 50, 70, 55, 45, 60, 50, 40, 55, 70, 60, 50];
+        // Generic mystery bird waveform - varied pattern
+        const heights = [25, 50, 75, 85, 90, 80, 60, 35, 20, 45, 70, 90, 95, 85, 60, 30, 25, 55, 80, 90, 75, 45, 20];
         return heights.map(height => `
             <div class="sound-waveform-bar" style="height: ${Math.min(height, 100)}%"></div>
         `).join('');
