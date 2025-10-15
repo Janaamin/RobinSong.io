@@ -281,11 +281,12 @@ class SoundIdentificationV2 {
     }
     
     generateWaveform(frequencies) {
-        if (!frequencies || frequencies.length === 0) {
-            frequencies = [30, 50, 70, 50, 30];
-        }
+        // Create realistic bird sound waveform pattern (20-25 bars)
+        const pattern = [
+            25, 35, 45, 55, 65, 75, 80, 85, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 25, 30
+        ];
         
-        return frequencies.map(height => `
+        return pattern.map(height => `
             <div class="sound-waveform-bar" style="height: ${height}%"></div>
         `).join('');
     }
@@ -454,7 +455,10 @@ class SoundIdentificationV2 {
     }
     
     generateGenericWaveform() {
-        const heights = [40, 60, 80, 70, 50, 60, 75, 55, 45];
+        // Create mystery sound waveform pattern (20-25 bars)
+        const heights = [
+            30, 40, 50, 60, 70, 80, 85, 90, 88, 82, 75, 68, 62, 58, 54, 52, 50, 48, 45, 42, 40, 35, 30, 28, 25
+        ];
         return heights.map(height => `
             <div class="sound-waveform-bar" style="height: ${height}%"></div>
         `).join('');

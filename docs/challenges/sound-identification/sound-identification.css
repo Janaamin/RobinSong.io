@@ -40,6 +40,12 @@
     user-select: none;
 }
 
+/* Hide default modal close button when Sound ID is active */
+body:has(.sound-identification-challenge) #activityModal .modal-close,
+body:has(.sound-identification-challenge) #closeModal {
+    display: none !important;
+}
+
 .sound-identification-challenge input,
 .sound-identification-challenge textarea {
     user-select: text;
@@ -130,6 +136,7 @@
 .sound-content {
     max-width: 900px;
     margin: 0 auto;
+    padding: 0 var(--sound-space-lg);
     animation: fadeIn 0.5s ease-out;
 }
 
@@ -284,18 +291,20 @@
 
 .sound-waveform {
     width: 100%;
-    height: 60px;
+    height: 50px;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
     margin: var(--sound-space-md) 0;
+    padding: 0 var(--sound-space-md);
 }
 
 .sound-waveform-bar {
-    width: 4px;
+    flex: 1;
+    max-width: 8px;
     background: var(--sound-secondary);
-    border-radius: 2px;
+    border-radius: 2px 2px 0 0;
     transition: height 0.1s;
     opacity: 0.7;
 }
