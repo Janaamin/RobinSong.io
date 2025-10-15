@@ -2233,38 +2233,12 @@ class BirdLearningGame {
             modal.style.display = 'none';
         }, 300);
         
-        // Reset all activity buttons to original state
-        document.querySelectorAll('.start-activity-btn').forEach(btn => {
-            btn.disabled = false;
-            // Reset to original text based on button classes
-            if (btn.classList.contains('small')) {
-                if (btn.closest('.resource-item')) {
-                    btn.innerHTML = 'Start';
-                } else {
-                    btn.innerHTML = 'Start Activity';
-                }
-            } else {
-                const activity = btn.getAttribute('data-activity');
-                if (activity === 'birdsong-detective') {
-                    btn.innerHTML = 'Start Investigation';
-                } else if (activity === 'sound-identification') {
-                    btn.innerHTML = 'Start Quiz';
-                } else if (activity === 'pattern-matching') {
-                    btn.innerHTML = 'Begin Exercise';
-                } else if (activity === 'sound-mapping') {
-                    btn.innerHTML = 'Create Map';
-                } else if (activity === 'habitat-explorer') {
-                    btn.innerHTML = 'Explore Habitats';
-                }
-            }
-        });
-        
         // Reset challenge state for next time
         this.mysterySoundPlayed = false;
         this.hypothesisSubmitted = false;
         this.currentStep = 0;
         
-        console.log('Modal closed - all sounds stopped, challenge state reset, buttons restored');
+        console.log('Modal closed - all sounds stopped, challenge state reset');
     }
     
     saveProgress() {
