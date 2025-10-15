@@ -407,11 +407,11 @@ class SoundIdentificationV2 {
             </div>
         `;
         
-        // Attach listeners
+        // Attach listeners after DOM is ready
         setTimeout(() => {
             this.attachPracticeAudio(questionData.bird);
             this.attachOptionListeners(questionData.bird);
-        }, 100);
+        }, 200);
     }
     
     renderBirdOption(birdKey) {
@@ -494,13 +494,20 @@ class SoundIdentificationV2 {
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
         
+        if (!cards || cards.length === 0) {
+            console.error('❌ No bird cards found');
+            return;
+        }
+        
         cards.forEach(card => {
-            card.addEventListener('click', (e) => {
+            card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log('🐦 Bird card clicked:', selected);
+                console.log('🐦 Bird selected:', selected);
                 this.checkPracticeAnswer(selected, correctBird);
-            });
+            };
         });
+        
+        console.log('✅ Attached listeners to', cards.length, 'cards');
     }
     
     checkPracticeAnswer(selected, correct) {
@@ -673,11 +680,11 @@ class SoundIdentificationV2 {
         // Start timer
         this.startMasteryTimer();
         
-        // Attach listeners
+        // Attach listeners after DOM is ready
         setTimeout(() => {
             this.attachMasteryAudio(questionData.bird);
             this.attachMasteryOptionListeners(questionData.bird);
-        }, 100);
+        }, 200);
     }
     
     startMasteryTimer() {
@@ -752,10 +759,15 @@ class SoundIdentificationV2 {
     attachMasteryOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
         
+        if (!cards || cards.length === 0) {
+            console.error('❌ No bird cards found in mastery');
+            return;
+        }
+        
         cards.forEach(card => {
-            card.addEventListener('click', (e) => {
+            card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log('🏆 Mastery bird clicked:', selected);
+                console.log('🏆 Mastery bird selected:', selected);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -763,8 +775,10 @@ class SoundIdentificationV2 {
                 }
                 
                 this.checkMasteryAnswer(selected, correctBird);
-            });
+            };
         });
+        
+        console.log('✅ Attached mastery listeners to', cards.length, 'cards');
     }
     
     checkMasteryAnswer(selected, correct) {
