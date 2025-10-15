@@ -116,8 +116,11 @@ class SoundIdentificationV2 {
             return;
         }
         
-        // Add immersive class (matching Birdsong Detective)
-        modal.classList.add('sound-immersive');
+        // Hide default modal close button
+        const defaultCloseBtn = document.getElementById('closeModal');
+        if (defaultCloseBtn) {
+            defaultCloseBtn.style.display = 'none';
+        }
         
         // Set modal title
         const modalTitle = document.getElementById('modalTitle');
@@ -125,34 +128,36 @@ class SoundIdentificationV2 {
             modalTitle.innerHTML = '🎵 Bird Sound Identification Master';
         }
         
-        // Create content container (matching Birdsong Detective structure)
+        // Create content container
         const modalBody = document.getElementById('modalBody');
         if (modalBody) {
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
-                    <!-- Top Navigation Bar (matching Birdsong Detective) -->
-                    <div class="sound-modal-nav">
-                        <div class="sound-modal-brand">
-                            <div class="sound-modal-brand-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                                </svg>
-                            </div>
-                            <div class="sound-modal-brand-text">
-                                <h2>Sound Identification Master</h2>
-                                <p>Develop your bird call recognition skills</p>
-                            </div>
-                        </div>
+                    <!-- Header with progress -->
+                    <div class="sound-challenge-header">
+                        <h2 class="sound-challenge-title">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                            </svg>
+                            Sound Identification Master
+                        </h2>
                         <button class="sound-close-btn" onclick="window.soundIdentificationV2.closeChallenge()">×</button>
                     </div>
                     
-                    <!-- Scrollable Content Area -->
-                    <div class="sound-content-scroll">
-                        <div class="sound-content-wrapper">
-                            <div class="sound-content" id="soundContent">
-                                <!-- Content will be dynamically inserted here -->
-                            </div>
+                    <!-- Progress Bar -->
+                    <div class="sound-progress-container">
+                        <div class="sound-progress-label">
+                            <span>Progress</span>
+                            <span id="soundProgressText">0%</span>
                         </div>
+                        <div class="sound-progress-bar">
+                            <div class="sound-progress-fill" id="soundProgressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Area -->
+                    <div class="sound-content" id="soundContent">
+                        <!-- Content will be dynamically inserted here -->
                     </div>
                 </div>
             `;
@@ -282,13 +287,23 @@ class SoundIdentificationV2 {
     }
     
     generateWaveform(frequencies) {
-        // Create realistic bird sound waveform pattern (20-25 bars)
-        const pattern = [
-            25, 35, 45, 55, 65, 75, 80, 85, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 25, 30
-        ];
+        if (!frequencies || frequencies.length === 0) {
+            frequencies = [30, 50, 70, 50, 30, 40, 60, 45, 35, 55, 65, 50, 40, 60, 50];
+        }
         
-        return pattern.map(height => `
-            <div class="sound-waveform-bar" style="height: ${height}%"></div>
+        // Create more bars for a smoother horizontal waveform
+        const extendedFreqs = [];
+        for (let i = 0; i < frequencies.length; i++) {
+            extendedFreqs.push(frequencies[i]);
+            if (i < frequencies.length - 1) {
+                // Add interpolated values
+                const avg = (frequencies[i] + frequencies[i + 1]) / 2;
+                extendedFreqs.push(avg);
+            }
+        }
+        
+        return extendedFreqs.map(height => `
+            <div class="sound-waveform-bar" style="height: ${Math.min(height, 100)}%"></div>
         `).join('');
     }
     
@@ -417,11 +432,11 @@ class SoundIdentificationV2 {
             </div>
         `;
         
-        // Attach listeners with delay to ensure DOM is ready
+        // Attach listeners
         setTimeout(() => {
             this.attachPracticeAudio(questionData.bird);
             this.attachOptionListeners(questionData.bird);
-        }, 200);
+        }, 100);
     }
     
     renderBirdOption(birdKey) {
@@ -456,12 +471,9 @@ class SoundIdentificationV2 {
     }
     
     generateGenericWaveform() {
-        // Create mystery sound waveform pattern (20-25 bars)
-        const heights = [
-            30, 40, 50, 60, 70, 80, 85, 90, 88, 82, 75, 68, 62, 58, 54, 52, 50, 48, 45, 42, 40, 35, 30, 28, 25
-        ];
+        const heights = [40, 60, 80, 70, 50, 60, 75, 55, 45, 65, 85, 60, 50, 70, 55, 45, 60, 50, 40, 55, 70, 60, 50];
         return heights.map(height => `
-            <div class="sound-waveform-bar" style="height: ${height}%"></div>
+            <div class="sound-waveform-bar" style="height: ${Math.min(height, 100)}%"></div>
         `).join('');
     }
     
@@ -503,14 +515,10 @@ class SoundIdentificationV2 {
     
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log(`🎯 Attaching listeners to ${cards.length} bird cards for practice`);
         
         cards.forEach(card => {
-            card.style.cursor = 'pointer';
-            card.onclick = (e) => {
-                e.stopPropagation();
+            card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log(`🐦 Practice selected: ${selected}, Correct: ${correctBird}`);
                 this.checkPracticeAnswer(selected, correctBird);
             };
         });
@@ -518,13 +526,6 @@ class SoundIdentificationV2 {
     
     checkPracticeAnswer(selected, correct) {
         const isCorrect = selected === correct;
-        
-        // Stop any currently playing audio immediately
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
-        }
         
         // Store attempt
         this.state.attempts.push({
@@ -686,11 +687,11 @@ class SoundIdentificationV2 {
         // Start timer
         this.startMasteryTimer();
         
-        // Attach listeners with delay to ensure DOM is ready
+        // Attach listeners
         setTimeout(() => {
             this.attachMasteryAudio(questionData.bird);
             this.attachMasteryOptionListeners(questionData.bird);
-        }, 200);
+        }, 100);
     }
     
     startMasteryTimer() {
@@ -764,14 +765,10 @@ class SoundIdentificationV2 {
     
     attachMasteryOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log(`🏆 Attaching listeners to ${cards.length} bird cards for mastery`);
         
         cards.forEach(card => {
-            card.style.cursor = 'pointer';
-            card.onclick = (e) => {
-                e.stopPropagation();
+            card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log(`🐦 Mastery selected: ${selected}, Correct: ${correctBird}`);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -786,13 +783,6 @@ class SoundIdentificationV2 {
     checkMasteryAnswer(selected, correct) {
         const isCorrect = selected === correct;
         const timeSpent = Date.now() - this.state.phaseStartTime;
-        
-        // Stop any currently playing audio immediately
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
-        }
         
         // Store attempt
         this.state.attempts.push({
@@ -1167,9 +1157,9 @@ class SoundIdentificationV2 {
     }
     
     scrollToTop() {
-        const scrollContainer = document.querySelector('.sound-content-scroll');
-        if (scrollContainer) {
-            scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        const content = document.getElementById('soundContent');
+        if (content) {
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     }
     
@@ -1262,11 +1252,10 @@ class SoundIdentificationV2 {
             // Clear state
             this.clearState();
             
-            // Close modal and remove immersive class
+            // Close modal
             const modal = document.getElementById('activityModal');
             if (modal) {
                 modal.classList.remove('show');
-                modal.classList.remove('sound-immersive');
                 modal.style.display = 'none';
             }
         }

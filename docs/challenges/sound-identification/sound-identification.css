@@ -29,51 +29,13 @@
 }
 
 /* =====================================================
-   IMMERSIVE MODAL (matching Birdsong Detective exactly)
-   ===================================================== */
-
-#activityModal.sound-immersive {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    z-index: 99999;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Hide default modal header and close button */
-#activityModal.sound-immersive .modal-header,
-#activityModal.sound-immersive .modal-close {
-    display: none !important;
-}
-
-#activityModal.sound-immersive .modal-content {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    margin: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-#activityModal.sound-immersive .modal-body {
-    padding: 0;
-    height: 100%;
-    overflow: visible;
-}
-
-/* =====================================================
    MAIN CONTAINER
    ===================================================== */
 
 .sound-identification-challenge {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%);
+    padding: var(--sound-space-lg);
     font-family: var(--sound-font-body);
     user-select: none;
 }
@@ -84,64 +46,41 @@
 }
 
 /* =====================================================
-   TOP NAVIGATION BAR (matching Birdsong Detective exactly)
+   HEADER & PROGRESS
    ===================================================== */
 
-.sound-modal-nav {
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 70px;
-    background: #ffffff;
-    border-bottom: 2px solid #e0e0e0;
+.sound-challenge-header {
+    background: white;
+    border-radius: 16px;
+    padding: var(--sound-space-lg);
+    margin-bottom: var(--sound-space-lg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 0 var(--sound-space-xl);
-    z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.sound-modal-brand {
-    display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: var(--sound-space-md);
 }
 
-.sound-modal-brand-icon {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #2C5530 0%, #3d7545 100%);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.5rem;
-}
-
-.sound-modal-brand-text h2 {
-    font-size: 1.25rem;
+.sound-challenge-title {
+    font-family: var(--sound-font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
     color: var(--sound-primary);
     margin: 0;
-    font-weight: 700;
-}
-
-.sound-modal-brand-text p {
-    font-size: 0.875rem;
-    color: #666;
-    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sound-space-sm);
 }
 
 .sound-close-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background: transparent;
-    border: 2px solid #e0e0e0;
+    background: none;
+    border: 2px solid var(--sound-border);
     color: #666;
     font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     cursor: pointer;
     transition: all 0.3s;
     display: flex;
@@ -150,10 +89,9 @@
 }
 
 .sound-close-btn:hover {
-    background: #fee;
     border-color: var(--sound-error);
     color: var(--sound-error);
-    transform: scale(1.05);
+    transform: rotate(90deg);
 }
 
 .sound-progress-container {
@@ -186,22 +124,13 @@
 }
 
 /* =====================================================
-   SCROLLABLE CONTENT (matching Birdsong Detective exactly)
+   CONTENT CONTAINER
    ===================================================== */
 
-.sound-content-scroll {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-.sound-content-wrapper {
+.sound-content {
     max-width: 900px;
     margin: 0 auto;
-    padding: var(--sound-space-xl) var(--sound-space-xl);
-}
-
-.sound-content {
+    padding: 0 var(--sound-space-lg);
     animation: fadeIn 0.5s ease-out;
 }
 
@@ -356,20 +285,19 @@
 
 .sound-waveform {
     width: 100%;
-    height: 50px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 2px;
     margin: var(--sound-space-md) 0;
-    padding: 0 var(--sound-space-md);
+    padding: var(--sound-space-sm) 0;
 }
 
 .sound-waveform-bar {
-    flex: 1;
-    max-width: 8px;
+    width: 3px;
     background: var(--sound-secondary);
-    border-radius: 2px 2px 0 0;
+    border-radius: 2px;
     transition: height 0.1s;
     opacity: 0.7;
 }
