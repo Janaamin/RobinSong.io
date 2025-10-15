@@ -493,22 +493,13 @@ class SoundIdentificationV2 {
     
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log('🎯 Attaching listeners to', cards.length, 'cards for correct bird:', correctBird);
         
-        cards.forEach((card, index) => {
-            // Remove any existing listeners
-            const newCard = card.cloneNode(true);
-            card.parentNode.replaceChild(newCard, card);
-            
-            newCard.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const selected = newCard.dataset.bird;
-                console.log('🐦 Bird selected:', selected, 'Correct:', correctBird);
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                const selected = card.dataset.bird;
+                console.log('🐦 Bird card clicked:', selected);
                 this.checkPracticeAnswer(selected, correctBird);
             });
-            
-            console.log(`✅ Listener ${index + 1} attached to ${newCard.dataset.bird}`);
         });
     }
     
@@ -760,18 +751,11 @@ class SoundIdentificationV2 {
     
     attachMasteryOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
-        console.log('🎯 Attaching mastery listeners to', cards.length, 'cards');
         
-        cards.forEach((card, index) => {
-            // Remove any existing listeners
-            const newCard = card.cloneNode(true);
-            card.parentNode.replaceChild(newCard, card);
-            
-            newCard.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const selected = newCard.dataset.bird;
-                console.log('🐦 Mastery bird selected:', selected);
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                const selected = card.dataset.bird;
+                console.log('🏆 Mastery bird clicked:', selected);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -780,8 +764,6 @@ class SoundIdentificationV2 {
                 
                 this.checkMasteryAnswer(selected, correctBird);
             });
-            
-            console.log(`✅ Mastery listener ${index + 1} attached to ${newCard.dataset.bird}`);
         });
     }
     
