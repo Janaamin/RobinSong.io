@@ -407,11 +407,11 @@ class SoundIdentificationV2 {
             </div>
         `;
         
-        // Attach listeners after DOM is ready
+        // Attach listeners
         setTimeout(() => {
             this.attachPracticeAudio(questionData.bird);
             this.attachOptionListeners(questionData.bird);
-        }, 250);
+        }, 100);
     }
     
     renderBirdOption(birdKey) {
@@ -494,27 +494,16 @@ class SoundIdentificationV2 {
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
         
-        console.log('🔗 Attaching listeners to', cards.length, 'bird cards');
-        
-        cards.forEach((card, index) => {
+        cards.forEach(card => {
             card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log('🐦 Bird card clicked:', selected, 'Correct:', correctBird);
                 this.checkPracticeAnswer(selected, correctBird);
             };
         });
     }
     
     checkPracticeAnswer(selected, correct) {
-        console.log('✅ checkPracticeAnswer called:', { selected, correct });
         const isCorrect = selected === correct;
-        
-        // Stop any currently playing audio immediately
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
-        }
         
         // Store attempt
         this.state.attempts.push({
@@ -530,7 +519,6 @@ class SoundIdentificationV2 {
             this.state.score += 10;
         }
         
-        console.log('📊 Showing feedback modal...');
         // Show feedback
         this.showFeedback(isCorrect, correct, selected);
     }
@@ -581,6 +569,13 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
+        }
+        
+        // Stop any currently playing audio when moving to next question
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
         }
         
         // Move to next question or phase
@@ -774,13 +769,6 @@ class SoundIdentificationV2 {
         const isCorrect = selected === correct;
         const timeSpent = Date.now() - this.state.phaseStartTime;
         
-        // Stop any currently playing audio immediately
-        if (this.currentAudio && !this.currentAudio.paused) {
-            this.currentAudio.pause();
-            this.currentAudio.currentTime = 0;
-            this.currentAudio = null;
-        }
-        
         // Store attempt
         this.state.attempts.push({
             phase: 'mastery',
@@ -852,6 +840,13 @@ class SoundIdentificationV2 {
         const modal = document.querySelector('.sound-feedback-modal');
         if (modal) {
             modal.remove();
+        }
+        
+        // Stop any currently playing audio when moving to next question
+        if (this.currentAudio && !this.currentAudio.paused) {
+            this.currentAudio.pause();
+            this.currentAudio.currentTime = 0;
+            this.currentAudio = null;
         }
         
         // Move to next question or results
