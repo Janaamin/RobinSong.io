@@ -411,7 +411,7 @@ class SoundIdentificationV2 {
         setTimeout(() => {
             this.attachPracticeAudio(questionData.bird);
             this.attachOptionListeners(questionData.bird);
-        }, 200);
+        }, 250);
     }
     
     renderBirdOption(birdKey) {
@@ -494,23 +494,19 @@ class SoundIdentificationV2 {
     attachOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
         
-        if (!cards || cards.length === 0) {
-            console.error('❌ No bird cards found');
-            return;
-        }
+        console.log('🔗 Attaching listeners to', cards.length, 'bird cards');
         
-        cards.forEach(card => {
+        cards.forEach((card, index) => {
             card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log('🐦 Bird selected:', selected);
+                console.log('🐦 Bird card clicked:', selected, 'Correct:', correctBird);
                 this.checkPracticeAnswer(selected, correctBird);
             };
         });
-        
-        console.log('✅ Attached listeners to', cards.length, 'cards');
     }
     
     checkPracticeAnswer(selected, correct) {
+        console.log('✅ checkPracticeAnswer called:', { selected, correct });
         const isCorrect = selected === correct;
         
         // Stop any currently playing audio immediately
@@ -534,6 +530,7 @@ class SoundIdentificationV2 {
             this.state.score += 10;
         }
         
+        console.log('📊 Showing feedback modal...');
         // Show feedback
         this.showFeedback(isCorrect, correct, selected);
     }
@@ -680,11 +677,11 @@ class SoundIdentificationV2 {
         // Start timer
         this.startMasteryTimer();
         
-        // Attach listeners after DOM is ready
+        // Attach listeners
         setTimeout(() => {
             this.attachMasteryAudio(questionData.bird);
             this.attachMasteryOptionListeners(questionData.bird);
-        }, 200);
+        }, 100);
     }
     
     startMasteryTimer() {
@@ -759,15 +756,9 @@ class SoundIdentificationV2 {
     attachMasteryOptionListeners(correctBird) {
         const cards = document.querySelectorAll('.sound-bird-card');
         
-        if (!cards || cards.length === 0) {
-            console.error('❌ No bird cards found in mastery');
-            return;
-        }
-        
         cards.forEach(card => {
             card.onclick = () => {
                 const selected = card.dataset.bird;
-                console.log('🏆 Mastery bird selected:', selected);
                 
                 // Stop timer
                 if (this.masteryTimer) {
@@ -777,8 +768,6 @@ class SoundIdentificationV2 {
                 this.checkMasteryAnswer(selected, correctBird);
             };
         });
-        
-        console.log('✅ Attached mastery listeners to', cards.length, 'cards');
     }
     
     checkMasteryAnswer(selected, correct) {
