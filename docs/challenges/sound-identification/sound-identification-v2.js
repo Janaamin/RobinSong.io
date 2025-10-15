@@ -528,7 +528,623 @@ class SoundIdentificationV2 {
         this.showFeedback(isCorrect, correct, selected);
     }
     
-    // Continuing in next message due to length...
+    showFeedback(isCorrect, correctBird, selectedBird) {
+        const bird = this.game.birdData[correctBird];
+        const selectedBirdData = this.game.birdData[selectedBird];
+        
+        const modal = document.createElement('div');
+        modal.className = 'sound-feedback-modal';
+        modal.innerHTML = `
+            <div class="sound-feedback-content">
+                <div class="sound-feedback-icon">${isCorrect ? '✅' : '❌'}</div>
+                <h3 class="sound-feedback-title ${isCorrect ? 'correct' : 'incorrect'}">
+                    ${isCorrect ? 'Correct!' : 'Not Quite'}
+                </h3>
+                <p class="sound-feedback-message">
+                    ${isCorrect ? 
+                        `Great job! That's the ${bird.name}!` : 
+                        `That was the ${bird.name}, not the ${selectedBirdData.name}.`
+                    }
+                </p>
+                
+                <div class="sound-feedback-details">
+                    <strong>${bird.name} Key Features:</strong>
+                    <ul>
+                        <li>${bird.description}</li>
+                        <li>Found in: ${bird.ecosystem}</li>
+                        <li>${bird.behavior}</li>
+                    </ul>
+                </div>
+                
+                <button class="sound-btn sound-btn-primary" onclick="window.soundIdentificationV2.closeFeedback()">
+                    ${this.state.currentQuestion < this.practiceQuestions.length - 1 ? 'Next Question →' : 'Continue to Mastery →'}
+                </button>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        // Add celebration confetti for correct answers
+        if (isCorrect && window.ConfettiCelebration) {
+            new ConfettiCelebration().celebrate();
+        }
+    }
+    
+    closeFeedback() {
+        const modal = document.querySelector('.sound-feedback-modal');
+        if (modal) {
+            modal.remove();
+        }
+        
+        // Move to next question or phase
+        this.state.currentQuestion++;
+        
+        if (this.state.currentQuestion < this.practiceQuestions.length) {
+            this.saveState();
+            this.renderPracticeQuestion();
+            this.updateProgress();
+            this.scrollToTop();
+        } else {
+            // Practice complete, move to mastery
+            this.state.phase = 'mastery';
+            this.state.currentQuestion = 0;
+            this.saveState();
+            this.startMasteryPhase();
+        }
+    }
+    
+    // ===========================================
+    // PHASE 3: MASTERY MODE
+    // ===========================================
+    
+    startMasteryPhase() {
+        console.log('🏆 Starting Mastery Phase');
+        this.state.phase = 'mastery';
+        this.state.phaseStartTime = Date.now();
+        this.state.playsRemaining = 3; // Limited plays in mastery
+        
+        this.renderMasteryQuestion();
+        this.updateProgress();
+    }
+    
+    renderMasteryQuestion() {
+        const content = document.getElementById('soundContent');
+        const questionData = this.masteryQuestions[this.state.currentQuestion];
+        const questionNum = this.state.currentQuestion + 1;
+        const totalQuestions = this.masteryQuestions.length;
+        
+        // Generate 4 random options including correct answer
+        const options = this.generateOptions(questionData.bird, 4);
+        
+        content.innerHTML = `
+            <!-- Phase Indicator -->
+            <div class="sound-phase-indicator" style="background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%);">
+                <div class="sound-phase-badge">Phase 3 of 3 - Final Challenge</div>
+                <h3 class="sound-phase-title">Mastery Mode</h3>
+                <p class="sound-phase-description">
+                    Test your knowledge! Limited plays and timed questions. Show what you've learned!
+                </p>
+            </div>
+            
+            <!-- Question Card -->
+            <div class="sound-question-card">
+                <div class="sound-question-number">Question ${questionNum} of ${totalQuestions}</div>
+                <div class="sound-question-text">Identify this bird call!</div>
+                
+                <!-- Timer -->
+                <div style="text-align: center; margin-bottom: var(--sound-space-lg);">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--sound-accent);" id="masteryTimer">30</div>
+                    <div style="font-size: 0.875rem; color: #666;">seconds remaining</div>
+                </div>
+                
+                <!-- Audio Player -->
+                <div class="sound-audio-player">
+                    <div class="sound-audio-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/>
+                        </svg>
+                        Challenge Sound
+                    </div>
+                    
+                    <div class="sound-waveform" id="soundWaveform">
+                        ${this.generateGenericWaveform()}
+                    </div>
+                    
+                    <div class="sound-audio-controls">
+                        <button class="sound-audio-btn" id="playMasterySound">
+                            <span>▶️</span> Play Sound
+                        </button>
+                    </div>
+                    <div class="sound-plays-remaining">
+                        Plays remaining: <span id="playsCount">${this.state.playsRemaining}</span>/3
+                    </div>
+                </div>
+                
+                <!-- Bird Options -->
+                <div class="sound-bird-grid" id="birdOptions">
+                    ${options.map(birdKey => this.renderBirdOption(birdKey)).join('')}
+                </div>
+            </div>
+        `;
+        
+        // Start timer
+        this.startMasteryTimer();
+        
+        // Attach listeners
+        setTimeout(() => {
+            this.attachMasteryAudio(questionData.bird);
+            this.attachMasteryOptionListeners(questionData.bird);
+        }, 100);
+    }
+    
+    startMasteryTimer() {
+        let timeLeft = 30;
+        const timerEl = document.getElementById('masteryTimer');
+        
+        this.masteryTimer = setInterval(() => {
+            timeLeft--;
+            if (timerEl) {
+                timerEl.textContent = timeLeft;
+                
+                // Color changes as time runs out
+                if (timeLeft <= 10) {
+                    timerEl.style.color = 'var(--sound-error)';
+                } else if (timeLeft <= 20) {
+                    timerEl.style.color = 'var(--sound-accent)';
+                }
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(this.masteryTimer);
+                this.checkMasteryAnswer(null, this.masteryQuestions[this.state.currentQuestion].bird);
+            }
+        }, 1000);
+    }
+    
+    attachMasteryAudio(birdKey) {
+        const btn = document.getElementById('playMasterySound');
+        const waveform = document.getElementById('soundWaveform');
+        const playsCount = document.getElementById('playsCount');
+        
+        if (!btn) return;
+        
+        btn.onclick = async () => {
+            try {
+                if (this.state.playsRemaining <= 0) {
+                    alert('No plays remaining!');
+                    return;
+                }
+                
+                if (this.currentAudio && !this.currentAudio.paused) {
+                    this.currentAudio.pause();
+                    this.currentAudio.currentTime = 0;
+                    btn.innerHTML = '<span>▶️</span> Play Sound';
+                    waveform.classList.remove('playing');
+                    return;
+                }
+                
+                const audio = await this.getAudio(birdKey);
+                this.currentAudio = audio;
+                
+                this.state.playsRemaining--;
+                if (playsCount) playsCount.textContent = this.state.playsRemaining;
+                
+                audio.onplay = () => {
+                    btn.innerHTML = '<span>⏸</span> Pause';
+                    waveform.classList.add('playing');
+                };
+                
+                audio.onended = () => {
+                    btn.innerHTML = '<span>▶️</span> Play Again';
+                    waveform.classList.remove('playing');
+                };
+                
+                await audio.play();
+            } catch (error) {
+                console.error('Error playing audio:', error);
+            }
+        };
+    }
+    
+    attachMasteryOptionListeners(correctBird) {
+        const cards = document.querySelectorAll('.sound-bird-card');
+        
+        cards.forEach(card => {
+            card.onclick = () => {
+                const selected = card.dataset.bird;
+                
+                // Stop timer
+                if (this.masteryTimer) {
+                    clearInterval(this.masteryTimer);
+                }
+                
+                this.checkMasteryAnswer(selected, correctBird);
+            };
+        });
+    }
+    
+    checkMasteryAnswer(selected, correct) {
+        const isCorrect = selected === correct;
+        const timeSpent = Date.now() - this.state.phaseStartTime;
+        
+        // Store attempt
+        this.state.attempts.push({
+            phase: 'mastery',
+            bird: correct,
+            selected: selected,
+            correct: isCorrect,
+            timeSpent: timeSpent,
+            playsUsed: 3 - this.state.playsRemaining
+        });
+        
+        // Calculate points
+        let points = 0;
+        if (isCorrect) {
+            points = 20; // Base points
+            
+            // Bonus for speed (< 15 seconds)
+            if (timeSpent < 15000) {
+                points += 5;
+            }
+            
+            // Bonus for efficiency (≤ 1 play)
+            if (3 - this.state.playsRemaining <= 1) {
+                points += 5;
+            }
+            
+            this.state.masteryScore += points;
+            this.state.score += points;
+        }
+        
+        // Show feedback
+        this.showMasteryFeedback(isCorrect, correct, selected, points);
+    }
+    
+    showMasteryFeedback(isCorrect, correctBird, selectedBird, points) {
+        const bird = this.game.birdData[correctBird];
+        const selectedBirdData = selectedBird ? this.game.birdData[selectedBird] : null;
+        
+        const modal = document.createElement('div');
+        modal.className = 'sound-feedback-modal';
+        modal.innerHTML = `
+            <div class="sound-feedback-content">
+                <div class="sound-feedback-icon">${isCorrect ? '🏆' : '⏰'}</div>
+                <h3 class="sound-feedback-title ${isCorrect ? 'correct' : 'incorrect'}">
+                    ${isCorrect ? `Excellent! +${points} points` : selectedBird ? 'Incorrect' : 'Time\'s Up!'}
+                </h3>
+                <p class="sound-feedback-message">
+                    ${isCorrect ? 
+                        `Perfect! That's the ${bird.name}!` : 
+                        selectedBird ? 
+                            `That was the ${bird.name}, not the ${selectedBirdData.name}.` :
+                            `Time ran out! The correct answer was ${bird.name}.`
+                    }
+                </p>
+                
+                <button class="sound-btn sound-btn-primary" onclick="window.soundIdentificationV2.closeMasteryFeedback()">
+                    ${this.state.currentQuestion < this.masteryQuestions.length - 1 ? 'Next Challenge →' : 'See Results →'}
+                </button>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        if (isCorrect && window.ConfettiCelebration) {
+            new ConfettiCelebration().celebrate();
+        }
+    }
+    
+    closeMasteryFeedback() {
+        const modal = document.querySelector('.sound-feedback-modal');
+        if (modal) {
+            modal.remove();
+        }
+        
+        // Move to next question or results
+        this.state.currentQuestion++;
+        
+        if (this.state.currentQuestion < this.masteryQuestions.length) {
+            this.state.playsRemaining = 3; // Reset plays for next question
+            this.saveState();
+            this.renderMasteryQuestion();
+            this.updateProgress();
+            this.scrollToTop();
+        } else {
+            // Challenge complete!
+            this.state.phase = 'results';
+            this.saveState();
+            this.showResults();
+        }
+    }
+    
+    // ===========================================
+    // PHASE 4: RESULTS
+    // ===========================================
+    
+    showResults() {
+        console.log('📊 Showing results');
+        this.state.phase = 'results';
+        
+        const totalTime = Date.now() - this.state.timeStarted;
+        const totalMinutes = Math.floor(totalTime / 60000);
+        const totalSeconds = Math.floor((totalTime % 60000) / 1000);
+        
+        const totalPossible = 185;
+        const percentage = Math.round((this.state.score / totalPossible) * 100);
+        
+        const level = this.getPerformanceLevel(this.state.score);
+        
+        const content = document.getElementById('soundContent');
+        content.innerHTML = `
+            <!-- Success Banner -->
+            <div class="sound-phase-indicator" style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);">
+                <div class="sound-phase-badge">Challenge Complete!</div>
+                <h3 class="sound-phase-title">🎉 Congratulations!</h3>
+                <p class="sound-phase-description">
+                    You've completed the Sound Identification Master challenge!
+                </p>
+            </div>
+            
+            <!-- Results Card -->
+            <div class="sound-question-card">
+                <h3 style="text-align: center; color: var(--sound-primary); font-family: var(--sound-font-heading); margin-bottom: var(--sound-space-xl);">
+                    Your Results
+                </h3>
+                
+                <!-- Score Display -->
+                <div style="text-align: center; margin-bottom: var(--sound-space-xl);">
+                    <div style="font-size: 4rem; font-weight: 800; color: var(--sound-primary); line-height: 1;">
+                        ${this.state.score}
+                    </div>
+                    <div style="font-size: 1.25rem; color: #666; margin-top: var(--sound-space-sm);">
+                        out of ${totalPossible} points (${percentage}%)
+                    </div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--sound-accent); margin-top: var(--sound-space-md);">
+                        ${level.name}
+                    </div>
+                    <div style="color: #666; margin-top: var(--sound-space-sm);">
+                        ${level.message}
+                    </div>
+                </div>
+                
+                <!-- Phase Breakdown -->
+                <div style="background: rgba(74, 144, 226, 0.05); padding: var(--sound-space-lg); border-radius: 12px; margin-bottom: var(--sound-space-lg);">
+                    <h4 style="color: var(--sound-primary); margin-top: 0;">Phase Breakdown</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sound-space-md); margin-top: var(--sound-space-md);">
+                        <div style="text-align: center; padding: var(--sound-space-md); background: white; border-radius: 8px;">
+                            <div style="font-size: 0.875rem; color: #666;">Practice Phase</div>
+                            <div style="font-size: 1.75rem; font-weight: 700; color: var(--sound-secondary);">${this.state.practiceScore}</div>
+                            <div style="font-size: 0.75rem; color: #999;">out of 60</div>
+                        </div>
+                        
+                        <div style="text-align: center; padding: var(--sound-space-md); background: white; border-radius: 8px;">
+                            <div style="font-size: 0.875rem; color: #666;">Mastery Phase</div>
+                            <div style="font-size: 1.75rem; font-weight: 700; color: var(--sound-accent);">${this.state.masteryScore}</div>
+                            <div style="font-size: 0.75rem; color: #999;">out of 125</div>
+                        </div>
+                        
+                        <div style="text-align: center; padding: var(--sound-space-md); background: white; border-radius: 8px;">
+                            <div style="font-size: 0.875rem; color: #666;">Time Spent</div>
+                            <div style="font-size: 1.75rem; font-weight: 700; color: var(--sound-primary);">${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}</div>
+                            <div style="font-size: 0.75rem; color: #999;">minutes</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bird Performance -->
+                ${this.renderBirdPerformance()}
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="sound-btn-container">
+                <button class="sound-btn sound-btn-secondary" onclick="window.soundIdentificationV2.retryChallenge()">
+                    🔄 Try Again
+                </button>
+                <button class="sound-btn sound-btn-primary" onclick="window.soundIdentificationV2.downloadReport()">
+                    📥 Download Certificate
+                </button>
+                <button class="sound-btn sound-btn-primary" onclick="window.soundIdentificationV2.closeChallenge()">
+                    ✓ Complete
+                </button>
+            </div>
+        `;
+        
+        this.updateProgress();
+        this.scrollToTop();
+        
+        // Celebration!
+        if (window.ConfettiCelebration) {
+            setTimeout(() => {
+                new ConfettiCelebration().celebrate();
+            }, 500);
+        }
+    }
+    
+    getPerformanceLevel(score) {
+        if (score >= 166) return { name: '🏆 Master', message: 'Outstanding! You have mastered bird sound identification!' };
+        if (score >= 141) return { name: '⭐ Expert', message: 'Excellent work! You have expert-level knowledge!' };
+        if (score >= 111) return { name: '✨ Proficient', message: 'Great job! You are proficient in bird identification!' };
+        if (score >= 61) return { name: '📚 Learner', message: 'Good effort! Keep practicing to improve!' };
+        return { name: '🌱 Novice', message: 'Nice start! Try the challenge again to learn more!' };
+    }
+    
+    renderBirdPerformance() {
+        const birdStats = {};
+        
+        // Analyze attempts
+        this.state.attempts.forEach(attempt => {
+            if (!birdStats[attempt.bird]) {
+                birdStats[attempt.bird] = { correct: 0, total: 0 };
+            }
+            birdStats[attempt.bird].total++;
+            if (attempt.correct) {
+                birdStats[attempt.bird].correct++;
+            }
+        });
+        
+        // Find strengths and weaknesses
+        const strengths = [];
+        const weaknesses = [];
+        
+        Object.keys(birdStats).forEach(birdKey => {
+            const bird = this.game.birdData[birdKey];
+            const stats = birdStats[birdKey];
+            const accuracy = stats.total > 0 ? (stats.correct / stats.total) * 100 : 0;
+            
+            if (accuracy === 100) {
+                strengths.push(bird.name);
+            } else if (accuracy < 50) {
+                weaknesses.push(bird.name);
+            }
+        });
+        
+        return `
+            <div style="background: rgba(76, 175, 80, 0.05); padding: var(--sound-space-lg); border-radius: 12px;">
+                <h4 style="color: var(--sound-primary); margin-top: 0;">Performance Analysis</h4>
+                
+                ${strengths.length > 0 ? `
+                    <div style="margin-bottom: var(--sound-space-md);">
+                        <div style="font-weight: 600; color: var(--sound-success); margin-bottom: var(--sound-space-xs);">
+                            ✓ Strengths:
+                        </div>
+                        <div style="color: #666;">
+                            You perfectly identified: ${strengths.join(', ')}
+                        </div>
+                    </div>
+                ` : ''}
+                
+                ${weaknesses.length > 0 ? `
+                    <div>
+                        <div style="font-weight: 600; color: var(--sound-accent); margin-bottom: var(--sound-space-xs);">
+                            💡 Practice Recommended:
+                        </div>
+                        <div style="color: #666;">
+                            Try listening more to: ${weaknesses.join(', ')}
+                        </div>
+                    </div>
+                ` : `
+                    <div style="color: var(--sound-success); font-weight: 600;">
+                        🌟 Perfect! You identified all birds correctly!
+                    </div>
+                `}
+            </div>
+        `;
+    }
+    
+    downloadReport() {
+        const level = this.getPerformanceLevel(this.state.score);
+        const totalTime = Date.now() - this.state.timeStarted;
+        const totalMinutes = Math.floor(totalTime / 60000);
+        const totalSeconds = Math.floor((totalTime % 60000) / 1000);
+        
+        const reportHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Sound Identification Certificate</title>
+    <style>
+        @page { size: letter; margin: 0.5in; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.4; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; border-bottom: 3px solid #2C5530; padding-bottom: 15px; margin-bottom: 20px; }
+        .title { font-size: 24px; font-weight: bold; color: #2C5530; margin: 0; }
+        .subtitle { font-size: 14px; color: #666; margin: 5px 0 0 0; }
+        .certificate { background: linear-gradient(135deg, #E8F5E9 0%, #F8F9FA 100%); border: 2px solid #2C5530; border-radius: 8px; padding: 20px; margin: 20px 0; text-align: center; }
+        .achievement { font-size: 32px; font-weight: bold; color: #2C5530; margin: 10px 0; }
+        .score { font-size: 48px; font-weight: 800; color: #4A90E2; margin: 10px 0; }
+        .level { font-size: 20px; color: #FFB347; font-weight: bold; margin: 10px 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin: 15px 0; }
+        .stat-box { background: white; border: 1px solid #E0E0E0; border-radius: 6px; padding: 12px; text-align: center; }
+        .stat-label { font-size: 11px; color: #666; margin-bottom: 5px; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #2C5530; }
+        .footer { margin-top: 20px; padding-top: 15px; border-top: 1px solid #E0E0E0; text-align: center; font-size: 11px; color: #999; }
+        .date { margin-top: 10px; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">🎵 Bird Sound Identification Master</h1>
+        <p class="subtitle">Robin x GLSI Educational Challenge Certificate</p>
+    </div>
+    
+    <div class="certificate">
+        <div class="achievement">Certificate of Achievement</div>
+        <div class="score">${this.state.score} / 185</div>
+        <div class="level">${level.name}</div>
+        <p style="margin: 15px 0; color: #666;">${level.message}</p>
+        <div class="date">Completed: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+    </div>
+    
+    <h3 style="color: #2C5530; border-bottom: 2px solid #E0E0E0; padding-bottom: 8px;">Performance Summary</h3>
+    
+    <div class="grid">
+        <div class="stat-box">
+            <div class="stat-label">Practice Score</div>
+            <div class="stat-value">${this.state.practiceScore}/60</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Mastery Score</div>
+            <div class="stat-value">${this.state.masteryScore}/125</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">Time Spent</div>
+            <div class="stat-value">${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}</div>
+        </div>
+    </div>
+    
+    <h3 style="color: #2C5530; border-bottom: 2px solid #E0E0E0; padding-bottom: 8px; margin-top: 20px;">Learning Phases Completed</h3>
+    <ul style="margin: 10px 0; padding-left: 25px;">
+        <li><strong>Phase 1 - Learning Mode:</strong> Studied ${this.learningQuestions.length} bird species</li>
+        <li><strong>Phase 2 - Practice Mode:</strong> Completed ${this.practiceQuestions.length} identification challenges</li>
+        <li><strong>Phase 3 - Mastery Mode:</strong> Successfully completed ${this.masteryQuestions.length} timed challenges</li>
+    </ul>
+    
+    <div class="footer">
+        <p><strong>Robin x Great Lakes Stewardship Initiative</strong></p>
+        <p>This certificate recognizes successful completion of the Bird Sound Identification educational challenge, demonstrating understanding of avian species recognition and auditory discrimination skills.</p>
+    </div>
+</body>
+</html>
+        `;
+        
+        // Open print dialog
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(reportHTML);
+        printWindow.document.close();
+        
+        setTimeout(() => {
+            printWindow.print();
+        }, 250);
+    }
+    
+    retryChallenge() {
+        if (confirm('Start a new challenge? Your current progress will be reset.')) {
+            this.clearState();
+            this.state = {
+                phase: 'learning',
+                currentQuestion: 0,
+                score: 0,
+                practiceScore: 0,
+                masteryScore: 0,
+                attempts: [],
+                learningBirds: [],
+                selectedBird: null,
+                playsRemaining: 3,
+                timeStarted: Date.now(),
+                phaseStartTime: Date.now()
+            };
+            this.generateQuestions();
+            this.startLearningPhase();
+        }
+    }
+    
+    scrollToTop() {
+        const content = document.getElementById('soundContent');
+        if (content) {
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
     
     /**
      * Preload audio files

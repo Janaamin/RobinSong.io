@@ -477,7 +477,12 @@ class BirdLearningGame {
                 }
                 break;
             case 'sound-identification':
-                this.showSoundIdentificationActivity();
+                // Use V2 if available, otherwise fall back to V1
+                if (window.SoundIdentificationV2) {
+                    this.showSoundIdentificationV2();
+                } else {
+                    this.showSoundIdentificationActivity();
+                }
                 break;
             case 'pattern-matching':
                 this.showPatternMatchingActivity();
@@ -523,9 +528,33 @@ class BirdLearningGame {
         
         console.log('✅ Modal displayed, initializing V2...');
         
-        // Initialize V2 (wait for DOM to be ready)
+        // Initialize after a short delay to ensure DOM is ready
         setTimeout(() => {
             window.birdsongV2.initialize();
+        }, 100);
+    }
+    
+    showSoundIdentificationV2() {
+        console.log('🚀 Launching Sound Identification V2...');
+        
+        // Initialize V2 instance
+        if (!window.soundIdentificationV2) {
+            window.soundIdentificationV2 = new window.SoundIdentificationV2(this);
+        }
+        
+        // Show modal - V2 handles its own UI completely
+        const modal = document.getElementById('activityModal');
+        
+        if (!modal) {
+            console.error('❌ Modal not found');
+            return;
+        }
+        
+        console.log('✅ Modal found, initializing Sound Identification V2...');
+        
+        // Initialize V2 (wait for DOM to be ready)
+        setTimeout(() => {
+            window.soundIdentificationV2.initialize();
         }, 100);
     }
     
