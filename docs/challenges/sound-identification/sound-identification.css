@@ -507,7 +507,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10000;
+    z-index: 100000; /* Higher than main modal (99999) */
     animation: fadeIn 0.3s;
 }
 
