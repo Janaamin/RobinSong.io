@@ -32,22 +32,85 @@ class SoundIdentificationV2 {
             phaseStartTime: Date.now()
         };
         
-        // ALL available birds with correct image/sound mapping
+        // ALL available birds with correct image/sound/description mapping
         this.allAvailableBirds = [
-            { key: 'robin', name: 'American Robin', image: 'robin.png', sound: 'robin-sound.mp3' },
-            { key: 'cardinal', name: 'Northern Cardinal', image: 'cardinal.png', sound: 'cardinal-bird-call.mp3' },
-            { key: 'dove', name: 'Mourning Dove', image: 'dove.png', sound: 'dove-bird-call-sound.mp3' },
-            { key: 'sparrow', name: 'House Sparrow', image: 'sparrow.png', sound: 'sparrow-sound-effect.mp3' },
-            { key: 'bluejay', name: 'Blue Jay', image: 'bluejay.png', sound: 'blue-jay-sounds.mp3' },
-            { key: 'redwinged', name: 'Red-winged Blackbird', image: 'redwinged.png', sound: 'red-winged-blackbird-sound.mp3' },
-            { key: 'woodpecker', name: 'Downy Woodpecker', image: 'woodpecker.png', sound: 'woodpecker-sounds.mp3' },
-            { key: 'raven', name: 'Common Raven', image: 'raven.png', sound: 'raven-sounds.mp3' },
-            { key: 'goose', name: 'Canada Goose', image: 'goose.png', sound: 'goose-sounds.mp3' }
+            { 
+                key: 'robin', 
+                name: 'American Robin',
+                image: 'robin.png',
+                sound: 'robin-sound.mp3',
+                description: 'Listen for cheerful, liquid warbling phrases like "cheerily, cheer-up, cheerio" - sounds happy and melodious, often heard at dawn',
+                frequency: [300, 500, 700, 600, 400]
+            },
+            { 
+                key: 'cardinal', 
+                name: 'Northern Cardinal',
+                image: 'cardinal.png',
+                sound: 'cardinal-bird-call.mp3',
+                description: 'Clear, loud whistled phrases like "birdy-birdy-birdy" or "cheer-cheer-cheer" - sharp and distinct, often from tree tops',
+                frequency: [400, 600, 800, 700, 500]
+            },
+            { 
+                key: 'dove', 
+                name: 'Mourning Dove',
+                image: 'dove.png',
+                sound: 'dove-bird-call-sound.mp3',
+                description: 'Soft, mournful cooing "coo-OO-oo-oo-oo" - gentle and peaceful, sounds sad but soothing, like a lullaby',
+                frequency: [200, 300, 350, 300, 250]
+            },
+            { 
+                key: 'sparrow', 
+                name: 'House Sparrow',
+                image: 'sparrow.png',
+                sound: 'sparrow-sound-effect.mp3',
+                description: 'Simple chirping "cheep-cheep-cheep" sounds - short, repetitive notes you hear in cities and neighborhoods',
+                frequency: [350, 550, 650, 550, 400]
+            },
+            { 
+                key: 'bluejay', 
+                name: 'Blue Jay',
+                image: 'bluejay.png',
+                sound: 'blue-jay-sounds.mp3',
+                description: 'Loud, harsh "jay-jay-jay" calls - sounds almost like screaming or scolding, very noisy and attention-grabbing',
+                frequency: [500, 700, 900, 800, 600]
+            },
+            { 
+                key: 'redwinged', 
+                name: 'Red-winged Blackbird',
+                image: 'redwinged.png',
+                sound: 'red-winged-blackbird-sound.mp3',
+                description: 'Metallic "konk-la-ree" or "oak-a-lee" call - sounds like a rusty gate, often heard near water or marshes',
+                frequency: [400, 650, 850, 700, 500]
+            },
+            { 
+                key: 'woodpecker', 
+                name: 'Downy Woodpecker',
+                image: 'woodpecker.png',
+                sound: 'woodpecker-sounds.mp3',
+                description: 'Rapid drumming on trees "rat-a-tat-tat" and sharp "pik" calls - sounds like knocking or tapping on wood',
+                frequency: [600, 800, 1000, 900, 700]
+            },
+            { 
+                key: 'raven', 
+                name: 'Common Raven',
+                image: 'raven.png',
+                sound: 'raven-sounds.mp3',
+                description: 'Deep, resonant "croak" or "gronk-gronk" - sounds low and guttural, like a hoarse voice or croaking frog',
+                frequency: [150, 250, 300, 250, 200]
+            },
+            { 
+                key: 'goose', 
+                name: 'Canada Goose',
+                image: 'goose.png',
+                sound: 'goose-sounds.mp3',
+                description: 'Loud honking "ah-honk" calls - sounds like a car horn, especially when flying in V-formation',
+                frequency: [250, 400, 500, 400, 300]
+            }
         ];
         
         // Randomly select 4 birds for this session (rotates each time)
         this.sessionBirds = this.selectRandomBirds(4);
-        console.log('🎲 Session birds:', this.sessionBirds.map(b => b.name));
+        console.log('🎲 Selected birds for this session:', this.sessionBirds.map(b => b.name));
         
         // Questions for each phase
         this.learningQuestions = [];
@@ -100,71 +163,29 @@ class SoundIdentificationV2 {
         // First check session birds
         let bird = this.sessionBirds.find(b => b.key === birdKey);
         
-        // If not in session, check all available (for mastery phase new bird)
+        // If not in session, check all available (for variety in practice/mastery)
         if (!bird) {
             bird = this.allAvailableBirds.find(b => b.key === birdKey);
         }
         
         if (!bird) {
-            console.error('Bird not found:', birdKey);
+            console.error('❌ Bird not found:', birdKey);
             return null;
         }
         
-        // Return in format expected by the rest of the code
-        return {
-            name: bird.name,
-            sound: bird.sound,
-            image: bird.image,
-            description: this.getBirdDescription(bird.key),
-            frequency: this.getBirdFrequency(bird.key)
-        };
-    }
-    
-    /**
-     * Get bird description
-     */
-    getBirdDescription(birdKey) {
-        const descriptions = {
-            'robin': 'Known for cheerful, liquid song often heard at dawn',
-            'cardinal': 'Clear whistled phrases, often sings from tree tops',
-            'dove': 'Soft, mournful cooing sound, gentle and peaceful',
-            'sparrow': 'Simple chirping sounds, common in urban areas',
-            'bluejay': 'Loud, harsh calls and various vocalizations',
-            'redwinged': 'Metallic "konk-la-ree" call, often near water',
-            'woodpecker': 'Rapid drumming on trees and sharp calls',
-            'raven': 'Deep, resonant croaking calls',
-            'goose': 'Loud honking calls, especially in flight'
-        };
-        return descriptions[birdKey] || 'A fascinating bird species';
-    }
-    
-    /**
-     * Get bird frequency range
-     */
-    getBirdFrequency(birdKey) {
-        const frequencies = {
-            'robin': [300, 500, 700, 600, 400],
-            'cardinal': [400, 600, 800, 700, 500],
-            'dove': [200, 300, 350, 300, 250],
-            'sparrow': [350, 550, 650, 550, 400],
-            'bluejay': [500, 700, 900, 800, 600],
-            'redwinged': [400, 650, 850, 700, 500],
-            'woodpecker': [600, 800, 1000, 900, 700],
-            'raven': [150, 250, 300, 250, 200],
-            'goose': [250, 400, 500, 400, 300]
-        };
-        return frequencies[birdKey] || [300, 500, 700, 500, 300];
+        return bird;
     }
     
     /**
      * Generate questions for all phases
      */
     generateQuestions() {
-        // Learning phase: Show each of the 4 session birds once
-        this.learningQuestions = this.shuffle([...this.sessionBirds.map(b => b.key)]);
-        
-        // Practice phase: Use the 4 session birds, repeat each once (4 birds × 1.5 = 6 questions)
         const sessionBirdKeys = this.sessionBirds.map(b => b.key);
+        
+        // Learning phase: Show each of the 4 session birds once
+        this.learningQuestions = this.shuffle([...sessionBirdKeys]);
+        
+        // Practice phase: Use session birds with varied difficulty (6 questions)
         this.practiceQuestions = [
             { bird: sessionBirdKeys[0], difficulty: 'easy' },
             { bird: sessionBirdKeys[1], difficulty: 'easy' },
@@ -175,7 +196,7 @@ class SoundIdentificationV2 {
         ];
         this.practiceQuestions = this.shuffle(this.practiceQuestions);
         
-        // Mastery phase: Use the 4 session birds plus 1 random new bird for challenge
+        // Mastery phase: Session birds + 1 random new bird for extra challenge (5 questions)
         const newBird = this.allAvailableBirds.find(b => !sessionBirdKeys.includes(b.key));
         this.masteryQuestions = [
             { bird: sessionBirdKeys[0], difficulty: 'hard' },
@@ -185,6 +206,12 @@ class SoundIdentificationV2 {
             { bird: newBird ? newBird.key : sessionBirdKeys[0], difficulty: 'hard' }
         ];
         this.masteryQuestions = this.shuffle(this.masteryQuestions);
+        
+        console.log('📝 Questions generated:', {
+            learning: this.learningQuestions,
+            practice: this.practiceQuestions.map(q => q.bird),
+            mastery: this.masteryQuestions.map(q => q.bird)
+        });
     }
     
     /**
