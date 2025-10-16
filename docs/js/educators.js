@@ -510,7 +510,15 @@ class BirdLearningGame {
                 }
                 break;
             case 'habitat-explorer':
-                this.showHabitatExplorerActivity();
+                // Use V2 if available, otherwise fall back to V1
+                console.log('🔍 Checking for HabitatExplorerV2:', !!window.HabitatExplorerV2);
+                if (window.HabitatExplorerV2) {
+                    console.log('✅ HabitatExplorerV2 found, launching V2');
+                    this.showHabitatExplorerV2();
+                } else {
+                    console.log('❌ HabitatExplorerV2 not found, using fallback');
+                    this.showHabitatExplorerActivity();
+                }
                 break;
         }
     }
@@ -598,6 +606,22 @@ class BirdLearningGame {
         // Initialize V2 (it will handle showing the modal)
         setTimeout(() => {
             window.soundMappingV2.initialize();
+        }, 100);
+    }
+    
+    showHabitatExplorerV2() {
+        console.log('🌍 Launching Habitat Explorer V2...');
+        
+        // Initialize V2 instance
+        if (!window.habitatExplorerV2) {
+            window.habitatExplorerV2 = new window.HabitatExplorerV2(this);
+        }
+        
+        console.log('✅ Initializing Habitat Explorer V2...');
+        
+        // Initialize V2 (it will handle showing the modal)
+        setTimeout(() => {
+            window.habitatExplorerV2.initialize();
         }, 100);
     }
     
