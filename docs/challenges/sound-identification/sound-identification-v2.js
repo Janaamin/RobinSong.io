@@ -138,10 +138,10 @@ class SoundIdentificationV2 {
         // Build UI
         this.buildUI();
         
-        // Preload audio
-        await this.preloadAudio();
+        // Preload audio in background (don't wait for it)
+        this.preloadAudio();
         
-        // Always start with learning phase
+        // Always start with learning phase immediately
         this.state.currentPhase = 'learning';
         this.startCurrentPhase();
         
