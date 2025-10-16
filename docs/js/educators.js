@@ -495,7 +495,7 @@ class BirdLearningGame {
                     this.showPatternMatchingV2();
                 } else {
                     console.log('❌ PatternMatchingV2 not found, using fallback');
-                    this.showPatternMatchingActivity();
+                this.showPatternMatchingActivity();
                 }
                 break;
             case 'sound-mapping':
@@ -506,7 +506,7 @@ class BirdLearningGame {
                     this.showSoundMappingV2();
                 } else {
                     console.log('❌ SoundMappingV2 not found, using fallback');
-                    this.showSoundMappingActivity();
+                this.showSoundMappingActivity();
                 }
                 break;
             case 'habitat-explorer':
@@ -517,7 +517,7 @@ class BirdLearningGame {
                     this.showHabitatExplorerV2();
                 } else {
                     console.log('❌ HabitatExplorerV2 not found, using fallback');
-                    this.showHabitatExplorerActivity();
+                this.showHabitatExplorerActivity();
                 }
                 break;
         }

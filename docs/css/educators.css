@@ -15,6 +15,52 @@ Future challenge imports will go here:
 @import url('habitat-explorer.css');
 */
 
+/* Page Header Actions */
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.header-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.header-actions .btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #e63946 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
+}
+
+.header-actions .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
+}
+
+.header-actions .btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+}
+
+.header-actions .btn-secondary:hover {
+    background: var(--surface-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
 /* Introduction Section Styles */
 .intro-section {
     padding: 60px 0;
