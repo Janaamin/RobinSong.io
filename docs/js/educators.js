@@ -5,9 +5,7 @@
 class BirdLearningGame {
     constructor() {
         this.score = 0;
-        this.xp = 0;
         this.streak = 0;
-        this.badges = [];
         this.currentActivity = null;
         this.audioContext = null;
         this.soundMap = new Map();
@@ -188,26 +186,6 @@ class BirdLearningGame {
         }
     }
     
-    showProgressDisplay() {
-        const progressDisplay = document.getElementById('progressDisplay');
-        if (progressDisplay) {
-            progressDisplay.classList.add('show');
-            this.updateProgressDisplay();
-        }
-    }
-    
-    updateProgressDisplay() {
-        const xpElement = document.querySelector('.xp-amount');
-        const badgeElement = document.querySelector('.badge-count');
-        
-        if (xpElement) {
-            xpElement.textContent = `${this.xp} XP`;
-        }
-        
-        if (badgeElement) {
-            badgeElement.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21l-1.5.65c-.5.23-1.03.23-1.53 0l-1.5-.65C4.47 17.98 4 17.55 4 17v-2.34"></path><path d="M20 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C26.53 17.98 27 17.55 27 17v-2.34"></path><path d="M12 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C17.53 17.98 18 17.55 18 17v-2.34"></path><path d="M12 14.66V7c0-.55-.47-.98-.97-1.21l-1.5-.65c-.5-.23-1.03-.23-1.53 0l-1.5.65C5.47 5.02 5 5.45 5 6v7.66"></path><path d="M12 14.66V7c0-.55.47-.98.97-1.21l1.5-.65c.5-.23 1.03-.23 1.53 0l1.5.65C18.53 5.02 19 5.45 19 6v7.66"></path></svg> ${this.badges.length} badges`;
-        }
-    }
     
     setupEventListeners() {
         // Activity buttons with enhanced UX
@@ -1131,16 +1109,12 @@ class BirdLearningGame {
         document.getElementById('investigationInterface').style.display = 'block';
         
         // Award XP for starting
-        this.xp += 25;
-        this.updateProgressDisplay();
         this.saveProgress();
         
         // Start with step 1
         this.currentStep = 1;
         this.updateProgressBar();
         
-        // Check for badge
-        this.checkBadges();
     }
     
     showInvestigationGuide() {
@@ -1186,8 +1160,6 @@ class BirdLearningGame {
         this.updateProgressBar();
         
         // Award XP
-        this.xp += 30;
-        this.updateProgressDisplay();
     }
     
     proceedToInvestigation() {
@@ -1232,8 +1204,6 @@ class BirdLearningGame {
         this.populateComparisonGrid();
         
         // Award XP
-        this.xp += 35;
-        this.updateProgressDisplay();
         
         console.log('Successfully moved to Investigation step');
     }
@@ -1426,8 +1396,6 @@ class BirdLearningGame {
         }
         
         // Award XP
-        this.xp += 40;
-        this.updateProgressDisplay();
         
         console.log('Bird selection complete. Continue to Analysis button should be visible.');
     }
@@ -1449,8 +1417,6 @@ class BirdLearningGame {
         this.populateEvidenceSummary();
         
         // Award XP
-        this.xp += 45;
-        this.updateProgressDisplay();
     }
     
     populateEvidenceSummary() {
@@ -1498,19 +1464,15 @@ class BirdLearningGame {
         this.generateFinalReport();
         
         // Award XP and complete activity
-        this.xp += 100;
         this.score += 150;
-        this.updateProgressDisplay();
         this.saveProgress();
         
         // Check if correct
         const isCorrect = this.selectedBird === this.currentMysteryBird;
         if (isCorrect) {
-            this.xp += 50; // Bonus for correct identification
-            this.showBadgeNotification('🎯 Perfect Detective!');
+ // Bonus for correct identification
         }
         
-        this.checkBadges();
     }
     
     generateFinalReport() {
@@ -1615,12 +1577,8 @@ class BirdLearningGame {
         document.querySelector('.mission-progress').style.display = 'block';
         
         // Award XP for starting mission
-        this.xp += 20;
-        this.updateProgressDisplay();
         this.saveProgress();
         
-        // Check for badge
-        this.checkBadges();
     }
     
     playMysterySound() {
@@ -1696,8 +1654,6 @@ class BirdLearningGame {
             document.getElementById('hypothesisForm').style.display = 'block';
             
             // Award XP
-            this.xp += 15;
-            this.updateProgressDisplay();
             this.saveProgress();
         }).catch((error) => {
             console.log('Audio play failed, using fallback:', error);
@@ -1794,8 +1750,6 @@ class BirdLearningGame {
         }
         
         // Award XP for submitting hypothesis
-        this.xp += 30;
-        this.updateProgressDisplay();
         this.hypothesisSubmitted = true;
         this.updateStep('step-hypothesize');
         
@@ -1831,7 +1785,6 @@ class BirdLearningGame {
         feedback.style.display = 'block';
         
         this.saveProgress();
-        this.checkBadges();
     }
     
     // Removed OLD proceedToInvestigation() method - using new redesigned version above
@@ -1897,8 +1850,6 @@ class BirdLearningGame {
         resultsDiv.style.display = 'block';
         
         this.updateStep('step-analyze');
-        this.xp += 35;
-        this.updateProgressDisplay();
         this.saveProgress();
     }
     
@@ -1980,16 +1931,13 @@ class BirdLearningGame {
             </div>
         `;
         
-        this.xp += 40;
-        this.updateProgressDisplay();
         this.saveProgress();
     }
     
     submitFinalReport() {
         this.updateStep('step-report');
-        this.xp += 50;
         this.lessonProgress.birdsongDetective.completed = true;
-        this.lessonProgress.birdsongDetective.score = this.xp;
+        this.lessonProgress.birdsongDetective.score = this.score;
         
         // Show completion message
         const feedback = document.getElementById('hypothesisFeedback');
@@ -2002,10 +1950,6 @@ class BirdLearningGame {
                     Investigation Complete!
                 </h6>
                 <div class="completion-stats">
-                    <div class="stat-item">
-                        <span class="stat-label">XP Earned:</span>
-                        <span class="stat-value">${this.xp}</span>
-                    </div>
                     <div class="stat-item">
                         <span class="stat-label">Species Identified:</span>
                         <span class="stat-value">American Robin</span>
@@ -2028,9 +1972,7 @@ class BirdLearningGame {
             </div>
         `;
         
-        this.updateProgressDisplay();
         this.saveProgress();
-        this.checkBadges();
     }
     
     openJournal() {
@@ -2194,8 +2136,6 @@ class BirdLearningGame {
         btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"></polyline></svg> Submitted!';
         btn.style.backgroundColor = '#4CAF50';
         
-        this.xp += 30;
-        this.updateProgressDisplay();
         
         setTimeout(() => {
             btn.innerHTML = originalText;
@@ -2203,67 +2143,6 @@ class BirdLearningGame {
         }, 2000);
     }
     
-    checkBadges() {
-        const newBadges = [];
-        
-        // Detective badge
-        if (this.lessonProgress.birdsongDetective.completed && !this.badges.includes('detective')) {
-            newBadges.push('detective');
-        }
-        
-        // XP badges
-        if (this.xp >= 100 && !this.badges.includes('century')) {
-            newBadges.push('century');
-        }
-        
-        if (this.xp >= 250 && !this.badges.includes('quarter-mil')) {
-            newBadges.push('quarter-mil');
-        }
-        
-        // Add new badges
-        newBadges.forEach(badge => {
-            this.badges.push(badge);
-            this.showBadgeNotification(badge);
-        });
-        
-        this.updateProgressDisplay();
-    }
-    
-    showBadgeNotification(badge) {
-        const badgeNames = {
-            'detective': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Detective Badge',
-            'century': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="10"></circle></svg> Century Club',
-            'quarter-mil': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21l-1.5.65c-.5.23-1.03.23-1.53 0l-1.5-.65C4.47 17.98 4 17.55 4 17v-2.34"></path><path d="M20 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C26.53 17.98 27 17.55 27 17v-2.34"></path><path d="M12 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C17.53 17.98 18 17.55 18 17v-2.34"></path><path d="M12 14.66V7c0-.55-.47-.98-.97-1.21l-1.5-.65c-.5-.23-1.03-.23-1.53 0l-1.5.65C5.47 5.02 5 5.45 5 6v7.66"></path><path d="M12 14.66V7c0-.55.47-.98.97-1.21l1.5-.65c.5-.23 1.03-.23 1.53 0l1.5.65C18.53 5.02 19 5.45 19 6v7.66"></path></svg> Quarter Million XP'
-        };
-        
-        // Create notification
-        const notification = document.createElement('div');
-        notification.className = 'badge-notification';
-        notification.innerHTML = `
-            <div class="badge-content">
-                <span class="badge-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21l-1.5.65c-.5.23-1.03.23-1.53 0l-1.5-.65C4.47 17.98 4 17.55 4 17v-2.34"></path><path d="M20 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C26.53 17.98 27 17.55 27 17v-2.34"></path><path d="M12 14.66V17c0 .55.47.98.97 1.21l1.5.65c.5.23 1.03.23 1.53 0l1.5-.65C17.53 17.98 18 17.55 18 17v-2.34"></path><path d="M12 14.66V7c0-.55-.47-.98-.97-1.21l-1.5-.65c-.5-.23-1.03-.23-1.53 0l-1.5.65C5.47 5.02 5 5.45 5 6v7.66"></path><path d="M12 14.66V7c0-.55.47-.98.97-1.21l1.5-.65c.5-.23 1.03-.23 1.53 0l1.5.65C18.53 5.02 19 5.45 19 6v7.66"></path></svg></span>
-                <div class="badge-text">
-                    <h4>Badge Unlocked!</h4>
-                    <p>${badgeNames[badge]}</p>
-                </div>
-            </div>
-        `;
-        
-        document.body.appendChild(notification);
-        
-        // Show notification
-        setTimeout(() => {
-            notification.classList.add('show');
-        }, 100);
-        
-        // Hide notification
-        setTimeout(() => {
-            notification.classList.remove('show');
-            setTimeout(() => {
-                document.body.removeChild(notification);
-            }, 300);
-        }, 3000);
-    }
     
     // Placeholder methods for other activities
     showSoundIdentificationActivity() {
@@ -2316,9 +2195,7 @@ class BirdLearningGame {
     saveProgress() {
         const progress = {
             score: this.score,
-            xp: this.xp,
             streak: this.streak,
-            badges: this.badges,
             lessonProgress: this.lessonProgress,
             currentStep: this.currentStep,
             hypothesisSubmitted: this.hypothesisSubmitted,
@@ -2336,9 +2213,7 @@ class BirdLearningGame {
             try {
             const progress = JSON.parse(saved);
             this.score = progress.score || 0;
-            this.xp = progress.xp || 0;
             this.streak = progress.streak || 0;
-            this.badges = progress.badges || [];
             this.lessonProgress = progress.lessonProgress || this.lessonProgress;
                 this.currentStep = progress.currentStep || 0;
                 this.hypothesisSubmitted = progress.hypothesisSubmitted || false;

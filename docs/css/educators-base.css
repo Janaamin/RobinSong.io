@@ -487,47 +487,6 @@
     color: var(--primary-color);
 }
 
-/* Progress Display */
-.progress-display {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: var(--surface-color);
-    padding: 1rem;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border-color);
-    z-index: 1000;
-    min-width: 200px;
-}
-
-.progress-display h4 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1rem;
-    color: var(--text-color);
-}
-
-.xp-display {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-muted-color);
-}
-
-.badges-display {
-    margin-top: 0.5rem;
-}
-
-.badge {
-    display: inline-block;
-    background: var(--primary-color);
-    color: white;
-    padding: 0.2rem 0.5rem;
-    border-radius: 12px;
-    font-size: 0.7rem;
-    margin: 0.1rem;
-}
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -564,10 +523,4 @@
         align-items: center;
     }
     
-    .progress-display {
-        position: relative;
-        top: auto;
-        right: auto;
-        margin: 1rem;
-    }
 }
