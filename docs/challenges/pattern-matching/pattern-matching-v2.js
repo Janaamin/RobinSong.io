@@ -1114,47 +1114,229 @@ class PatternMatchingV2 {
     }
     
     downloadCertificate() {
-        // Generate certificate HTML
+        const accuracy = this.state.totalQuestions > 0 
+            ? Math.round((this.state.correctAnswers / this.state.totalQuestions) * 100) 
+            : 0;
+        const level = this.getPerformanceLevel(this.state.score);
+        const date = new Date().toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+        
+        // Per-bird breakdown for report
+        const birdStats = {};
+        this.state.answers.forEach(answer => {
+            if (!birdStats[answer.correct]) {
+                birdStats[answer.correct] = { correct: 0, total: 0 };
+            }
+            birdStats[answer.correct].total++;
+            if (answer.isCorrect) {
+                birdStats[answer.correct].correct++;
+            }
+        });
+        
+        // Generate professional certificate HTML
         const certificateHTML = `
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <style>
-                    @page { size: landscape; margin: 20mm; }
-                    body { 
-                        font-family: 'Georgia', serif; 
-                        text-align: center; 
-                        padding: 40px;
-                        background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);
-                    }
-                    .certificate {
-                        background: white;
-                        padding: 60px;
-                        border: 10px solid #9C27B0;
-                        border-radius: 20px;
-                        box-shadow: 0 0 30px rgba(0,0,0,0.2);
-                    }
-                    h1 { color: #9C27B0; font-size: 48px; margin-bottom: 20px; }
-                    h2 { color: #FF6F00; font-size: 32px; margin: 30px 0; }
-                    p { font-size: 18px; line-height: 1.8; color: #333; }
-                    .score { font-size: 36px; font-weight: bold; color: #9C27B0; }
-                    .date { margin-top: 40px; font-style: italic; }
-                </style>
-            </head>
-            <body>
-                <div class="certificate">
-                    <h1>🎨 Certificate of Achievement</h1>
-                    <h2>Pattern Matching Master</h2>
-                    <p>This certifies that</p>
-                    <h2 style="color: #2C5530;">Student</h2>
-                    <p>has successfully completed the<br><strong>Bird Song Pattern Matching Challenge</strong></p>
-                    <p>and achieved a score of</p>
-                    <p class="score">${this.state.score} points</p>
-                    <p>Demonstrating excellent pattern recognition<br>and auditory analysis skills</p>
-                    <p class="date">Awarded on ${new Date().toLocaleDateString()}</p>
-                </div>
-            </body>
-            </html>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pattern Matching Master Certificate</title>
+    <style>
+        @page { 
+            margin: 0.5in; 
+            size: letter;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.3;
+            color: #333;
+            max-width: 100%;
+            margin: 0;
+            padding: 20px 30px;
+            font-size: 11px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #9C27B0;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .header h1 {
+            color: #9C27B0;
+            margin: 0;
+            font-size: 20px;
+        }
+        .header .subtitle {
+            color: #666;
+            margin-top: 2px;
+            font-size: 10px;
+        }
+        .section {
+            margin: 12px 0;
+            padding: 8px 12px;
+            background: #F9F9F9;
+            border-left: 3px solid #9C27B0;
+        }
+        .section h2 {
+            color: #9C27B0;
+            font-size: 13px;
+            margin: 0 0 6px 0;
+        }
+        .section p {
+            margin: 4px 0;
+            font-size: 10px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);
+            padding: 8px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #E1BEE7;
+        }
+        .stat-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #9C27B0;
+            margin-bottom: 2px;
+        }
+        .stat-label {
+            font-size: 9px;
+            color: #666;
+        }
+        .bird-performance {
+            margin: 8px 0;
+        }
+        .bird-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 8px;
+            margin: 2px 0;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #E0E0E0;
+            font-size: 10px;
+        }
+        .achievement-badge {
+            background: linear-gradient(135deg, #9C27B0 0%, #E91E63 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 12px 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            padding-top: 8px;
+            border-top: 1px solid #DDD;
+            font-size: 9px;
+            color: #999;
+        }
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .skill-item {
+            background: white;
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #E1BEE7;
+            font-size: 9px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 Pattern Matching Master - Performance Report</h1>
+        <div class="subtitle">Bird Song Pattern Recognition Challenge • ${date}</div>
+    </div>
+    
+    <div class="achievement-badge">
+        ${level}
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-value">${this.state.score}</div>
+            <div class="stat-label">Total Points</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${accuracy}%</div>
+            <div class="stat-label">Accuracy</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value">${this.state.correctAnswers}/${this.state.totalQuestions}</div>
+            <div class="stat-label">Correct Answers</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📊 Challenge Summary</h2>
+        <p><strong>Total Questions:</strong> ${this.state.totalQuestions} (${this.practiceQuestions.length} Practice + ${this.masteryQuestions.length} Mastery)</p>
+        <p><strong>Correct Answers:</strong> ${this.state.correctAnswers}</p>
+        <p><strong>Final Score:</strong> ${this.state.score} points</p>
+        <p><strong>Performance Level:</strong> ${level}</p>
+    </div>
+    
+    ${Object.keys(birdStats).length > 0 ? `
+        <div class="section">
+            <h2>🦜 Bird-Specific Performance</h2>
+            <div class="bird-performance">
+                ${Object.keys(birdStats).map(birdKey => {
+                    const bird = this.getBirdData(birdKey);
+                    const stats = birdStats[birdKey];
+                    const acc = Math.round((stats.correct / stats.total) * 100);
+                    return `
+                        <div class="bird-row">
+                            <span><strong>${bird.name}</strong></span>
+                            <span>${stats.correct}/${stats.total} correct (${acc}%)</span>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    ` : ''}
+    
+    <div class="section">
+        <h2>🎯 Skills Demonstrated</h2>
+        <div class="skills-list">
+            <div class="skill-item">✓ Spectrogram Analysis</div>
+            <div class="skill-item">✓ Pattern Recognition</div>
+            <div class="skill-item">✓ Auditory Processing</div>
+            <div class="skill-item">✓ Visual-Audio Correlation</div>
+            <div class="skill-item">✓ Frequency Discrimination</div>
+            <div class="skill-item">✓ Temporal Pattern Analysis</div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2>📚 Learning Outcomes Achieved</h2>
+        <p>✓ Recognized unique sound patterns in bird vocalizations</p>
+        <p>✓ Interpreted spectrogram visualizations of bird calls</p>
+        <p>✓ Distinguished between similar vocal patterns</p>
+        <p>✓ Applied pattern matching skills under time constraints</p>
+        <p>✓ Demonstrated mastery of frequency-time analysis</p>
+    </div>
+    
+    <div class="footer">
+        <strong>RobinSong.io Educational Platform</strong><br>
+        Pattern Matching Challenge • Certificate of Completion<br>
+        This document certifies successful completion of the bird song pattern recognition challenge
+    </div>
+</body>
+</html>
         `;
         
         // Open in new window for printing
