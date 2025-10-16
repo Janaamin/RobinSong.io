@@ -499,7 +499,15 @@ class BirdLearningGame {
                 }
                 break;
             case 'sound-mapping':
-                this.showSoundMappingActivity();
+                // Use V2 if available, otherwise fall back to V1
+                console.log('🔍 Checking for SoundMappingV2:', !!window.SoundMappingV2);
+                if (window.SoundMappingV2) {
+                    console.log('✅ SoundMappingV2 found, launching V2');
+                    this.showSoundMappingV2();
+                } else {
+                    console.log('❌ SoundMappingV2 not found, using fallback');
+                    this.showSoundMappingActivity();
+                }
                 break;
             case 'habitat-explorer':
                 this.showHabitatExplorerActivity();
@@ -574,6 +582,22 @@ class BirdLearningGame {
         // Initialize V2 (it will handle showing the modal)
         setTimeout(() => {
             window.patternMatchingV2.initialize();
+        }, 100);
+    }
+    
+    showSoundMappingV2() {
+        console.log('🗺️ Launching Sound Mapping V2...');
+        
+        // Initialize V2 instance
+        if (!window.soundMappingV2) {
+            window.soundMappingV2 = new window.SoundMappingV2(this);
+        }
+        
+        console.log('✅ Initializing Sound Mapping V2...');
+        
+        // Initialize V2 (it will handle showing the modal)
+        setTimeout(() => {
+            window.soundMappingV2.initialize();
         }, 100);
     }
     

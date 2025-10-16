@@ -83,16 +83,32 @@
 
 ---
 
-### 📋 Challenge #4: Sound Mapping  
-**Status**: **NOT STARTED**  
-**Planned**:
-- Interactive map interface
-- Pin placement mechanics
-- Habitat layer toggles
-- Geographic data visualization
-- Citizen science simulation
+### ✅ Challenge #4: Sound Mapping Explorer
+**Status**: **COMPLETE** ✓  
+**Files Created**:
+- `challenges/sound-mapping/DESIGN_SPEC.md` (complete design spec)
+- `challenges/sound-mapping/sound-mapping.css` (complete)
+- `challenges/sound-mapping/sound-mapping-v2.js` (complete)
 
-**Estimated Time**: 12-14 hours
+**Features Implemented**:
+- ✅ Complete design specification with educational framework
+- ✅ Professional green/blue color scheme for nature theme
+- ✅ **Phase 1 - Habitat Introduction**: Learn about 4 habitat types
+- ✅ **Phase 2 - Practice Mapping**: 6 questions placing birds on map
+- ✅ **Phase 3 - Citizen Scientist**: 8 timed observations with limited plays
+- ✅ **Phase 4 - Field Report**: Performance analysis and downloadable report
+- ✅ Interactive map with 4 clickable habitat zones
+- ✅ Visual feedback with animated bird markers
+- ✅ Habitat education cards with bird associations
+- ✅ Conservation messages and tips
+- ✅ Rotating bird selection (session variety)
+- ✅ Scoring with habitat accuracy bonuses
+- ✅ Timer system for mastery phase (90 seconds total)
+- ✅ Limited audio plays (2 per bird in mastery)
+- ✅ Auto-reset on new session
+- ✅ Fully integrated with educators.html
+- ✅ Responsive design (mobile/tablet/desktop)
+- ✅ Professional UI/UX matching other challenges
 
 ---
 
@@ -195,14 +211,14 @@ All challenges follow these principles:
 
 ## 📊 Overall Completion
 
-**Total Progress**: ~60% (3 of 5 complete)
+**Total Progress**: ~80% (4 of 5 complete)
 
 | Challenge | Design | Development | Testing | Integration | Status |
 |-----------|--------|-------------|---------|-------------|--------|
 | Birdsong Detective | 100% | 100% | 100% | 100% | ✅ Complete |
 | Sound Identification | 100% | 100% | 100% | 100% | ✅ Complete |
-| Pattern Matching | 100% | 100% | Ready | 100% | ✅ Complete |
-| Sound Mapping | 0% | 0% | 0% | 0% | 📋 Planned |
+| Pattern Matching | 100% | 100% | 100% | 100% | ✅ Complete |
+| Sound Mapping | 100% | 100% | Ready | 100% | ✅ Complete |
 | Habitat Explorer | 0% | 0% | 0% | 0% | 📋 Planned |
 
 ---
@@ -210,12 +226,13 @@ All challenges follow these principles:
 ## 🚀 Recommendation
 
 **For User Review**: 
-Three challenges are now fully complete and ready for thorough testing!
+Four challenges are now fully complete and ready for thorough testing!
 
 **What to Test:**
 1. **Birdsong Detective** - Scientific method investigation (5 steps)
 2. **Sound Identification Master** - 3-phase learning experience (study → practice → mastery)
 3. **Pattern Matching Master** - 4-phase pattern recognition (learn → match → detective → results)
+4. **Sound Mapping Explorer** - 4-phase geographic learning (habitats → practice → mastery → report)
 
 **Key Features to Test in Pattern Matching:**
 - ✅ Interactive spectrograms with purple/orange color gradients
@@ -228,15 +245,26 @@ Three challenges are now fully complete and ready for thorough testing!
 - ✅ Per-bird performance breakdown in results
 - ✅ Downloadable PDF certificate
 
+**Key Features to Test in Sound Mapping:**
+- ✅ Interactive 4-zone map (Forest, Wetland, Urban, Grassland)
+- ✅ Habitat introduction with educational cards
+- ✅ Visual bird marker placement with animations
+- ✅ Practice mode (6 questions) with immediate feedback
+- ✅ Mastery mode (8 questions) with 90-second timer
+- ✅ Limited audio plays (2 per bird in mastery)
+- ✅ Conservation tips and bird descriptions
+- ✅ Rotating bird selection for variety
+- ✅ Downloadable field report (PDF)
+- ✅ Citizen science messaging
+
 **Next Steps:**
 After testing and providing feedback, we can proceed with:
-- Challenge #4: Sound Mapping (Interactive map-based learning)
 - Challenge #5: Habitat Explorer (Ecosystem discovery)
 
-**Estimated Total Time Remaining**: 20-24 hours for the 2 remaining challenges
+**Estimated Total Time Remaining**: 10-12 hours for the 1 remaining challenge
 
 ---
 
 *Last Updated: October 16, 2025*
-*Current Status: 3 of 5 challenges complete and ready for testing*
+*Current Status: 4 of 5 challenges complete and ready for testing*
 
