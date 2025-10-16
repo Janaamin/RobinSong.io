@@ -52,10 +52,10 @@
 }
 
 /* =====================================================
-   PROGRESS STATS & BAR (Sound Identification Specific)
+   PROGRESS BAR ENHANCEMENT (Sound Identification Specific)
    ===================================================== */
 
-/* Center the progress stats */
+/* Center the progress stats in header */
 .sound-identification-challenge .detective-modal-stats {
     display: flex;
     align-items: center;
@@ -66,18 +66,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
-    gap: 2px;
 }
 
 .sound-identification-challenge .detective-stat-label {
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     color: #2C5530;
-    text-align: center;
 }
 
 .sound-identification-challenge .detective-stat-value {
@@ -85,10 +82,8 @@
     font-weight: 700;
     color: #2C5530;
     font-family: var(--sound-font-heading);
-    text-align: center;
 }
 
-/* Enhanced progress bar */
 .sound-identification-challenge .detective-mini-progress {
     height: 4px !important;
     background: rgba(44, 85, 48, 0.1) !important;
@@ -381,39 +376,37 @@
     margin-bottom: var(--sound-space-md);
     padding: var(--sound-space-md);
     background: 
-        radial-gradient(circle at top left, rgba(44, 85, 48, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at bottom right, rgba(76, 175, 80, 0.05) 0%, transparent 50%),
         linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    border-radius: 16px;
-    border: 2px solid transparent;
+    border-radius: 12px;
+    border: 3px solid transparent;
     background-clip: padding-box;
     position: relative;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.3s ease;
     box-shadow: 
         0 4px 12px rgba(0, 0, 0, 0.08),
-        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Decorative frame effect */
+/* Decorative double border frame */
 .sound-bird-image::before {
     content: '';
     position: absolute;
-    inset: -2px;
-    border-radius: 16px;
-    padding: 2px;
+    inset: -3px;
+    border-radius: 12px;
+    padding: 3px;
     background: linear-gradient(135deg, 
-        rgba(44, 85, 48, 0.3) 0%, 
-        rgba(76, 175, 80, 0.2) 25%,
-        rgba(255, 179, 71, 0.2) 75%,
-        rgba(44, 85, 48, 0.3) 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        #2C5530 0%, 
+        #4CAF50 50%,
+        #FFB347 100%);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+    opacity: 0.6;
 }
 
-/* Corner accents */
+/* Inner shadow for depth */
 .sound-bird-image::after {
     content: '';
     position: absolute;
@@ -421,17 +414,16 @@
     left: 8px;
     right: 8px;
     bottom: 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(44, 85, 48, 0.08);
+    border: 1px solid rgba(44, 85, 48, 0.1);
+    border-radius: 8px;
     pointer-events: none;
-    opacity: 0.6;
 }
 
 .sound-bird-card:hover .sound-bird-image {
-    transform: translateY(-4px) scale(1.03);
+    transform: translateY(-2px);
     box-shadow: 
-        0 8px 24px rgba(44, 85, 48, 0.15),
-        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        0 8px 20px rgba(44, 85, 48, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .sound-bird-card:hover .sound-bird-image::before {
@@ -439,23 +431,19 @@
 }
 
 .sound-bird-card.selected .sound-bird-image {
-    background: 
-        radial-gradient(circle at top left, rgba(44, 85, 48, 0.12) 0%, transparent 50%),
-        radial-gradient(circle at bottom right, rgba(76, 175, 80, 0.12) 0%, transparent 50%),
-        linear-gradient(135deg, #f0f9f1 0%, #e8f5e9 100%);
-    border-color: rgba(44, 85, 48, 0.2);
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
     box-shadow: 
-        0 6px 18px rgba(44, 85, 48, 0.2),
-        inset 0 1px 3px rgba(255, 255, 255, 1);
+        0 6px 16px rgba(44, 85, 48, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
 }
 
 .sound-bird-card.selected .sound-bird-image::before {
     opacity: 1;
     background: linear-gradient(135deg, 
-        rgba(44, 85, 48, 0.5) 0%, 
-        rgba(76, 175, 80, 0.4) 25%,
-        rgba(255, 179, 71, 0.4) 75%,
-        rgba(44, 85, 48, 0.5) 100%);
+        #2C5530 0%, 
+        #4CAF50 40%,
+        #66BB6A 60%,
+        #FFB347 100%);
 }
 
 .sound-bird-name {
