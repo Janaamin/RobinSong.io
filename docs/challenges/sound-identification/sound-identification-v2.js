@@ -143,31 +143,42 @@ class SoundIdentificationV2 {
             modalBody.style.padding = '0';
             modalBody.innerHTML = `
                 <div class="sound-identification-challenge">
-                    <!-- Header with progress -->
-                    <div class="sound-challenge-header">
-                        <h2 class="sound-challenge-title">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                            </svg>
-                            Sound Identification Master
-                        </h2>
-                        <button class="sound-close-btn" onclick="window.soundIdentificationV2.closeChallenge()">×</button>
+                    <!-- Top Navigation Bar (matching Birdsong Detective) -->
+                    <div class="detective-modal-nav">
+                        <div class="detective-modal-brand">
+                            <div class="detective-modal-brand-icon">
+                                🎵
+                            </div>
+                            <div class="detective-modal-brand-text">
+                                <div class="detective-modal-brand-title">Sound Identification</div>
+                                <div class="detective-modal-brand-subtitle">Bird Call Master</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detective-modal-stats">
+                            <div class="detective-stat-item">
+                                <div class="detective-stat-label">Progress</div>
+                                <div class="detective-stat-value" id="soundProgressText">0%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="detective-modal-actions">
+                            <button class="detective-close-btn" onclick="window.soundIdentificationV2.closeChallenge()" title="Exit Challenge">
+                                ×
+                            </button>
+                        </div>
+                        
+                        <!-- Mini Progress Bar -->
+                        <div class="detective-mini-progress">
+                            <div class="detective-mini-progress-fill" id="soundProgressFill" style="width: 0%;"></div>
+                        </div>
                     </div>
                     
-                    <!-- Progress Bar -->
-                    <div class="sound-progress-container">
-                        <div class="sound-progress-label">
-                            <span>Progress</span>
-                            <span id="soundProgressText">0%</span>
+                    <!-- Scrollable Content Area -->
+                    <div class="detective-modal-content">
+                        <div class="detective-content-wrapper" id="soundContent">
+                            <!-- Content will be dynamically inserted here -->
                         </div>
-                        <div class="sound-progress-bar">
-                            <div class="sound-progress-fill" id="soundProgressFill" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Content Area -->
-                    <div class="sound-content" id="soundContent">
-                        <!-- Content will be dynamically inserted here -->
                     </div>
                 </div>
             `;

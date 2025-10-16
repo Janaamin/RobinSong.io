@@ -29,7 +29,7 @@
 }
 
 /* =====================================================
-   MAIN CONTAINER (Immersive Modal Style)
+   MAIN CONTAINER (Uses detective-modal.css styles)
    ===================================================== */
 
 .sound-identification-challenge {
@@ -41,7 +41,8 @@
     background: linear-gradient(135deg, #F8F9FA 0%, #E8F5E9 100%);
     font-family: var(--sound-font-body);
     user-select: none;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     z-index: 99999;
 }
 
@@ -51,102 +52,8 @@
 }
 
 /* =====================================================
-   HEADER & PROGRESS (Top Bar Style like Birdsong)
+   ANIMATIONS
    ===================================================== */
-
-.sound-challenge-header {
-    position: sticky;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    padding: var(--sound-space-lg) var(--sound-space-xl);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.sound-challenge-title {
-    font-family: var(--sound-font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--sound-primary);
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: var(--sound-space-sm);
-}
-
-.sound-close-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    background: transparent;
-    border: 2px solid #E0E0E0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    color: #666;
-    font-size: 1.5rem;
-    font-weight: 300;
-    line-height: 1;
-}
-
-.sound-close-btn:hover {
-    background: rgba(229, 115, 115, 0.1);
-    border-color: var(--sound-error);
-    color: var(--sound-error);
-    transform: scale(1.05);
-}
-
-.sound-close-btn:active {
-    transform: scale(0.95);
-}
-
-.sound-progress-container {
-    width: 100%;
-    margin-top: var(--sound-space-md);
-}
-
-.sound-progress-label {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: var(--sound-space-sm);
-    font-size: 0.875rem;
-    color: #666;
-}
-
-.sound-progress-bar {
-    width: 100%;
-    height: 12px;
-    background: #E0E0E0;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
-}
-
-.sound-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--sound-primary) 0%, var(--sound-secondary) 50%, var(--sound-accent) 100%);
-    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 4px rgba(44, 85, 48, 0.2);
-}
-
-/* =====================================================
-   CONTENT CONTAINER (Centered like Birdsong)
-   ===================================================== */
-
-.sound-content {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: var(--sound-space-xl) var(--sound-space-xl);
-    animation: fadeIn 0.5s ease-out;
-}
 
 @keyframes fadeIn {
     from {
