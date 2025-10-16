@@ -216,16 +216,6 @@ class BirdsongDetectiveV2 {
                 </div>
                 
                 <div class="detective-modal-actions">
-                    <div class="challenge-stats" style="display: flex; gap: 16px; margin-right: 16px;">
-                        <div class="stat-item" style="min-width: 60px;">
-                            <span class="stat-label">XP</span>
-                            <span class="stat-value">${this.game.xp}</span>
-                        </div>
-                        <div class="stat-item" style="min-width: 60px;">
-                            <span class="stat-label">Streak</span>
-                            <span class="stat-value">${this.game.streak}🔥</span>
-                        </div>
-                    </div>
                     <button class="detective-close-btn" onclick="window.birdsongV2.closeChallenge()" title="Exit Challenge">
                         ×
                     </button>
@@ -1477,10 +1467,6 @@ class BirdsongDetectiveV2 {
                         ${isCorrect ? '✓ Correct' : '○ Incorrect'}
                     </td>
                 </tr>
-                <tr>
-                    <td>XP Earned</td>
-                    <td>${isCorrect ? 100 : 50} XP</td>
-                </tr>
             </table>
         </div>
     </div>
@@ -1575,13 +1561,10 @@ class BirdsongDetectiveV2 {
     completeChallenge() {
         const isCorrect = this.state.selectedBird === this.state.mysteryBird.key;
         
-        // Award XP and update streak
+        // Update score
         if (isCorrect) {
-            this.game.xp += 100;
-            this.game.streak += 1;
             this.game.score += 100;
         } else {
-            this.game.xp += 50;
             this.game.score += 50;
         }
         
@@ -1602,7 +1585,7 @@ class BirdsongDetectiveV2 {
             : '📚 Good effort! You completed the challenge and learned something new!'
         );
         
-        console.log('Challenge completed:', { isCorrect, xp: this.game.xp, streak: this.game.streak });
+        console.log('Challenge completed:', { isCorrect, score: this.game.score });
         
         // Clear saved state on completion
         this.clearState();
