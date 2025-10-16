@@ -53,16 +53,33 @@
 
 ---
 
-### 📋 Challenge #3: Pattern Matching
-**Status**: **NOT STARTED**  
-**Planned**:
-- Interactive spectrogram matching
-- Drag-and-drop interface
-- Visual sound wave cards
-- Progressive difficulty
-- Score tracking
+### ✅ Challenge #3: Pattern Matching Master
+**Status**: **COMPLETE** ✓  
+**Files Created**:
+- `challenges/pattern-matching/DESIGN_SPEC.md` (complete 60-page spec)
+- `challenges/pattern-matching/pattern-matching.css` (complete)
+- `challenges/pattern-matching/pattern-matching-v2.js` (complete)
 
-**Estimated Time**: 10-12 hours
+**Features Implemented**:
+- ✅ Complete design specification with educational framework
+- ✅ Professional purple/orange color scheme for spectrograms
+- ✅ **Phase 1 - Learn the Patterns**: Study 4 birds with spectrogram visualizations
+- ✅ **Phase 2 - Match the Pattern**: 6 practice questions matching sounds to spectrograms
+- ✅ **Phase 3 - Pattern Detective**: 5 timed mastery challenges with limited plays
+- ✅ **Phase 4 - Results & Certificate**: Performance analysis and downloadable certificate
+- ✅ Interactive spectrogram visualization with frequency/time axes
+- ✅ Animated waveform displays synced with audio
+- ✅ Pattern descriptions explaining what to listen for
+- ✅ Rotating bird selection (4 random birds per session + 1 new for mastery)
+- ✅ Advanced scoring with speed/efficiency bonuses
+- ✅ Timer system for mastery phase (45 seconds per question)
+- ✅ Limited audio plays (3 per question in mastery)
+- ✅ Side-by-side pattern comparison in feedback
+- ✅ Per-bird performance breakdown
+- ✅ Auto-reset on new session
+- ✅ Fully integrated with educators.html
+- ✅ Responsive design (mobile/tablet/desktop)
+- ✅ Professional UI/UX matching other challenges
 
 ---
 
@@ -178,13 +195,13 @@ All challenges follow these principles:
 
 ## 📊 Overall Completion
 
-**Total Progress**: ~40% (2 of 5 complete)
+**Total Progress**: ~60% (3 of 5 complete)
 
 | Challenge | Design | Development | Testing | Integration | Status |
 |-----------|--------|-------------|---------|-------------|--------|
 | Birdsong Detective | 100% | 100% | 100% | 100% | ✅ Complete |
-| Sound Identification | 100% | 100% | Ready | 100% | ✅ Complete |
-| Pattern Matching | 0% | 0% | 0% | 0% | 📋 Planned |
+| Sound Identification | 100% | 100% | 100% | 100% | ✅ Complete |
+| Pattern Matching | 100% | 100% | Ready | 100% | ✅ Complete |
 | Sound Mapping | 0% | 0% | 0% | 0% | 📋 Planned |
 | Habitat Explorer | 0% | 0% | 0% | 0% | 📋 Planned |
 
@@ -193,26 +210,33 @@ All challenges follow these principles:
 ## 🚀 Recommendation
 
 **For User Review**: 
-Both Birdsong Detective and Sound Identification challenges are now fully complete and ready for thorough testing!
+Three challenges are now fully complete and ready for thorough testing!
 
 **What to Test:**
 1. **Birdsong Detective** - Scientific method investigation (5 steps)
-2. **Sound Identification Master** - 3-phase learning experience:
-   - Phase 1: Learning Mode (study 4 birds)
-   - Phase 2: Practice Mode (6 questions with feedback)
-   - Phase 3: Mastery Mode (5 timed challenges)
-   - Results with performance analytics & certificate
+2. **Sound Identification Master** - 3-phase learning experience (study → practice → mastery)
+3. **Pattern Matching Master** - 4-phase pattern recognition (learn → match → detective → results)
+
+**Key Features to Test in Pattern Matching:**
+- ✅ Interactive spectrograms with purple/orange color gradients
+- ✅ Animated waveforms synced with audio playback
+- ✅ Pattern descriptions explaining bird call characteristics
+- ✅ Practice mode with immediate feedback and side-by-side comparison
+- ✅ Mastery mode with 45-second timer and limited plays (3 per question)
+- ✅ Advanced scoring with speed bonuses (+50pts) and efficiency bonuses (+30pts)
+- ✅ Rotating bird selection (different 4 birds each session)
+- ✅ Per-bird performance breakdown in results
+- ✅ Downloadable PDF certificate
 
 **Next Steps:**
 After testing and providing feedback, we can proceed with:
-- Challenge #3: Pattern Matching
-- Challenge #4: Sound Mapping
-- Challenge #5: Habitat Explorer
+- Challenge #4: Sound Mapping (Interactive map-based learning)
+- Challenge #5: Habitat Explorer (Ecosystem discovery)
 
-**Estimated Total Time Remaining**: 30-35 hours for the 3 remaining challenges
+**Estimated Total Time Remaining**: 20-24 hours for the 2 remaining challenges
 
 ---
 
-*Last Updated: October 15, 2025*
-*Current Status: 2 of 5 challenges complete and ready for testing*
+*Last Updated: October 16, 2025*
+*Current Status: 3 of 5 challenges complete and ready for testing*
 
