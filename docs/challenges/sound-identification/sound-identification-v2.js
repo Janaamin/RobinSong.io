@@ -55,15 +55,10 @@ class SoundIdentificationV2 {
     async initialize() {
         console.log('🚀 Initializing Sound Identification Challenge...');
         
-        // Load saved state if exists
-        const savedState = this.loadState();
-        if (savedState) {
-            this.state = { ...this.state, ...savedState };
-            console.log('📂 Resuming from saved state');
-        } else {
-            // Generate questions
-            this.generateQuestions();
-        }
+        // Always start fresh - reset any saved state
+        this.clearState();
+        this.generateQuestions();
+        console.log('🔄 Starting fresh challenge (auto-reset)');
         
         // Build UI
         this.buildUI();
@@ -71,10 +66,11 @@ class SoundIdentificationV2 {
         // Preload audio
         await this.preloadAudio();
         
-        // Start appropriate phase
+        // Always start with learning phase
+        this.state.currentPhase = 'learning';
         this.startCurrentPhase();
         
-        console.log('✅ Challenge initialized');
+        console.log('✅ Challenge initialized - Fresh start');
     }
     
     /**
@@ -147,7 +143,10 @@ class SoundIdentificationV2 {
                     <div class="detective-modal-nav">
                         <div class="detective-modal-brand">
                             <div class="detective-modal-brand-icon">
-                                🎵
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="color: #2C5530;">
+                                    <path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/>
+                                    <circle cx="10.5" cy="16.5" r="1.5" fill="#3d7545"/>
+                                </svg>
                             </div>
                             <div class="detective-modal-brand-text">
                                 <div class="detective-modal-brand-title">Sound Identification</div>
