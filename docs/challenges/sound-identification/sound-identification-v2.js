@@ -32,10 +32,22 @@ class SoundIdentificationV2 {
             phaseStartTime: Date.now()
         };
         
-        // Birds for this challenge
-        this.allBirds = ['robin', 'cardinal', 'dove', 'sparrow', 'bluejay', 'redwinged'];
-        this.learningBirds = ['robin', 'cardinal', 'dove', 'sparrow'];
-        this.practiceBirds = ['robin', 'cardinal', 'dove', 'sparrow', 'bluejay', 'redwinged'];
+        // ALL available birds with correct image/sound mapping
+        this.allAvailableBirds = [
+            { key: 'robin', name: 'American Robin', image: 'robin.png', sound: 'robin-sound.mp3' },
+            { key: 'cardinal', name: 'Northern Cardinal', image: 'cardinal.png', sound: 'cardinal-bird-call.mp3' },
+            { key: 'dove', name: 'Mourning Dove', image: 'dove.png', sound: 'dove-bird-call-sound.mp3' },
+            { key: 'sparrow', name: 'House Sparrow', image: 'sparrow.png', sound: 'sparrow-sound-effect.mp3' },
+            { key: 'bluejay', name: 'Blue Jay', image: 'bluejay.png', sound: 'blue-jay-sounds.mp3' },
+            { key: 'redwinged', name: 'Red-winged Blackbird', image: 'redwinged.png', sound: 'red-winged-blackbird-sound.mp3' },
+            { key: 'woodpecker', name: 'Downy Woodpecker', image: 'woodpecker.png', sound: 'woodpecker-sounds.mp3' },
+            { key: 'raven', name: 'Common Raven', image: 'raven.png', sound: 'raven-sounds.mp3' },
+            { key: 'goose', name: 'Canada Goose', image: 'goose.png', sound: 'goose-sounds.mp3' }
+        ];
+        
+        // Randomly select 4 birds for this session (rotates each time)
+        this.sessionBirds = this.selectRandomBirds(4);
+        console.log('🎲 Session birds:', this.sessionBirds.map(b => b.name));
         
         // Questions for each phase
         this.learningQuestions = [];
@@ -74,30 +86,103 @@ class SoundIdentificationV2 {
     }
     
     /**
+     * Randomly select N birds from all available birds
+     */
+    selectRandomBirds(count) {
+        const shuffled = [...this.allAvailableBirds].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, count);
+    }
+    
+    /**
+     * Get bird data by key - ensures correct image/sound mapping
+     */
+    getBirdData(birdKey) {
+        // First check session birds
+        let bird = this.sessionBirds.find(b => b.key === birdKey);
+        
+        // If not in session, check all available (for mastery phase new bird)
+        if (!bird) {
+            bird = this.allAvailableBirds.find(b => b.key === birdKey);
+        }
+        
+        if (!bird) {
+            console.error('Bird not found:', birdKey);
+            return null;
+        }
+        
+        // Return in format expected by the rest of the code
+        return {
+            name: bird.name,
+            sound: bird.sound,
+            image: bird.image,
+            description: this.getBirdDescription(bird.key),
+            frequency: this.getBirdFrequency(bird.key)
+        };
+    }
+    
+    /**
+     * Get bird description
+     */
+    getBirdDescription(birdKey) {
+        const descriptions = {
+            'robin': 'Known for cheerful, liquid song often heard at dawn',
+            'cardinal': 'Clear whistled phrases, often sings from tree tops',
+            'dove': 'Soft, mournful cooing sound, gentle and peaceful',
+            'sparrow': 'Simple chirping sounds, common in urban areas',
+            'bluejay': 'Loud, harsh calls and various vocalizations',
+            'redwinged': 'Metallic "konk-la-ree" call, often near water',
+            'woodpecker': 'Rapid drumming on trees and sharp calls',
+            'raven': 'Deep, resonant croaking calls',
+            'goose': 'Loud honking calls, especially in flight'
+        };
+        return descriptions[birdKey] || 'A fascinating bird species';
+    }
+    
+    /**
+     * Get bird frequency range
+     */
+    getBirdFrequency(birdKey) {
+        const frequencies = {
+            'robin': [300, 500, 700, 600, 400],
+            'cardinal': [400, 600, 800, 700, 500],
+            'dove': [200, 300, 350, 300, 250],
+            'sparrow': [350, 550, 650, 550, 400],
+            'bluejay': [500, 700, 900, 800, 600],
+            'redwinged': [400, 650, 850, 700, 500],
+            'woodpecker': [600, 800, 1000, 900, 700],
+            'raven': [150, 250, 300, 250, 200],
+            'goose': [250, 400, 500, 400, 300]
+        };
+        return frequencies[birdKey] || [300, 500, 700, 500, 300];
+    }
+    
+    /**
      * Generate questions for all phases
      */
     generateQuestions() {
-        // Learning phase: Show each bird once
-        this.learningQuestions = this.shuffle([...this.learningBirds]);
+        // Learning phase: Show each of the 4 session birds once
+        this.learningQuestions = this.shuffle([...this.sessionBirds.map(b => b.key)]);
         
-        // Practice phase: Mix of easy and medium
+        // Practice phase: Use the 4 session birds, repeat each once (4 birds × 1.5 = 6 questions)
+        const sessionBirdKeys = this.sessionBirds.map(b => b.key);
         this.practiceQuestions = [
-            { bird: 'robin', difficulty: 'easy' },
-            { bird: 'cardinal', difficulty: 'easy' },
-            { bird: 'dove', difficulty: 'easy' },
-            { bird: 'bluejay', difficulty: 'medium' },
-            { bird: 'redwinged', difficulty: 'medium' },
-            { bird: 'sparrow', difficulty: 'medium' }
+            { bird: sessionBirdKeys[0], difficulty: 'easy' },
+            { bird: sessionBirdKeys[1], difficulty: 'easy' },
+            { bird: sessionBirdKeys[2], difficulty: 'medium' },
+            { bird: sessionBirdKeys[3], difficulty: 'medium' },
+            { bird: sessionBirdKeys[0], difficulty: 'medium' },
+            { bird: sessionBirdKeys[1], difficulty: 'medium' }
         ];
         this.practiceQuestions = this.shuffle(this.practiceQuestions);
         
-        // Mastery phase: All birds, challenging
+        // Mastery phase: Use the 4 session birds plus 1 random new bird for challenge
+        const newBird = this.allAvailableBirds.find(b => !sessionBirdKeys.includes(b.key));
         this.masteryQuestions = [
-            { bird: 'robin', difficulty: 'hard' },
-            { bird: 'cardinal', difficulty: 'hard' },
-            { bird: 'bluejay', difficulty: 'hard' },
-            { bird: 'redwinged', difficulty: 'hard' },
-            { bird: 'dove', difficulty: 'hard' }
+            { bird: sessionBirdKeys[0], difficulty: 'hard' },
+            { bird: sessionBirdKeys[1], difficulty: 'hard' },
+            { bird: sessionBirdKeys[2], difficulty: 'hard' },
+            { bird: sessionBirdKeys[3], difficulty: 'hard' },
+            { bird: newBird ? newBird.key : sessionBirdKeys[0], difficulty: 'hard' }
         ];
         this.masteryQuestions = this.shuffle(this.masteryQuestions);
     }
@@ -227,7 +312,7 @@ class SoundIdentificationV2 {
     renderLearningMode() {
         const content = document.getElementById('soundContent');
         const birdKey = this.learningQuestions[this.state.currentQuestion];
-        const bird = this.game.birdData[birdKey];
+        const bird = this.getBirdData(birdKey);
         
         if (!bird) {
             console.error('Bird not found:', birdKey);
@@ -468,7 +553,7 @@ class SoundIdentificationV2 {
     }
     
     renderBirdOption(birdKey) {
-        const bird = this.game.birdData[birdKey];
+        const bird = this.getBirdData(birdKey);
         
         return `
             <div class="sound-bird-card" data-bird="${birdKey}">
@@ -487,7 +572,12 @@ class SoundIdentificationV2 {
     
     generateOptions(correctBird, count) {
         const options = [correctBird];
-        const otherBirds = this.practiceBirds.filter(b => b !== correctBird);
+        
+        // Get all birds used in this session (excluding the correct one)
+        const sessionBirdKeys = this.sessionBirds.map(b => b.key);
+        const masteryBirdKeys = this.masteryQuestions.map(q => q.bird);
+        const allBirdKeys = [...new Set([...sessionBirdKeys, ...masteryBirdKeys])];
+        const otherBirds = allBirdKeys.filter(b => b !== correctBird);
         
         // Add random other birds
         while (options.length < count && otherBirds.length > 0) {
@@ -575,8 +665,8 @@ class SoundIdentificationV2 {
     }
     
     showFeedback(isCorrect, correctBird, selectedBird) {
-        const bird = this.game.birdData[correctBird];
-        const selectedBirdData = this.game.birdData[selectedBird];
+        const bird = this.getBirdData(correctBird);
+        const selectedBirdData = this.getBirdData(selectedBird);
         
         const modal = document.createElement('div');
         modal.className = 'sound-feedback-modal';
@@ -847,8 +937,8 @@ class SoundIdentificationV2 {
     }
     
     showMasteryFeedback(isCorrect, correctBird, selectedBird, points) {
-        const bird = this.game.birdData[correctBird];
-        const selectedBirdData = selectedBird ? this.game.birdData[selectedBird] : null;
+        const bird = this.getBirdData(correctBird);
+        const selectedBirdData = selectedBird ? this.getBirdData(selectedBird) : null;
         
         const modal = document.createElement('div');
         modal.className = 'sound-feedback-modal';
@@ -1034,7 +1124,7 @@ class SoundIdentificationV2 {
         const weaknesses = [];
         
         Object.keys(birdStats).forEach(birdKey => {
-            const bird = this.game.birdData[birdKey];
+            const bird = this.getBirdData(birdKey);
             const stats = birdStats[birdKey];
             const accuracy = stats.total > 0 ? (stats.correct / stats.total) * 100 : 0;
             
@@ -1197,9 +1287,17 @@ class SoundIdentificationV2 {
      */
     async preloadAudio() {
         console.log('📥 Preloading audio...');
-        const promises = this.allBirds.map(async (birdKey) => {
+        
+        // Get all unique birds used in this session
+        const allUsedBirds = new Set([
+            ...this.learningQuestions,
+            ...this.practiceQuestions.map(q => q.bird),
+            ...this.masteryQuestions.map(q => q.bird)
+        ]);
+        
+        const promises = Array.from(allUsedBirds).map(async (birdKey) => {
             try {
-                const bird = this.game.birdData[birdKey];
+                const bird = this.getBirdData(birdKey);
                 const audio = new Audio(`assets/sounds/bird-sounds/${bird.sound}`);
                 await audio.load();
                 this.audioPlayers.set(birdKey, audio);
@@ -1222,7 +1320,7 @@ class SoundIdentificationV2 {
             return audio;
         }
         
-        const bird = this.game.birdData[birdKey];
+        const bird = this.getBirdData(birdKey);
         const audio = new Audio(`assets/sounds/bird-sounds/${bird.sound}`);
         this.audioPlayers.set(birdKey, audio);
         return audio;

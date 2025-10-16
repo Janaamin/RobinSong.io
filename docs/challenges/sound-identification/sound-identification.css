@@ -55,35 +55,6 @@
    PROGRESS BAR ENHANCEMENT (Sound Identification Specific)
    ===================================================== */
 
-/* Center the progress stats in header */
-.sound-identification-challenge .detective-modal-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.sound-identification-challenge .detective-stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.sound-identification-challenge .detective-stat-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #2C5530;
-}
-
-.sound-identification-challenge .detective-stat-value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #2C5530;
-    font-family: var(--sound-font-heading);
-}
-
 .sound-identification-challenge .detective-mini-progress {
     height: 4px !important;
     background: rgba(44, 85, 48, 0.1) !important;
@@ -371,79 +342,10 @@
 
 .sound-bird-image {
     width: 100%;
-    height: 140px;
+    height: 120px;
     object-fit: contain;
     margin-bottom: var(--sound-space-md);
-    padding: var(--sound-space-md);
-    background: 
-        linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    border-radius: 12px;
-    border: 3px solid transparent;
-    background-clip: padding-box;
-    position: relative;
-    transition: all 0.3s ease;
-    box-shadow: 
-        0 4px 12px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-/* Decorative double border frame */
-.sound-bird-image::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 12px;
-    padding: 3px;
-    background: linear-gradient(135deg, 
-        #2C5530 0%, 
-        #4CAF50 50%,
-        #FFB347 100%);
-    -webkit-mask: 
-        linear-gradient(#fff 0 0) content-box, 
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0.6;
-}
-
-/* Inner shadow for depth */
-.sound-bird-image::after {
-    content: '';
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    border: 1px solid rgba(44, 85, 48, 0.1);
-    border-radius: 8px;
-    pointer-events: none;
-}
-
-.sound-bird-card:hover .sound-bird-image {
-    transform: translateY(-2px);
-    box-shadow: 
-        0 8px 20px rgba(44, 85, 48, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.sound-bird-card:hover .sound-bird-image::before {
-    opacity: 1;
-}
-
-.sound-bird-card.selected .sound-bird-image {
-    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
-    box-shadow: 
-        0 6px 16px rgba(44, 85, 48, 0.2),
-        inset 0 2px 4px rgba(255, 255, 255, 0.9);
-}
-
-.sound-bird-card.selected .sound-bird-image::before {
-    opacity: 1;
-    background: linear-gradient(135deg, 
-        #2C5530 0%, 
-        #4CAF50 40%,
-        #66BB6A 60%,
-        #FFB347 100%);
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
 }
 
 .sound-bird-name {
