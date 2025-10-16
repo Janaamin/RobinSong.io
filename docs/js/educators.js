@@ -488,7 +488,15 @@ class BirdLearningGame {
                 }
                 break;
             case 'pattern-matching':
-                this.showPatternMatchingActivity();
+                // Use V2 if available, otherwise fall back to V1
+                console.log('🔍 Checking for PatternMatchingV2:', !!window.PatternMatchingV2);
+                if (window.PatternMatchingV2) {
+                    console.log('✅ PatternMatchingV2 found, launching V2');
+                    this.showPatternMatchingV2();
+                } else {
+                    console.log('❌ PatternMatchingV2 not found, using fallback');
+                    this.showPatternMatchingActivity();
+                }
                 break;
             case 'sound-mapping':
                 this.showSoundMappingActivity();
@@ -550,6 +558,22 @@ class BirdLearningGame {
         // Initialize V2 (it will handle showing the modal)
         setTimeout(() => {
             window.soundIdentificationV2.initialize();
+        }, 100);
+    }
+
+    showPatternMatchingV2() {
+        console.log('🎨 Launching Pattern Matching V2...');
+        
+        // Initialize V2 instance
+        if (!window.patternMatchingV2) {
+            window.patternMatchingV2 = new window.PatternMatchingV2(this);
+        }
+        
+        console.log('✅ Initializing Pattern Matching V2...');
+        
+        // Initialize V2 (it will handle showing the modal)
+        setTimeout(() => {
+            window.patternMatchingV2.initialize();
         }, 100);
     }
     
