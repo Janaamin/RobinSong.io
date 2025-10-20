@@ -181,13 +181,27 @@ Future challenge imports will go here:
 .partner-logo-simple {
     width: 70px;
     height: 70px;
-    object-fit: cover;
+    object-fit: contain;
     background: white;
     border-radius: 12px;
-    padding: 0;
+    padding: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     border: 1px solid var(--border-color);
+}
+
+/* Robin logo specific styling */
+.logo-simple:first-child .partner-logo-simple {
+    object-fit: cover;
+    padding: 0;
+    border-radius: 12px;
+}
+
+/* GLSI logo specific styling */
+.logo-simple:last-child .partner-logo-simple {
+    object-fit: contain;
+    padding: 8px;
+    border-radius: 12px;
 }
 
 .partner-logo-simple:hover {
@@ -211,11 +225,11 @@ Future challenge imports will go here:
 }
 
 .connector-text {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     color: var(--primary-color);
     font-family: 'Fredoka', sans-serif;
-    padding: 0.8rem 1rem;
+    padding: 0.5rem 0.8rem;
     background: rgba(192, 72, 58, 0.1);
     border-radius: 50%;
     display: flex;
@@ -223,8 +237,6 @@ Future challenge imports will go here:
     justify-content: center;
     transition: all 0.3s ease;
     border: 2px solid rgba(192, 72, 58, 0.2);
-    width: 50px;
-    height: 50px;
 }
 
 .connector-text:hover {
@@ -938,7 +950,17 @@ Future challenge imports will go here:
     .partner-logo-simple {
         width: 60px;
         height: 60px;
+        padding: 6px;
+    }
+    
+    /* Robin logo specific styling for tablet */
+    .logo-simple:first-child .partner-logo-simple {
         padding: 0;
+    }
+    
+    /* GLSI logo specific styling for tablet */
+    .logo-simple:last-child .partner-logo-simple {
+        padding: 6px;
     }
     
     .logo-name {
@@ -946,9 +968,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 45px;
-        height: 45px;
-        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
     }
     
     .partnership-text h2 {
@@ -1020,7 +1042,17 @@ Future challenge imports will go here:
     .partner-logo-simple {
         width: 50px;
         height: 50px;
+        padding: 5px;
+    }
+    
+    /* Robin logo specific styling for mobile */
+    .logo-simple:first-child .partner-logo-simple {
         padding: 0;
+    }
+    
+    /* GLSI logo specific styling for mobile */
+    .logo-simple:last-child .partner-logo-simple {
+        padding: 5px;
     }
     
     .logo-name {
@@ -1028,9 +1060,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
     }
     
     .partnership-text h2 {
