@@ -176,6 +176,7 @@ Future challenge imports will go here:
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
+    height: 100px; /* Fixed height to ensure even alignment */
 }
 
 .partner-logo-simple {
@@ -225,20 +226,22 @@ Future challenge imports will go here:
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    height: 100px; /* Match logo container height for perfect alignment */
 }
 
 .connector-text {
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--primary-color);
     font-family: 'Fredoka', sans-serif;
-    padding: 0.5rem 0.8rem;
-    background: rgba(192, 72, 58, 0.1);
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    background: rgba(192, 72, 58, 0.1);
+    border-radius: 50%;
     border: 2px solid rgba(192, 72, 58, 0.2);
 }
 
@@ -950,6 +953,10 @@ Future challenge imports will go here:
         gap: 1.5rem;
     }
     
+    .logo-simple {
+        height: 85px; /* Adjusted height for tablet */
+    }
+    
     .partner-logo-simple {
         width: 60px;
         height: 60px;
@@ -973,10 +980,14 @@ Future challenge imports will go here:
         font-size: 0.9rem;
     }
     
+    .collaboration-connector {
+        height: 85px; /* Match tablet logo height */
+    }
+    
     .connector-text {
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
+        width: 35px;
+        height: 35px;
+        font-size: 1.5rem;
     }
     
     .partnership-text h2 {
@@ -1045,6 +1056,10 @@ Future challenge imports will go here:
         gap: 1rem;
     }
     
+    .logo-simple {
+        height: 75px; /* Adjusted height for mobile */
+    }
+    
     .partner-logo-simple {
         width: 50px;
         height: 50px;
@@ -1068,10 +1083,14 @@ Future challenge imports will go here:
         font-size: 0.8rem;
     }
     
+    .collaboration-connector {
+        height: 75px; /* Match mobile logo height */
+    }
+    
     .connector-text {
-        width: 35px;
-        height: 35px;
-        font-size: 1rem;
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
     }
     
     .partnership-text h2 {
