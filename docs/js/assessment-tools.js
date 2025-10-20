@@ -1089,20 +1089,9 @@ function downloadPDF(type) {
     alert(`Download functionality for ${filename} would be implemented here. This would typically link to actual PDF files hosted on the server.`);
 }
 
-// Umbrella functions for integration with educators page
-function startUmbrellaQuiz(level) {
-    startQuiz(level);
-}
-
-function startUmbrellaJournal(type) {
-    startJournal(type);
-}
-
 // Export functions to global scope
 window.startQuiz = startQuiz;
-window.startUmbrellaQuiz = startUmbrellaQuiz;
 window.startJournal = startJournal;
-window.startUmbrellaJournal = startUmbrellaJournal;
 window.selectAnswer = selectAnswer;
 window.nextQuestion = nextQuestion;
 window.previousQuestion = previousQuestion;

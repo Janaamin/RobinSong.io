@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css?v=1760521000">
     <link rel="stylesheet" href="css/educators.css?v=1760521000">
+    <link rel="stylesheet" href="css/assessment-tools.css?v=1760521000">
     <link rel="stylesheet" href="css/birdsong-detective.css?v=1760490534">
     <link rel="stylesheet" href="css/birdsong-detective-v2.css?v=1760490534">
     <link rel="stylesheet" href="css/birdsong-detective-v2-components.css?v=1760493917">
@@ -700,6 +701,7 @@
             </div>
         </section>
 
+
         <!-- Assessment Tools Section -->
         <section class="assessment-tools-section">
             <div class="container">
@@ -757,7 +759,7 @@
                         <p>Guided journaling prompts to help students reflect on their learning experiences and observations.</p>
                         
                         <div class="journal-types">
-                            <div class="journal-type-card" onclick="startUmbrellaJournal('field-observations')">
+                            <div class="journal-type-card" onclick="startJournal('field-observations')">
                                 <div class="journal-icon">🌿</div>
                                 <h4>Field Observation Journal</h4>
                                 <p>Structured prompts for outdoor bird identification experiences</p>
@@ -769,7 +771,7 @@
                                 <button class="journal-start-btn">Start Journal</button>
                             </div>
                             
-                            <div class="journal-type-card" onclick="startUmbrellaJournal('learning-reflection')">
+                            <div class="journal-type-card" onclick="startJournal('learning-reflection')">
                                 <div class="journal-icon">📚</div>
                                 <h4>Learning Reflection Journal</h4>
                                 <p>Help students reflect on their learning journey and goals</p>
@@ -781,7 +783,7 @@
                                 <button class="journal-start-btn">Start Journal</button>
                             </div>
                             
-                            <div class="journal-type-card" onclick="startUmbrellaJournal('conservation-awareness')">
+                            <div class="journal-type-card" onclick="startJournal('conservation-awareness')">
                                 <div class="journal-icon">🌍</div>
                                 <h4>Conservation Awareness Journal</h4>
                                 <p>Explore environmental stewardship and conservation concepts</p>
@@ -851,28 +853,6 @@
         </section>
     </main>
 
-    <script>
-        // Smooth scroll function for the hero button
-        function scrollToActivities() {
-            document.getElementById('activities').scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
-    </script>
-
-    <!-- Activity Modal -->
-    <div id="activityModal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modalTitle">Interactive Activity</h2>
-                <button class="modal-close" id="closeModal">&times;</button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Activity content will be loaded here -->
-            </div>
-        </div>
-    </div>
-
     <!-- Quiz Modal -->
     <div id="quizModal" class="modal">
         <div class="modal-content quiz-modal-content">
@@ -907,14 +887,37 @@
         </div>
     </div>
 
+    <script>
+        // Smooth scroll function for the hero button
+        function scrollToActivities() {
+            document.getElementById('activities').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+    <!-- Activity Modal -->
+    <div id="activityModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Interactive Activity</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Activity content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+
     <footer class="main-footer">
         <p>&copy; 2025 Robin. All Rights Reserved.</p>
     </footer>
 
     <script defer src="js/confetti-effect.js?v=1760493462"></script>
     <script defer src="js/main.js?v=1760493462"></script>
-    <script defer src="js/assessment-tools.js?v=1760493462"></script>
     <script defer src="js/birdsong-detective-v2.js?v=1760522000"></script>
+    <script defer src="js/assessment-tools.js?v=1760522000"></script>
     <link rel="stylesheet" href="challenges/sound-identification/sound-identification.css?v=1760515000">
     <script defer src="challenges/sound-identification/sound-identification-v2.js?v=1760514000"></script>
     <link rel="stylesheet" href="challenges/pattern-matching/pattern-matching.css?v=1760516000">
