@@ -193,9 +193,12 @@ Future challenge imports will go here:
 /* Robin logo specific styling */
 .logo-simple:first-child .partner-logo-simple {
     object-fit: cover;
+    object-position: center;
     padding: 0;
     border-radius: 12px;
-    transform: scale(1.1);
+    width: 70px;
+    height: 70px;
+    background: #f8f9fa;
 }
 
 /* GLSI logo specific styling */
@@ -960,7 +963,8 @@ Future challenge imports will go here:
     /* Robin logo specific styling for tablet */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        transform: scale(1.1);
+        width: 60px;
+        height: 60px;
     }
     
     /* GLSI logo specific styling for tablet */
@@ -1053,7 +1057,8 @@ Future challenge imports will go here:
     /* Robin logo specific styling for mobile */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        transform: scale(1.1);
+        width: 50px;
+        height: 50px;
     }
     
     /* GLSI logo specific styling for mobile */
