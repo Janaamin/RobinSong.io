@@ -136,103 +136,18 @@ Future challenge imports will go here:
 /* Partnership Section */
 .partnership-section {
     padding: 60px 0;
-    background: linear-gradient(135deg, var(--surface-color) 0%, #f8f9fa 100%);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-color);
 }
 
 .partnership-content {
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
     text-align: center;
 }
 
-.partnership-logos {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3rem;
-    margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-    padding: 2rem;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-    border: 1px solid var(--border-color);
-}
-
-.logo-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 1.5rem;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
-    min-width: 140px;
-}
-
-.logo-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-}
-
-.partner-logo {
-    width: 80px;
-    height: 80px;
-    border-radius: 16px;
-    background: white;
-    padding: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    object-fit: contain;
-}
-
-.partner-logo:hover {
-    transform: scale(1.05);
-}
-
-.logo-item span {
-    font-weight: 700;
-    color: var(--text-color);
-    font-size: 1.3rem;
-    letter-spacing: 0.5px;
-    font-family: 'Fredoka', sans-serif;
-}
-
-.partnership-symbol {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    border-radius: 50%;
-    color: white;
-    box-shadow: 0 4px 16px rgba(192, 72, 58, 0.3);
-    transition: all 0.3s ease;
-}
-
-.partnership-symbol:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
-}
-
-.partnership-symbol svg {
-    width: 24px;
-    height: 24px;
-}
-
 .partnership-text {
-    max-width: 800px;
+    max-width: 700px;
     margin: 0 auto;
-    padding: 2rem;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-    border: 1px solid var(--border-color);
 }
 
 .partnership-text h2 {
@@ -245,6 +160,59 @@ Future challenge imports will go here:
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+.partnership-logos-compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.logo-item-compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.partner-logo-compact {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: white;
+    border: 3px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.partner-logo-compact:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.partnership-symbol-compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.partnership-symbol-compact:hover {
+    transform: scale(1.1);
+    background: var(--primary-dark);
+}
+
+.partnership-symbol-compact svg {
+    width: 16px;
+    height: 16px;
 }
 
 .partnership-text p {
@@ -945,19 +913,23 @@ Future challenge imports will go here:
         grid-column: 1;
     }
     
-    .partnership-logos {
-        flex-direction: column;
-        gap: 2rem;
-        padding: 1.5rem;
+    .partnership-logos-compact {
+        gap: 1rem;
     }
     
-    .logo-item {
-        min-width: 120px;
-        padding: 1rem;
+    .partner-logo-compact {
+        width: 45px;
+        height: 45px;
     }
     
-    .partnership-text {
-        padding: 1.5rem;
+    .partnership-symbol-compact {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .partnership-symbol-compact svg {
+        width: 14px;
+        height: 14px;
     }
     
     .partnership-text h2 {
@@ -1022,38 +994,23 @@ Future challenge imports will go here:
         align-items: center;
     }
     
-    .partnership-logos {
-        gap: 1.5rem;
-        padding: 1rem;
+    .partnership-logos-compact {
+        gap: 0.8rem;
     }
     
-    .logo-item {
-        min-width: 100px;
-        padding: 0.8rem;
-    }
-    
-    .partner-logo {
-        width: 60px;
-        height: 60px;
-        padding: 8px;
-    }
-    
-    .logo-item span {
-        font-size: 1.1rem;
-    }
-    
-    .partnership-symbol {
+    .partner-logo-compact {
         width: 40px;
         height: 40px;
     }
     
-    .partnership-symbol svg {
-        width: 20px;
-        height: 20px;
+    .partnership-symbol-compact {
+        width: 22px;
+        height: 22px;
     }
     
-    .partnership-text {
-        padding: 1rem;
+    .partnership-symbol-compact svg {
+        width: 12px;
+        height: 12px;
     }
     
     .partnership-text h2 {
