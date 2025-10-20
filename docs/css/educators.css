@@ -92,6 +92,18 @@
     box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
 }
 
+.header-actions .btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+}
+
+.header-actions .btn-secondary:hover {
+    background: var(--surface-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
 /* Container */
 .container {
     max-width: 1200px;
