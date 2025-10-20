@@ -193,25 +193,18 @@ Future challenge imports will go here:
 /* Robin logo specific styling */
 .logo-simple:first-child .partner-logo-simple {
     object-fit: cover;
-    object-position: center;
     padding: 0;
     border-radius: 12px;
-    width: 100%;
-    height: 100%;
-    background: white;
-    border: 2px solid var(--border-color);
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 /* GLSI logo specific styling */
 .logo-simple:last-child .partner-logo-simple {
-    object-fit: cover;
-    object-position: center;
-    padding: 0;
+    object-fit: contain;
+    padding: 8px;
     border-radius: 12px;
-    width: 100%;
-    height: 100%;
-    background: white;
-    border: 2px solid var(--border-color);
 }
 
 .partner-logo-simple:hover {
@@ -234,29 +227,25 @@ Future challenge imports will go here:
     flex-shrink: 0;
 }
 
-.connector-symbol {
+.connector-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Fredoka', sans-serif;
+    padding: 0.5rem 0.8rem;
+    background: rgba(192, 72, 58, 0.1);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    border-radius: 50%;
-    color: white;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 16px rgba(192, 72, 58, 0.3);
-    border: 3px solid white;
+    border: 2px solid rgba(192, 72, 58, 0.2);
 }
 
-.connector-symbol:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 24px rgba(192, 72, 58, 0.4);
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
-}
-
-.connector-symbol svg {
-    width: 20px;
-    height: 20px;
+.connector-text:hover {
+    background: rgba(192, 72, 58, 0.15);
+    transform: scale(1.05);
+    border-color: rgba(192, 72, 58, 0.3);
 }
 
 .partnership-text p {
@@ -970,27 +959,14 @@ Future challenge imports will go here:
     /* Robin logo specific styling for tablet */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        width: 100%;
-        height: 100%;
-        border: 2px solid var(--border-color);
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
     
     /* GLSI logo specific styling for tablet */
     .logo-simple:last-child .partner-logo-simple {
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        border: 2px solid var(--border-color);
-    }
-    
-    .connector-symbol {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .connector-symbol svg {
-        width: 18px;
-        height: 18px;
+        padding: 6px;
     }
     
     .logo-name {
@@ -1078,27 +1054,14 @@ Future challenge imports will go here:
     /* Robin logo specific styling for mobile */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        width: 100%;
-        height: 100%;
-        border: 2px solid var(--border-color);
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
     
     /* GLSI logo specific styling for mobile */
     .logo-simple:last-child .partner-logo-simple {
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        border: 2px solid var(--border-color);
-    }
-    
-    .connector-symbol {
-        width: 35px;
-        height: 35px;
-    }
-    
-    .connector-symbol svg {
-        width: 16px;
-        height: 16px;
+        padding: 5px;
     }
     
     .logo-name {
