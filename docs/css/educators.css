@@ -162,59 +162,95 @@ Future challenge imports will go here:
     background-clip: text;
 }
 
-.partnership-logos-compact {
+.partnership-logos-alternative {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
+    margin-bottom: 2rem;
 }
 
-.logo-item-compact {
+.logo-container {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 2rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 1.5rem 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-.partner-logo-compact {
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-    background: transparent;
-    border: 2px solid var(--border-color);
+.logo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: white;
+    border: 2px solid transparent;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 100px;
 }
 
-.partner-logo-compact:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.logo-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 25px rgba(192, 72, 58, 0.15);
 }
 
-.partnership-symbol-compact {
+.partner-logo-alt {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: white;
+    padding: 8px;
+    transition: all 0.3s ease;
+}
+
+.logo-card:hover .partner-logo-alt {
+    transform: scale(1.05);
+}
+
+.logo-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.collaboration-bridge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.bridge-line {
+    width: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+    border-radius: 2px;
+}
+
+.bridge-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
+    width: 32px;
+    height: 32px;
     background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
     border-radius: 50%;
     color: white;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
+    box-shadow: 0 2px 8px rgba(192, 72, 58, 0.3);
 }
 
-.partnership-symbol-compact:hover {
+.bridge-icon:hover {
     transform: scale(1.1);
-    background: var(--primary-dark);
-}
-
-.partnership-symbol-compact svg {
-    width: 24px;
-    height: 24px;
+    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.4);
 }
 
 .partnership-text p {
@@ -915,23 +951,31 @@ Future challenge imports will go here:
         grid-column: 1;
     }
     
-    .partnership-logos-compact {
-        gap: 1.2rem;
+    .logo-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem;
     }
     
-    .partner-logo-compact {
-        width: 60px;
-        height: 60px;
+    .collaboration-bridge {
+        flex-direction: column;
+        gap: 0.5rem;
     }
     
-    .partnership-symbol-compact {
-        width: 35px;
-        height: 35px;
+    .bridge-line {
+        width: 2px;
+        height: 20px;
+        background: linear-gradient(180deg, var(--primary-color), var(--primary-dark));
     }
     
-    .partnership-symbol-compact svg {
-        width: 18px;
-        height: 18px;
+    .logo-card {
+        min-width: 90px;
+        padding: 0.8rem;
+    }
+    
+    .partner-logo-alt {
+        width: 50px;
+        height: 50px;
     }
     
     .partnership-text h2 {
@@ -996,23 +1040,32 @@ Future challenge imports will go here:
         align-items: center;
     }
     
-    .partnership-logos-compact {
+    .logo-container {
         gap: 1rem;
+        padding: 1rem;
     }
     
-    .partner-logo-compact {
-        width: 55px;
-        height: 55px;
+    .logo-card {
+        min-width: 80px;
+        padding: 0.6rem;
     }
     
-    .partnership-symbol-compact {
-        width: 30px;
-        height: 30px;
+    .partner-logo-alt {
+        width: 45px;
+        height: 45px;
     }
     
-    .partnership-symbol-compact svg {
-        width: 16px;
-        height: 16px;
+    .logo-label {
+        font-size: 0.8rem;
+    }
+    
+    .bridge-icon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .bridge-line {
+        height: 15px;
     }
     
     .partnership-text h2 {
