@@ -9,7 +9,7 @@
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 
-/* Page Header */
+/* Page Header - Matching Impact Page */
 .page-header {
     max-width: 1200px;
     margin: 4rem auto 2rem;
@@ -25,7 +25,7 @@
     color: var(--text-color);
 }
 
-.page-header .highlight {
+.page-header h1 .highlight {
     color: var(--primary-color);
 }
 
@@ -62,8 +62,10 @@
 /* Page Header Actions */
 .header-actions {
     display: flex;
+    gap: 1rem;
     justify-content: center;
     margin-top: 2rem;
+    flex-wrap: wrap;
 }
 
 .header-actions .btn {
