@@ -230,7 +230,7 @@ Future challenge imports will go here:
 }
 
 .connector-text {
-    font-size: 2rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: var(--primary-color);
     font-family: 'Fredoka', sans-serif;
@@ -238,8 +238,8 @@ Future challenge imports will go here:
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     background: rgba(192, 72, 58, 0.1);
     border-radius: 50%;
     border: 2px solid rgba(192, 72, 58, 0.2);
@@ -985,9 +985,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 35px;
-        height: 35px;
-        font-size: 1.5rem;
+        width: 45px;
+        height: 45px;
+        font-size: 2rem;
     }
     
     .partnership-text h2 {
@@ -1088,9 +1088,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 30px;
-        height: 30px;
-        font-size: 1.2rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1.8rem;
     }
     
     .partnership-text h2 {
