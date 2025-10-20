@@ -148,6 +148,73 @@ const quizData = {
                 ],
                 correct: 1,
                 explanation: "American Robins are known for their territorial behavior, especially during nesting season."
+            },
+            {
+                id: 6,
+                type: "multiple-choice",
+                question: "What is the primary food source for most songbirds during winter?",
+                options: [
+                    "Insects",
+                    "Seeds and berries",
+                    "Nectar",
+                    "Small mammals"
+                ],
+                correct: 1,
+                explanation: "During winter, most songbirds rely on seeds and berries since insects are scarce."
+            },
+            {
+                id: 7,
+                type: "image-identification",
+                question: "Identify this bird from the image:",
+                image: "assets/img/bird-images/sparrow.png",
+                options: [
+                    "House Sparrow",
+                    "American Robin",
+                    "Blue Jay",
+                    "Northern Cardinal"
+                ],
+                correct: 0,
+                explanation: "This is a House Sparrow, identifiable by its brown and gray coloration with distinctive markings."
+            },
+            {
+                id: 8,
+                type: "multiple-choice",
+                question: "Which of the following is NOT a characteristic of migratory birds?",
+                options: [
+                    "Seasonal movement between habitats",
+                    "Ability to navigate using stars",
+                    "Permanent residence in one location",
+                    "Energy storage before migration"
+                ],
+                correct: 2,
+                explanation: "Migratory birds do not have permanent residence in one location - they move seasonally between breeding and wintering grounds."
+            },
+            {
+                id: 9,
+                type: "audio-identification",
+                question: "Listen to this bird call and identify the species:",
+                audio: "assets/sounds/bird-sounds/cardinal-bird-call.mp3",
+                options: [
+                    "Northern Cardinal",
+                    "Blue Jay",
+                    "American Robin",
+                    "House Sparrow"
+                ],
+                correct: 0,
+                explanation: "This is the distinctive call of a Northern Cardinal, known for its clear, whistling song."
+            },
+            {
+                id: 10,
+                type: "multiple-choice",
+                question: "What is the main purpose of a bird's beak shape?",
+                options: [
+                    "Only for defense",
+                    "To match food type and feeding method",
+                    "Only for attracting mates",
+                    "To regulate body temperature"
+                ],
+                correct: 1,
+                explanation: "A bird's beak shape is primarily adapted to its food type and feeding method - different shapes for different diets."
             }
         ]
     },
@@ -219,6 +286,136 @@ const quizData = {
                 ],
                 correct: 2,
                 explanation: "The American Robin is classified as 'Least Concern' due to its large population and wide range."
+            },
+            {
+                id: 6,
+                type: "multiple-choice",
+                question: "What is the primary cause of bird population decline in North America?",
+                options: [
+                    "Hunting",
+                    "Habitat loss and degradation",
+                    "Climate change",
+                    "Invasive species"
+                ],
+                correct: 1,
+                explanation: "Habitat loss and degradation is the primary cause of bird population decline, affecting nesting, feeding, and migration."
+            },
+            {
+                id: 7,
+                type: "multiple-choice",
+                question: "Which bird adaptation allows for efficient flight at high altitudes?",
+                options: [
+                    "Larger wingspan",
+                    "Hollow bones with air sacs",
+                    "Thicker feathers",
+                    "Stronger leg muscles"
+                ],
+                correct: 1,
+                explanation: "Hollow bones with air sacs reduce weight and provide oxygen storage for efficient high-altitude flight."
+            },
+            {
+                id: 8,
+                type: "multiple-choice",
+                question: "What is the purpose of a bird's gizzard?",
+                options: [
+                    "Sound production",
+                    "Food storage",
+                    "Mechanical digestion",
+                    "Water absorption"
+                ],
+                correct: 2,
+                explanation: "The gizzard is a muscular organ that grinds food mechanically, especially important for birds that eat seeds."
+            },
+            {
+                id: 9,
+                type: "multiple-choice",
+                question: "Which factor most influences bird migration routes?",
+                options: [
+                    "Temperature alone",
+                    "Food availability and weather patterns",
+                    "Day length only",
+                    "Human population density"
+                ],
+                correct: 1,
+                explanation: "Migration routes are primarily influenced by food availability and weather patterns, creating optimal stopover sites."
+            },
+            {
+                id: 10,
+                type: "multiple-choice",
+                question: "What is the primary function of a bird's preen gland?",
+                options: [
+                    "Temperature regulation",
+                    "Oil production for feather maintenance",
+                    "Waterproofing",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "The preen gland produces oil that birds use to maintain, waterproof, and regulate temperature through their feathers."
+            },
+            {
+                id: 11,
+                type: "multiple-choice",
+                question: "Which bird behavior is most indicative of territorial defense?",
+                options: [
+                    "Singing at dawn",
+                    "Aggressive displays and chases",
+                    "Nest building",
+                    "Feeding in groups"
+                ],
+                correct: 1,
+                explanation: "Aggressive displays and chases are the most direct indicators of territorial defense behavior."
+            },
+            {
+                id: 12,
+                type: "multiple-choice",
+                question: "What is the primary advantage of altricial chicks?",
+                options: [
+                    "Early independence",
+                    "Parental care and protection",
+                    "Large size at hatching",
+                    "Ability to fly immediately"
+                ],
+                correct: 1,
+                explanation: "Altricial chicks receive extensive parental care and protection, allowing for more complex development."
+            },
+            {
+                id: 13,
+                type: "multiple-choice",
+                question: "Which conservation strategy is most effective for migratory birds?",
+                options: [
+                    "Single habitat protection",
+                    "International cooperation across flyways",
+                    "Captive breeding programs",
+                    "Local population management"
+                ],
+                correct: 1,
+                explanation: "International cooperation across flyways is essential for migratory bird conservation since they use multiple countries."
+            },
+            {
+                id: 14,
+                type: "multiple-choice",
+                question: "What is the primary function of a bird's crop?",
+                options: [
+                    "Food storage and softening",
+                    "Water absorption",
+                    "Mechanical digestion",
+                    "Waste elimination"
+                ],
+                correct: 0,
+                explanation: "The crop is a storage organ that holds and softens food before it enters the stomach for digestion."
+            },
+            {
+                id: 15,
+                type: "multiple-choice",
+                question: "Which factor is most critical for successful bird conservation?",
+                options: [
+                    "Individual species focus",
+                    "Ecosystem-based approach",
+                    "Captive breeding",
+                    "Habitat fragmentation"
+                ],
+                correct: 1,
+                explanation: "An ecosystem-based approach is most critical, as it addresses the interconnected needs of birds and their environments."
             }
         ]
     }
