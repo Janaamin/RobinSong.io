@@ -238,17 +238,19 @@ Future challenge imports will go here:
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    width: 50px;
-    height: 50px;
-    background: rgba(192, 72, 58, 0.1);
+    width: 60px;
+    height: 60px;
+    background: transparent;
     border-radius: 50%;
-    border: 2px solid rgba(192, 72, 58, 0.2);
+    border: 3px solid var(--primary-color);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .connector-text:hover {
-    background: rgba(192, 72, 58, 0.15);
     transform: scale(1.05);
-    border-color: rgba(192, 72, 58, 0.3);
+    border-color: var(--primary-dark);
+    color: var(--primary-dark);
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 }
 
 .partnership-text p {
@@ -985,9 +987,10 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 45px;
-        height: 45px;
+        width: 50px;
+        height: 50px;
         font-size: 2rem;
+        border: 2px solid var(--primary-color);
     }
     
     .partnership-text h2 {
@@ -1091,6 +1094,7 @@ Future challenge imports will go here:
         width: 40px;
         height: 40px;
         font-size: 1.8rem;
+        border: 2px solid var(--primary-color);
     }
     
     .partnership-text h2 {
