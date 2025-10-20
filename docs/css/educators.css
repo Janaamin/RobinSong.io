@@ -240,10 +240,11 @@ Future challenge imports will go here:
     transition: all 0.3s ease;
     background: transparent;
     border: none;
+    transform: translateY(-8px);
 }
 
 .connector-text:hover {
-    transform: scale(1.1);
+    transform: translateY(-8px) scale(1.1);
     color: var(--primary-dark);
 }
 
@@ -984,6 +985,7 @@ Future challenge imports will go here:
         font-size: 2rem;
         background: transparent;
         border: none;
+        transform: translateY(-6px);
     }
     
     .partnership-text h2 {
@@ -1087,6 +1089,7 @@ Future challenge imports will go here:
         font-size: 1.8rem;
         background: transparent;
         border: none;
+        transform: translateY(-5px);
     }
     
     .partnership-text h2 {
