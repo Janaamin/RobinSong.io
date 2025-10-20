@@ -162,95 +162,72 @@ Future challenge imports will go here:
     background-clip: text;
 }
 
-.partnership-logos-alternative {
+.partnership-logos-simple {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 2rem;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
     gap: 2rem;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    padding: 1.5rem 2rem;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
 }
 
-.logo-card {
+.logo-simple {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.8rem;
-    padding: 1rem;
-    border-radius: 16px;
-    background: white;
-    border: 2px solid transparent;
-    transition: all 0.3s ease;
-    min-width: 100px;
+    gap: 0.5rem;
 }
 
-.logo-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--primary-color);
-    box-shadow: 0 8px 25px rgba(192, 72, 58, 0.15);
-}
-
-.partner-logo-alt {
-    width: 60px;
-    height: 60px;
+.partner-logo-simple {
+    width: 40px;
+    height: 40px;
     object-fit: contain;
-    border-radius: 12px;
     background: white;
-    padding: 8px;
-    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
 }
 
-.logo-card:hover .partner-logo-alt {
-    transform: scale(1.05);
+.partner-logo-simple:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.logo-label {
+.logo-name {
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--text-color);
     font-family: 'Fredoka', sans-serif;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
 }
 
-.collaboration-bridge {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-.bridge-line {
-    width: 20px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
-    border-radius: 2px;
-}
-
-.bridge-icon {
+.collaboration-connector {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-    border-radius: 50%;
-    color: white;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(192, 72, 58, 0.3);
+    flex-shrink: 0;
 }
 
-.bridge-icon:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.4);
+.connector-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Fredoka', sans-serif;
+    padding: 0.3rem 0.5rem;
+    background: rgba(192, 72, 58, 0.1);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.connector-text:hover {
+    background: rgba(192, 72, 58, 0.15);
+    transform: scale(1.05);
 }
 
 .partnership-text p {
@@ -951,31 +928,24 @@ Future challenge imports will go here:
         grid-column: 1;
     }
     
-    .logo-container {
-        flex-direction: column;
+    .partnership-logos-simple {
         gap: 1.5rem;
-        padding: 1.5rem;
     }
     
-    .collaboration-bridge {
-        flex-direction: column;
-        gap: 0.5rem;
+    .partner-logo-simple {
+        width: 35px;
+        height: 35px;
+        padding: 4px;
     }
     
-    .bridge-line {
-        width: 2px;
-        height: 20px;
-        background: linear-gradient(180deg, var(--primary-color), var(--primary-dark));
+    .logo-name {
+        font-size: 0.8rem;
     }
     
-    .logo-card {
-        min-width: 90px;
-        padding: 0.8rem;
-    }
-    
-    .partner-logo-alt {
-        width: 50px;
-        height: 50px;
+    .connector-text {
+        width: 25px;
+        height: 25px;
+        font-size: 1rem;
     }
     
     .partnership-text h2 {
@@ -1040,32 +1010,24 @@ Future challenge imports will go here:
         align-items: center;
     }
     
-    .logo-container {
+    .partnership-logos-simple {
         gap: 1rem;
-        padding: 1rem;
     }
     
-    .logo-card {
-        min-width: 80px;
-        padding: 0.6rem;
+    .partner-logo-simple {
+        width: 30px;
+        height: 30px;
+        padding: 3px;
     }
     
-    .partner-logo-alt {
-        width: 45px;
-        height: 45px;
+    .logo-name {
+        font-size: 0.75rem;
     }
     
-    .logo-label {
-        font-size: 0.8rem;
-    }
-    
-    .bridge-icon {
-        width: 28px;
-        height: 28px;
-    }
-    
-    .bridge-line {
-        height: 15px;
+    .connector-text {
+        width: 22px;
+        height: 22px;
+        font-size: 0.9rem;
     }
     
     .partnership-text h2 {
