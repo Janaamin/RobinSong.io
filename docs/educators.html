@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css?v=1760522000">
-    <link rel="stylesheet" href="css/educators.css?v=1760526000">
+    <link rel="stylesheet" href="css/educators.css?v=1760527000">
     <link rel="stylesheet" href="css/assessment-tools.css?v=1760522000">
     <link rel="stylesheet" href="css/birdsong-detective.css?v=1760490534">
     <link rel="stylesheet" href="css/birdsong-detective-v2.css?v=1760490534">
@@ -317,6 +317,144 @@
             </div>
         </section>
 
+
+
+        <!-- Assessment Tools Section -->
+        <section class="assessment-tools-section">
+            <div class="container">
+                <h2 class="section-title">Assessment Tools & Resources</h2>
+                <p class="section-description">Professional evaluation tools and reflection journals to measure student learning and enhance bird identification education.</p>
+                
+                <div class="assessment-tools-grid">
+                    <!-- Knowledge Quizzes -->
+                    <div class="assessment-category">
+                        <div class="category-header">
+                            <div class="category-icon">📊</div>
+                            <h3>Knowledge Quizzes</h3>
+                        </div>
+                        <p>Interactive online quizzes with multiple question types to test bird identification skills and scientific knowledge.</p>
+                        
+                        <div class="quiz-levels">
+                            <div class="quiz-level-card" onclick="startQuiz('beginner')">
+                                <div class="quiz-level-header">
+                                    <span class="level-badge beginner">Beginner</span>
+                                    <span class="level-grade">Grades 4-6</span>
+                                </div>
+                                <h4>Basic Bird Identification</h4>
+                                <p>5 questions • 10 minutes</p>
+                                <button class="quiz-start-btn">Start Quiz</button>
+                            </div>
+                            
+                            <div class="quiz-level-card" onclick="startQuiz('intermediate')">
+                                <div class="quiz-level-header">
+                                    <span class="level-badge intermediate">Intermediate</span>
+                                    <span class="level-grade">Grades 7-9</span>
+                                </div>
+                                <h4>Advanced Bird Identification</h4>
+                                <p>10 questions • 20 minutes</p>
+                                <button class="quiz-start-btn">Start Quiz</button>
+                            </div>
+                            
+                            <div class="quiz-level-card" onclick="startQuiz('advanced')">
+                                <div class="quiz-level-header">
+                                    <span class="level-badge advanced">Advanced</span>
+                                    <span class="level-grade">Grades 10-12</span>
+                                </div>
+                                <h4>Expert Ornithology</h4>
+                                <p>15 questions • 30 minutes</p>
+                                <button class="quiz-start-btn">Start Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reflection Journals -->
+                    <div class="assessment-category">
+                        <div class="category-header">
+                            <div class="category-icon">📝</div>
+                            <h3>Reflection Journals</h3>
+                        </div>
+                        <p>Guided journaling prompts to help students reflect on their learning experiences and observations.</p>
+                        
+                        <div class="journal-types">
+                            <div class="journal-type-card" onclick="startJournal('field-observations')">
+                                <div class="journal-icon">🌿</div>
+                                <h4>Field Observation Journal</h4>
+                                <p>Structured prompts for outdoor bird identification experiences</p>
+                                <div class="journal-tags">
+                                    <span class="tag">Observation Skills</span>
+                                    <span class="tag">Data Recording</span>
+                                    <span class="tag">Scientific Method</span>
+                                </div>
+                                <button class="journal-start-btn">Start Journal</button>
+                            </div>
+                            
+                            <div class="journal-type-card" onclick="startJournal('learning-reflection')">
+                                <div class="journal-icon">📚</div>
+                                <h4>Learning Reflection Journal</h4>
+                                <p>Help students reflect on their learning journey and goals</p>
+                                <div class="journal-tags">
+                                    <span class="tag">Self-Assessment</span>
+                                    <span class="tag">Goal Setting</span>
+                                    <span class="tag">Progress Tracking</span>
+                                </div>
+                                <button class="journal-start-btn">Start Journal</button>
+                            </div>
+                            
+                            <div class="journal-type-card" onclick="startJournal('conservation-awareness')">
+                                <div class="journal-icon">🌍</div>
+                                <h4>Conservation Awareness Journal</h4>
+                                <p>Explore environmental stewardship and conservation concepts</p>
+                                <div class="journal-tags">
+                                    <span class="tag">Environmental Awareness</span>
+                                    <span class="tag">Action Planning</span>
+                                    <span class="tag">Community Impact</span>
+                                </div>
+                                <button class="journal-start-btn">Start Journal</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF Resources -->
+                    <div class="assessment-category">
+                        <div class="category-header">
+                            <div class="category-icon">📄</div>
+                            <h3>PDF Resources</h3>
+                        </div>
+                        <p>Professional PDF versions of all assessments for offline use, formal evaluation, and classroom integration.</p>
+                        
+                        <div class="pdf-resources">
+                            <div class="pdf-resource-group">
+                                <h4>Quiz Answer Sheets</h4>
+                                <div class="pdf-links">
+                                    <a href="#" onclick="downloadPDF('beginner-quiz')" class="pdf-link">Beginner Quiz</a>
+                                    <a href="#" onclick="downloadPDF('intermediate-quiz')" class="pdf-link">Intermediate Quiz</a>
+                                    <a href="#" onclick="downloadPDF('advanced-quiz')" class="pdf-link">Advanced Quiz</a>
+                                </div>
+                            </div>
+                            
+                            <div class="pdf-resource-group">
+                                <h4>Journal Templates</h4>
+                                <div class="pdf-links">
+                                    <a href="#" onclick="downloadPDF('field-journal')" class="pdf-link">Field Journal</a>
+                                    <a href="#" onclick="downloadPDF('learning-journal')" class="pdf-link">Learning Journal</a>
+                                    <a href="#" onclick="downloadPDF('conservation-journal')" class="pdf-link">Conservation Journal</a>
+                                </div>
+                            </div>
+                            
+                            <div class="pdf-resource-group">
+                                <h4>Assessment Rubrics</h4>
+                                <div class="pdf-links">
+                                    <a href="#" onclick="downloadPDF('quiz-rubric')" class="pdf-link">Quiz Rubric</a>
+                                    <a href="#" onclick="downloadPDF('journal-rubric')" class="pdf-link">Journal Rubric</a>
+                                    <a href="#" onclick="downloadPDF('participation-rubric')" class="pdf-link">Participation Rubric</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Classroom Resources Section -->
         <section class="resources-section">
             <div class="container">
@@ -580,143 +718,6 @@
                                     </svg>
                                     Assessment Rubric
                                 </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Assessment Tools Section -->
-        <section class="assessment-tools-section">
-            <div class="container">
-                <h2 class="section-title">Assessment Tools & Resources</h2>
-                <p class="section-description">Professional evaluation tools and reflection journals to measure student learning and enhance bird identification education.</p>
-                
-                <div class="assessment-tools-grid">
-                    <!-- Knowledge Quizzes -->
-                    <div class="assessment-category">
-                        <div class="category-header">
-                            <div class="category-icon">📊</div>
-                            <h3>Knowledge Quizzes</h3>
-                        </div>
-                        <p>Interactive online quizzes with multiple question types to test bird identification skills and scientific knowledge.</p>
-                        
-                        <div class="quiz-levels">
-                            <div class="quiz-level-card" onclick="startQuiz('beginner')">
-                                <div class="quiz-level-header">
-                                    <span class="level-badge beginner">Beginner</span>
-                                    <span class="level-grade">Grades 4-6</span>
-                                </div>
-                                <h4>Basic Bird Identification</h4>
-                                <p>5 questions • 10 minutes</p>
-                                <button class="quiz-start-btn">Start Quiz</button>
-                            </div>
-                            
-                            <div class="quiz-level-card" onclick="startQuiz('intermediate')">
-                                <div class="quiz-level-header">
-                                    <span class="level-badge intermediate">Intermediate</span>
-                                    <span class="level-grade">Grades 7-9</span>
-                                </div>
-                                <h4>Advanced Bird Identification</h4>
-                                <p>10 questions • 20 minutes</p>
-                                <button class="quiz-start-btn">Start Quiz</button>
-                            </div>
-                            
-                            <div class="quiz-level-card" onclick="startQuiz('advanced')">
-                                <div class="quiz-level-header">
-                                    <span class="level-badge advanced">Advanced</span>
-                                    <span class="level-grade">Grades 10-12</span>
-                                </div>
-                                <h4>Expert Ornithology</h4>
-                                <p>15 questions • 30 minutes</p>
-                                <button class="quiz-start-btn">Start Quiz</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Reflection Journals -->
-                    <div class="assessment-category">
-                        <div class="category-header">
-                            <div class="category-icon">📝</div>
-                            <h3>Reflection Journals</h3>
-                        </div>
-                        <p>Guided journaling prompts to help students reflect on their learning experiences and observations.</p>
-                        
-                        <div class="journal-types">
-                            <div class="journal-type-card" onclick="startJournal('field-observations')">
-                                <div class="journal-icon">🌿</div>
-                                <h4>Field Observation Journal</h4>
-                                <p>Structured prompts for outdoor bird identification experiences</p>
-                                <div class="journal-tags">
-                                    <span class="tag">Observation Skills</span>
-                                    <span class="tag">Data Recording</span>
-                                    <span class="tag">Scientific Method</span>
-                                </div>
-                                <button class="journal-start-btn">Start Journal</button>
-                            </div>
-                            
-                            <div class="journal-type-card" onclick="startJournal('learning-reflection')">
-                                <div class="journal-icon">📚</div>
-                                <h4>Learning Reflection Journal</h4>
-                                <p>Help students reflect on their learning journey and goals</p>
-                                <div class="journal-tags">
-                                    <span class="tag">Self-Assessment</span>
-                                    <span class="tag">Goal Setting</span>
-                                    <span class="tag">Progress Tracking</span>
-                                </div>
-                                <button class="journal-start-btn">Start Journal</button>
-                            </div>
-                            
-                            <div class="journal-type-card" onclick="startJournal('conservation-awareness')">
-                                <div class="journal-icon">🌍</div>
-                                <h4>Conservation Awareness Journal</h4>
-                                <p>Explore environmental stewardship and conservation concepts</p>
-                                <div class="journal-tags">
-                                    <span class="tag">Environmental Awareness</span>
-                                    <span class="tag">Action Planning</span>
-                                    <span class="tag">Community Impact</span>
-                                </div>
-                                <button class="journal-start-btn">Start Journal</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PDF Resources -->
-                    <div class="assessment-category">
-                        <div class="category-header">
-                            <div class="category-icon">📄</div>
-                            <h3>PDF Resources</h3>
-                        </div>
-                        <p>Professional PDF versions of all assessments for offline use, formal evaluation, and classroom integration.</p>
-                        
-                        <div class="pdf-resources">
-                            <div class="pdf-resource-group">
-                                <h4>Quiz Answer Sheets</h4>
-                                <div class="pdf-links">
-                                    <a href="#" onclick="downloadPDF('beginner-quiz')" class="pdf-link">Beginner Quiz</a>
-                                    <a href="#" onclick="downloadPDF('intermediate-quiz')" class="pdf-link">Intermediate Quiz</a>
-                                    <a href="#" onclick="downloadPDF('advanced-quiz')" class="pdf-link">Advanced Quiz</a>
-                                </div>
-                            </div>
-                            
-                            <div class="pdf-resource-group">
-                                <h4>Journal Templates</h4>
-                                <div class="pdf-links">
-                                    <a href="#" onclick="downloadPDF('field-journal')" class="pdf-link">Field Journal</a>
-                                    <a href="#" onclick="downloadPDF('learning-journal')" class="pdf-link">Learning Journal</a>
-                                    <a href="#" onclick="downloadPDF('conservation-journal')" class="pdf-link">Conservation Journal</a>
-                                </div>
-                            </div>
-                            
-                            <div class="pdf-resource-group">
-                                <h4>Assessment Rubrics</h4>
-                                <div class="pdf-links">
-                                    <a href="#" onclick="downloadPDF('quiz-rubric')" class="pdf-link">Quiz Rubric</a>
-                                    <a href="#" onclick="downloadPDF('journal-rubric')" class="pdf-link">Journal Rubric</a>
-                                    <a href="#" onclick="downloadPDF('participation-rubric')" class="pdf-link">Participation Rubric</a>
-                                </div>
                             </div>
                         </div>
                     </div>
