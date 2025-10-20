@@ -166,7 +166,7 @@ Future challenge imports will go here:
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 2rem;
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
 }
@@ -178,41 +178,66 @@ Future challenge imports will go here:
 }
 
 .partner-logo-compact {
-    width: 50px;
-    height: 50px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     object-fit: cover;
-    background: white;
-    border: 3px solid var(--border-color);
+    border: 4px solid var(--primary-color);
     transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .partner-logo-compact:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary-dark);
 }
 
 .partnership-symbol-compact {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    background: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
     border-radius: 50%;
     color: white;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
+    position: relative;
 }
 
 .partnership-symbol-compact:hover {
-    transform: scale(1.1);
-    background: var(--primary-dark);
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(192, 72, 58, 0.4);
+}
+
+.partnership-symbol-compact::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 2px;
+    background: white;
+    border-radius: 1px;
+}
+
+.partnership-symbol-compact::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 20px;
+    height: 2px;
+    background: white;
+    border-radius: 1px;
 }
 
 .partnership-symbol-compact svg {
-    width: 16px;
-    height: 16px;
+    display: none;
 }
 
 .partnership-text p {
@@ -914,22 +939,22 @@ Future challenge imports will go here:
     }
     
     .partnership-logos-compact {
-        gap: 1rem;
+        gap: 1.5rem;
     }
     
     .partner-logo-compact {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .partnership-symbol-compact {
         width: 45px;
         height: 45px;
     }
     
-    .partnership-symbol-compact {
-        width: 25px;
-        height: 25px;
-    }
-    
-    .partnership-symbol-compact svg {
-        width: 14px;
-        height: 14px;
+    .partnership-symbol-compact::before,
+    .partnership-symbol-compact::after {
+        width: 18px;
     }
     
     .partnership-text h2 {
@@ -995,22 +1020,22 @@ Future challenge imports will go here:
     }
     
     .partnership-logos-compact {
-        gap: 0.8rem;
+        gap: 1rem;
     }
     
     .partner-logo-compact {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .partnership-symbol-compact {
         width: 40px;
         height: 40px;
     }
     
-    .partnership-symbol-compact {
-        width: 22px;
-        height: 22px;
-    }
-    
-    .partnership-symbol-compact svg {
-        width: 12px;
-        height: 12px;
+    .partnership-symbol-compact::before,
+    .partnership-symbol-compact::after {
+        width: 16px;
     }
     
     .partnership-text h2 {
