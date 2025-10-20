@@ -196,8 +196,10 @@ Future challenge imports will go here:
     object-position: center;
     padding: 0;
     border-radius: 12px;
-    background: linear-gradient(135deg, #f8f9fa, #ffffff);
-    border: 2px solid var(--primary-color);
+    width: 100%;
+    height: 100%;
+    background: white;
+    border: 2px solid var(--border-color);
 }
 
 /* GLSI logo specific styling */
@@ -237,19 +239,19 @@ Future challenge imports will go here:
     border-radius: 50%;
     color: white;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(192, 72, 58, 0.3);
+    border: 3px solid white;
 }
 
 .connector-symbol:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
+    box-shadow: 0 6px 24px rgba(192, 72, 58, 0.4);
     background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
 }
 
 .connector-symbol svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
 .partnership-text p {
@@ -963,12 +965,9 @@ Future challenge imports will go here:
     /* Robin logo specific styling for tablet */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        border: 2px solid var(--primary-color);
-    }
-    
-    /* GLSI logo specific styling for tablet */
-    .logo-simple:last-child .partner-logo-simple {
-        padding: 6px;
+        width: 100%;
+        height: 100%;
+        border: 2px solid var(--border-color);
     }
     
     .connector-symbol {
@@ -977,8 +976,13 @@ Future challenge imports will go here:
     }
     
     .connector-symbol svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* GLSI logo specific styling for tablet */
+    .logo-simple:last-child .partner-logo-simple {
+        padding: 6px;
     }
     
     .logo-name {
@@ -1066,12 +1070,9 @@ Future challenge imports will go here:
     /* Robin logo specific styling for mobile */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        border: 2px solid var(--primary-color);
-    }
-    
-    /* GLSI logo specific styling for mobile */
-    .logo-simple:last-child .partner-logo-simple {
-        padding: 5px;
+        width: 100%;
+        height: 100%;
+        border: 2px solid var(--border-color);
     }
     
     .connector-symbol {
@@ -1080,8 +1081,13 @@ Future challenge imports will go here:
     }
     
     .connector-symbol svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
+    }
+    
+    /* GLSI logo specific styling for mobile */
+    .logo-simple:last-child .partner-logo-simple {
+        padding: 5px;
     }
     
     .logo-name {
