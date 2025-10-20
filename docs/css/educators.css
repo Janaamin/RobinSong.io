@@ -9,12 +9,13 @@
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 
-/* Page Header */
+/* Page Header - Matching Impact Page Exactly */
 .page-header {
+    max-width: 1200px;
+    margin: 4rem auto 2rem;
+    padding: 0 2rem;
     text-align: center;
-    padding: 4rem 2rem 3rem;
-    background: var(--background-color);
-    border-bottom: 1px solid var(--border-color);
+    position: relative;
 }
 
 .page-header h1 {
@@ -40,14 +41,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
+    gap: 2rem;
+    margin-bottom: 2rem;
 }
 
 .decoration-line {
-    width: 60px;
+    width: 100px;
     height: 2px;
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    border-radius: 50%;
+    border-radius: 1px;
 }
 
 .decoration-dot {
@@ -57,52 +59,6 @@
     border-radius: 50%;
 }
 
-/* Page Header Actions */
-.header-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-}
-
-.header-actions .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    border: none;
-    cursor: pointer;
-}
-
-.header-actions .btn-primary {
-    background: var(--primary-color);
-    color: white;
-    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
-}
-
-.header-actions .btn-primary:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
-}
-
-.header-actions .btn-secondary {
-    background: transparent;
-    color: var(--text-color);
-    border: 2px solid var(--border-color);
-}
-
-.header-actions .btn-secondary:hover {
-    background: var(--surface-color);
-    border-color: var(--primary-color);
-    transform: translateY(-2px);
-}
 
 /* Container */
 .container {
