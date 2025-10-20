@@ -195,6 +195,7 @@ Future challenge imports will go here:
     object-fit: cover;
     padding: 0;
     border-radius: 12px;
+    transform: scale(1.1);
 }
 
 /* GLSI logo specific styling */
@@ -225,24 +226,27 @@ Future challenge imports will go here:
 }
 
 .connector-text {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: 1.8rem;
+    font-weight: 600;
     color: var(--primary-color);
-    font-family: 'Fredoka', sans-serif;
-    padding: 0.5rem 0.8rem;
-    background: rgba(192, 72, 58, 0.1);
+    font-family: 'Poppins', sans-serif;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, rgba(192, 72, 58, 0.1), rgba(192, 72, 58, 0.05));
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
     border: 2px solid rgba(192, 72, 58, 0.2);
+    box-shadow: 0 2px 8px rgba(192, 72, 58, 0.1);
 }
 
 .connector-text:hover {
-    background: rgba(192, 72, 58, 0.15);
+    background: linear-gradient(135deg, rgba(192, 72, 58, 0.15), rgba(192, 72, 58, 0.1));
     transform: scale(1.05);
     border-color: rgba(192, 72, 58, 0.3);
+    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.2);
 }
 
 .partnership-text p {
@@ -956,6 +960,7 @@ Future challenge imports will go here:
     /* Robin logo specific styling for tablet */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
+        transform: scale(1.1);
     }
     
     /* GLSI logo specific styling for tablet */
@@ -970,7 +975,7 @@ Future challenge imports will go here:
     .connector-text {
         width: 40px;
         height: 40px;
-        font-size: 1.2rem;
+        font-size: 1.4rem;
     }
     
     .partnership-text h2 {
@@ -1048,6 +1053,7 @@ Future challenge imports will go here:
     /* Robin logo specific styling for mobile */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
+        transform: scale(1.1);
     }
     
     /* GLSI logo specific styling for mobile */
@@ -1062,7 +1068,7 @@ Future challenge imports will go here:
     .connector-text {
         width: 35px;
         height: 35px;
-        font-size: 1rem;
+        font-size: 1.2rem;
     }
     
     .partnership-text h2 {
