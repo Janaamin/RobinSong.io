@@ -196,9 +196,8 @@ Future challenge imports will go here:
     object-position: center;
     padding: 0;
     border-radius: 12px;
-    width: 70px;
-    height: 70px;
-    background: #f8f9fa;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border: 2px solid var(--primary-color);
 }
 
 /* GLSI logo specific styling */
@@ -228,28 +227,29 @@ Future challenge imports will go here:
     flex-shrink: 0;
 }
 
-.connector-text {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: var(--primary-color);
-    font-family: 'Poppins', sans-serif;
-    width: 45px;
-    height: 45px;
-    background: linear-gradient(135deg, rgba(192, 72, 58, 0.1), rgba(192, 72, 58, 0.05));
-    border-radius: 50%;
+.connector-symbol {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: 50%;
+    color: white;
     transition: all 0.3s ease;
-    border: 2px solid rgba(192, 72, 58, 0.2);
-    box-shadow: 0 2px 8px rgba(192, 72, 58, 0.1);
+    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
-.connector-text:hover {
-    background: linear-gradient(135deg, rgba(192, 72, 58, 0.15), rgba(192, 72, 58, 0.1));
-    transform: scale(1.05);
-    border-color: rgba(192, 72, 58, 0.3);
-    box-shadow: 0 4px 12px rgba(192, 72, 58, 0.2);
+.connector-symbol:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(192, 72, 58, 0.4);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+}
+
+.connector-symbol svg {
+    width: 24px;
+    height: 24px;
 }
 
 .partnership-text p {
@@ -963,8 +963,6 @@ Future challenge imports will go here:
     /* Robin logo specific styling for tablet */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        width: 60px;
-        height: 60px;
     }
     
     /* GLSI logo specific styling for tablet */
@@ -976,10 +974,14 @@ Future challenge imports will go here:
         font-size: 0.9rem;
     }
     
-    .connector-text {
+    .connector-symbol {
         width: 40px;
         height: 40px;
-        font-size: 1.4rem;
+    }
+    
+    .connector-symbol svg {
+        width: 20px;
+        height: 20px;
     }
     
     .partnership-text h2 {
@@ -1057,8 +1059,6 @@ Future challenge imports will go here:
     /* Robin logo specific styling for mobile */
     .logo-simple:first-child .partner-logo-simple {
         padding: 0;
-        width: 50px;
-        height: 50px;
     }
     
     /* GLSI logo specific styling for mobile */
@@ -1070,10 +1070,14 @@ Future challenge imports will go here:
         font-size: 0.8rem;
     }
     
-    .connector-text {
+    .connector-symbol {
         width: 35px;
         height: 35px;
-        font-size: 1.2rem;
+    }
+    
+    .connector-symbol svg {
+        width: 18px;
+        height: 18px;
     }
     
     .partnership-text h2 {
