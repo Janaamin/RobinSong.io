@@ -666,23 +666,49 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Quiz functions
 function startQuiz(level) {
+    console.log('Starting quiz for level:', level);
     currentQuiz = level;
     currentQuestionIndex = 0;
     quizAnswers = [];
     
     const quiz = quizData[level];
+    console.log('Quiz data:', quiz);
+    
+    if (!quiz) {
+        console.error('Quiz data not found for level:', level);
+        alert('Quiz data not found. Please try again.');
+        return;
+    }
+    
     document.getElementById('quizModal').style.display = 'block';
     
-    // Update modal header
-    document.querySelector('.quiz-modal-header h2').textContent = quiz.title;
+    // Update modal header - add title if it doesn't exist
+    let titleElement = document.querySelector('.quiz-modal-header h2');
+    if (!titleElement) {
+        const progressElement = document.querySelector('.quiz-progress');
+        const newTitle = document.createElement('h2');
+        newTitle.style.margin = '0 0 1rem 0';
+        newTitle.style.fontSize = '1.5rem';
+        newTitle.style.fontWeight = '600';
+        newTitle.style.color = 'var(--text-color)';
+        newTitle.textContent = quiz.title;
+        progressElement.parentNode.insertBefore(newTitle, progressElement);
+    } else {
+        titleElement.textContent = quiz.title;
+    }
     
     showQuestion();
 }
 
 function showQuestion() {
+    console.log('Showing question for quiz:', currentQuiz, 'index:', currentQuestionIndex);
     const quiz = quizData[currentQuiz];
     const question = quiz.questions[currentQuestionIndex];
     const content = document.getElementById('quizContent');
+    
+    console.log('Quiz:', quiz);
+    console.log('Question:', question);
+    console.log('Content element:', content);
     
     // Update progress
     const progress = ((currentQuestionIndex + 1) / quiz.questions.length) * 100;
