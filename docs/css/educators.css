@@ -231,26 +231,20 @@ Future challenge imports will go here:
 
 .connector-text {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 400;
     color: var(--primary-color);
     font-family: 'Fredoka', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    width: 60px;
-    height: 60px;
     background: transparent;
-    border-radius: 50%;
-    border: 3px solid var(--primary-color);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: none;
 }
 
 .connector-text:hover {
-    transform: scale(1.05);
-    border-color: var(--primary-dark);
+    transform: scale(1.1);
     color: var(--primary-dark);
-    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 }
 
 .partnership-text p {
@@ -987,10 +981,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 50px;
-        height: 50px;
         font-size: 2rem;
-        border: 2px solid var(--primary-color);
+        background: transparent;
+        border: none;
     }
     
     .partnership-text h2 {
@@ -1091,10 +1084,9 @@ Future challenge imports will go here:
     }
     
     .connector-text {
-        width: 40px;
-        height: 40px;
         font-size: 1.8rem;
-        border: 2px solid var(--primary-color);
+        background: transparent;
+        border: none;
     }
     
     .partnership-text h2 {
