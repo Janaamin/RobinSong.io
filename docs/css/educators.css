@@ -25,7 +25,7 @@
     color: var(--text-color);
 }
 
-.page-header h1 .highlight {
+.page-header .highlight {
     color: var(--primary-color);
 }
 
